@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>05: Arrays of Objects · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>05: Arrays of Objects</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>05: Arrays of Objects</h1>
+<p><strong>Definition:</strong> An array of objects is a collection of references to objects of the same class.</p>
+<ul>
+<li>Stores many related objects in one structure</li>
+<li>Each element holds a reference to an object</li>
+<li>All objects must be the same type</li>
+<li>Similar to arrays of primitives, but stores references instead of values</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why Use Arrays of Objects?</h1>
+<p>Imagine storing information for multiple cars:</p>
+<pre><code class="language-java">String car1 = &quot;Ford&quot;;
+String car2 = &quot;BMW&quot;;
+String car3 = &quot;Audi&quot;;</code></pre>
+<p>Problems:</p>
+<ul>
+<li>Hard to manage many variables</li>
+<li>Difficult to loop through data</li>
+<li>Does not take advantage of OOP</li>
+</ul>
+<p>Arrays of objects solve these problems.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Declaring an Array of Objects</h1>
+<pre><code class="language-java">Car[] cars = new Car[5];</code></pre>
+<ul>
+<li>Creates an array with 5 elements</li>
+<li>Each element can reference a <code>Car</code> object</li>
+<li>No <code>Car</code> objects exist yet</li>
+<li>All elements currently contain <code>null</code></li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Visualizing the Array</h1>
+<pre><code class="language-java">Car[] cars = new Car[3];</code></pre>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>null</td>
+</tr>
+<tr>
+<td>1</td>
+<td>null</td>
+</tr>
+<tr>
+<td>2</td>
+<td>null</td>
+</tr>
+</tbody>
+</table>
+<p>The array exists, but the objects have not been created yet.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Instantiating Objects in an Array</h1>
+<p>Two steps are required:</p>
+<ol type="1">
+<li>Create the array</li>
+<li>Create each object</li>
+</ol>
+<pre><code class="language-java">Car[] cars = new Car[3];
+
+cars[0] = new Car(&quot;Ford&quot;);
+cars[1] = new Car(&quot;BMW&quot;);
+cars[2] = new Car(&quot;Audi&quot;);</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Initializing an Array of Objects</h1>
+<p>Java allows initialization in one statement:</p>
+<pre><code class="language-java">Car[] cars = {
+    new Car(&quot;Tesla&quot;),
+    new Car(&quot;BMW&quot;),
+    new Car(&quot;Audi&quot;)
+};</code></pre>
+<ul>
+<li>Compact syntax</li>
+<li>Useful when values are known ahead of time</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Processing Arrays of Objects</h1>
+<p>Loop through each object just like any other array.</p>
+<pre><code class="language-java">for (Car car : cars) {
+    System.out.println(car.getModel());
+}</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">Tesla
+BMW
+Audi</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Passing Arrays of Objects to Methods</h1>
+<pre><code class="language-java">printCarModels(cars);</code></pre>
+<p>Method:</p>
+<pre><code class="language-java">public static void printCarModels(Car[] cars) {
+    for (Car car : cars) {
+        System.out.println(car.getModel());
+    }
+}</code></pre>
+<ul>
+<li>Arrays can be passed as parameters</li>
+<li>The method can access every object in the array</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Predict the Output</h1>
+<pre><code class="language-java">Car[] cars = {
+    new Car(&quot;Tesla&quot;),
+    new Car(&quot;BMW&quot;)
+};
+
+System.out.println(cars[1].getModel());</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. Tesla</li>
+<li>B. BMW</li>
+<li>C. null</li>
+<li>D. Compilation Error</li>
+</ul>
+<blockquote>
+<p class="fragment"><strong>Answer:</strong> B. BMW</p>
+
+</blockquote>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

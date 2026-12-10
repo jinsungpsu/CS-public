@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>03: Debugging II · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>03: Debugging II</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>03: Debugging II</h1>
+<p>Step In/Out, Stack Frames</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Methods</h1>
+<ul>
+<li>Stepping in and out in debug mode has everything to do with the call stack</li>
+<li>The call stack organizes each method running in the program</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Step Over</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>The Call Stack</h1>
+<blockquote>
+<p><a href="https://youtu.be/aCPkszeKRa4?si=OXhrzydC9RdxnSy5" target="_blank" rel="noopener noreferrer">Call Stacks - CS50 Shorts</a></p>
+</blockquote>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Example</h1>
+<p><img src="images/intellij-debug-void-m2.png" alt="Example showing a method calling a method in intellij" /></p>
+<p><img src="images/intellij-debug-callstack-m2-num.png" alt="Example showing the call stack for a method calling a method" /></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Stack Frames</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/intellij-debug-callstack-m2-num.png" alt="Example of call stack m2" /></p>
+<p><img src="images/intellij-debug-m1.png" alt="Example of call stack m2" /></p>
+<p><img src="images/intellij-debug-main.png" alt="Example of call stack m2" /></p>
+</div>
+<div class="col">
+
+<h2>3 Active Stack Frames</h2>
+<ul>
+<li>main calls m1</li>
+<li>m1 calls m2</li>
+</ul>
+<blockquote>
+<p>Each stack frame has its own version of variable num</p>
+</blockquote>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Debug Mode Controls</h1>
+<p><img src="images/intellij-debug-controls.png" alt="debug-controls" /></p>
+<ul>
+<li>Step into
+<ul>
+<li>Will go into any methods in the next instruction</li>
+<li>If there are multiple methods, debugger will prompt and ask which method to go into</li>
+<li>Behaves the same as step over if there are no methods</li>
+</ul></li>
+<li>Step out
+<ul>
+<li>Will finish running current method and step out of current method</li>
+</ul></li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Step Over/Into/Out</h1>
+<p><a href="https://www.youtube.com/watch?v=UPm5GsuhJgU" target="_blank" rel="noopener noreferrer"><span>https://www.youtube.com/embed/wo9vZccmqwc</span></a></p>
+<p><img src="images/mario-pipe.png" alt="Super mario on top of a green pipe representing a function/method" /></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>03: User Interfaces and User Experience Design · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>03: User Interfaces and User Experience Design</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>03: User Interfaces and User Experience Design</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Distinguish user interface design from user experience design</li>
+<li>Recognize qualities of effective interfaces and experiences</li>
+<li>Evaluate examples from a user perspective</li>
+<li>Use wireframes to plan layouts and features</li>
+<li>Evaluate concrete design choices with a user</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Try this…</h1>
+<p><a href="https://userinyerface.com/" target="_blank" rel="noopener noreferrer">https://userinyerface.com/</a></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>UI/UX</h1>
+<p>The concept of UI/UX focuses on layout, appearance, functionality, and design.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>What is UX?</h1>
+<p>“User experience encompasses all aspects of the end-user’s interaction with the company, its services, and its products.”</p>
+<p>– Don Norman</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>What is UI?</h1>
+<p>A user interface is the point of interaction between the user and a digital device or product.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>UI vs UX</h1>
+<ul>
+<li>UX is about the overall feel of the experience.</li>
+<li>UI is about how interfaces look and function.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>What is Good UI?</h1>
+<ul>
+<li>Clarity &amp; Simplicity</li>
+<li>Consistency</li>
+<li>Responsiveness</li>
+<li>Visual Hierarchy</li>
+<li>Accessibility</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>What is Good UX?</h1>
+<ul>
+<li>User-Centered Design</li>
+<li>Efficiency</li>
+<li>Feedback &amp; Interaction</li>
+<li>Error Prevention &amp; Recovery</li>
+<li>Satisfaction</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>From Principle to Design Choice</h1>
+<p>For a course registration form:</p>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Concrete choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clarity</td>
+<td>Label the action "Register for course"</td>
+</tr>
+<tr>
+<td>Consistency</td>
+<td>Use the same label for the same action</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>Confirm success or explain the failure</td>
+</tr>
+<tr>
+<td>Error recovery</td>
+<td>Keep entered values when validation fails</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>Provide meaningful labels and keyboard access</td>
+</tr>
+</tbody>
+</table>
+<p>Explain how each choice helps a person complete a task.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Check More Than Appearance</h1>
+<ul>
+<li>Can you reach controls in a sensible order using the keyboard?</li>
+<li>Can you tell which control currently has focus?</li>
+<li>Do labels explain what belongs in each field?</li>
+<li>Are errors explained with text rather than color alone?</li>
+<li>Does the interface remain usable when resized?</li>
+</ul>
+<p>Try these checks on your JavaFX interface.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Find Examples</h1>
+<ul>
+<li>Good?</li>
+<li>Bad?</li>
+<li>Why?</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>What is a wireframe?</h1>
+<p>A two-dimensional skeletal outline of a webpage or app.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Purpose of wireframe</h1>
+<ul>
+<li>Keep concepts user-focused.</li>
+<li>Clarify and define features.</li>
+<li>Quick and inexpensive to create.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Some simple tools</h1>
+<ul>
+<li><a href="https://app.diagrams.net/" target="_blank" rel="noopener noreferrer">https://app.diagrams.net/</a></li>
+<li><a href="https://wireframe.cc/" target="_blank" rel="noopener noreferrer">https://wireframe.cc/</a></li>
+<li>PowerPoint</li>
+<li>Whiteboard</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Design a Small JavaFX Interface</h1>
+<p>Task: A Restaurant Server Tablet Interface to Create an Order for a Customer</p>
+<ul>
+<li>Choose a Label, TextField, Button, and a result display</li>
+<li>Reserve space for feedback and errors</li>
+<li>Map the sketch to containers and controls</li>
+</ul>
+<blockquote>
+<p>App actions and behaviors will be covered with event handlers in the next lecture!</p>
+</blockquote>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">16</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Resources</h1>
+<ul>
+<li><a href="https://careerfoundry.com/en/blog/ux-design/the-difference-between-ux-and-ui-design-a-laymans-guide/" target="_blank" rel="noopener noreferrer">https://careerfoundry.com/en/blog/ux-design/the-difference-between-ux-and-ui-design-a-laymans-guide/</a></li>
+<li><a href="https://careerfoundry.com/en/blog/ux-design/what-is-a-wireframe-guide/" target="_blank" rel="noopener noreferrer">https://careerfoundry.com/en/blog/ux-design/what-is-a-wireframe-guide/</a></li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">17</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>UI concerns the interface a person sees and interacts with</li>
+<li>UX concerns the broader experience of using a product or service</li>
+<li>Clear, consistent, accessible interfaces support effective interaction</li>
+<li>Feedback and error recovery help people complete tasks</li>
+<li>Wireframes make layouts and features easier to discuss before implementation</li>
+<li>Observe task completion and revise based on specific difficulties</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">18</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

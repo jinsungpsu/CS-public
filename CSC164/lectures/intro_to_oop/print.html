@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>03: Objects and Object Oriented Programming · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>03: Objects and Object Oriented Programming</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>03: Objects and Object Oriented Programming</h1>
+<h2>Textbook Section 1.5</h2>
+<div class="slide-footer">
+
+<p><a href="https://math.hws.edu/javanotes/c1/s5.html" target="_blank" rel="noopener noreferrer">https://math.hws.edu/javanotes/c1/s5.html</a></p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Importance of Program Design</h1>
+<ul>
+<li>Programs must be designed before coding begins.</li>
+<li>Software engineering focuses on correct, working, and well-written programs.</li>
+<li>Design involves analyzing the problem and planning a solution.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Structured Programming</h1>
+<ul>
+<li>Popular in the 1970s and 80s.</li>
+<li>Break large problems into smaller pieces.</li>
+<li>Work on each piece separately.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Top-Down Programming</h1>
+<ul>
+<li>Solve a problem by decomposing it into sub-problems.</li>
+<li>Continue breaking down until problems can be solved directly.</li>
+<li>Useful but incomplete approach.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Limitations of Top-Down Design</h1>
+<ul>
+<li>Focuses mainly on instructions, not data structures.</li>
+<li>Designs are often unique to specific problems.</li>
+<li>Difficult to reuse components.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Need for Reusable Components</h1>
+<ul>
+<li>High-quality programs are difficult and expensive to produce.</li>
+<li>Reusing past work saves time and effort.</li>
+<li>Modern approaches emphasize modularity and reuse.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Top-Down and Bottom-Up Design</h1>
+<ul>
+<li>Top-down: break problems into smaller parts.</li>
+<li>Bottom-up: start with known solutions and reusable components.</li>
+<li>Combining both leads to more effective design.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Modular Programming</h1>
+<ul>
+<li>Modules interact with the system in a simple, defined way.</li>
+<li>Internal details are hidden.</li>
+<li>Promotes reusability and maintainability.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Information Hiding</h1>
+<ul>
+<li>Modules hide internal data and expose subroutines.</li>
+<li>Protects data and simplifies usage.</li>
+<li>Users interact through well-defined interfaces.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Object-Oriented Programming (OOP)</h1>
+<ul>
+<li>Objects contain data and subroutines.</li>
+<li>Objects respond to messages and manage their own state.</li>
+<li>Encourages modular, reusable, and intuitive design.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>OOP Methodology</h1>
+<ul>
+<li>Identify objects and responsibilities.</li>
+<li>Design interactions through message passing.</li>
+<li>Reflects real-world modeling and improves clarity.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

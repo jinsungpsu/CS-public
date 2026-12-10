@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>04: Binary Heaps: Priority Queues and Array Storage · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>04: Binary Heaps: Priority Queues and Array Storage</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>04: Binary Heaps: Priority Queues and Array Storage</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Separate a heap's shape rule from its ordering rule</li>
+<li>Map a complete binary tree to array indices</li>
+<li>Trace insertion, root removal, and bottom-up heap construction</li>
+<li>Compare heaps with linked BSTs, AVL trees, and sorted arrays</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>From Ordered Search to Priority Access</h1>
+<ul>
+<li>A BST asks: <strong>where is a particular key?</strong></li>
+<li>A priority queue asks: <strong>which item should be handled next?</strong></li>
+<li>A min-heap puts a minimum at the root; a max-heap puts a maximum there</li>
+<li>Examples: process the earliest deadline, lowest-cost event, or highest-priority job</li>
+</ul>
+<p>A binary heap is a data structure used to implement the priority-queue ADT.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Two Independent Heap Rules</h1>
+<ol type="1">
+<li><strong>Shape:</strong> a complete binary tree, with the last level filled left to right</li>
+<li><strong>Order:</strong> each parent has at least as much priority as its children</li>
+</ol>
+<ul>
+<li>Min-heap: parent key ≤ child keys</li>
+<li>Max-heap: parent key ≥ child keys</li>
+</ul>
+<p>Neither rule alone defines a binary heap; both must hold.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>A Min-Heap Is Not a BST</h1>
+<p><img src="images/heap-tree-array.svg" alt="Minimum at the root; indices map nodes to array entries" /></p>
+<ul>
+<li>The root is no larger than any other key</li>
+<li>A node's descendants cannot be smaller than that node</li>
+<li>No required order exists between siblings or between the two subtrees</li>
+<li>The left child 20 is greater than the root 10: this is not BST ordering</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Complete, Not Necessarily Full or Perfect</h1>
+<ul>
+<li>With six nodes, the first six level-order positions are occupied</li>
+<li>The final parent may have only a left child: complete, but not full</li>
+<li>With seven nodes, all three levels are filled: perfect</li>
+<li>Inserting an eighth node starts a new level at its far-left position</li>
+</ul>
+<p>The shape rule concerns occupied positions, not whether keys are sorted.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why a Complete Shape Favors Arrays</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/heap-tree-array.svg" alt="One circular node per occupied array index" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key</td>
+<td>10</td>
+<td>20</td>
+<td>15</td>
+<td>40</td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>Root</td>
+<td>Left of 0</td>
+<td>Right of 0</td>
+<td>Left of 1</td>
+<td>Right of 1</td>
+<td>Left of 2</td>
+<td>Right of 2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Store nodes in level order, top to bottom and left to right</li>
+<li>The occupied range is exactly indices 0 through size−1, with no internal holes</li>
+<li>No explicit child references are needed</li>
+</ul>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Index Arithmetic: Zero-Based Arrays</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/heap-tree-array.svg" alt="Index 2 has parent 0 and children 5 and 6" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Relationship from index i</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left child</td>
+<td>2i + 1</td>
+</tr>
+<tr>
+<td>Right child</td>
+<td>2i + 2</td>
+</tr>
+<tr>
+<td>Parent, for i &gt; 0</td>
+<td>floor((i − 1) / 2)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A child exists only if its index is less than the logical size</li>
+<li>For index 2: children are 5 and 6; parent is 0</li>
+<li>Root index 0 has no parent; check <code>i &gt; 0</code> before using the parent formula</li>
+</ul>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>O(1) Indexed Access Does Not Mean O(1) Search</h1>
+<ul>
+<li><code>heap[5]</code> retrieves a known position in O(1)</li>
+<li><code>heap[0]</code> retrieves the minimum of a min-heap in O(1)</li>
+<li>Finding an arbitrary key may require checking O(n) values</li>
+<li>The kth array position is not necessarily the kth-smallest key</li>
+</ul>
+<p>Unlike a BST, a heap cannot choose just left or right by comparing a target with the current key.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Typical Java Storage</h1>
+<pre><code class="language-java">private final int[] heap;
+private int size = 0;
+
+MinHeap(int capacity) {
+    heap = new int[capacity];
+}
+
+private void swap(int i, int j) {
+    int temp = heap[i];
+    heap[i] = heap[j];
+    heap[j] = temp;
+}</code></pre>
+<p>These members and the following methods belong inside a <code>MinHeap</code> class. This teaching version uses fixed capacity.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Logical Size vs Array Capacity</h1>
+<p><img src="images/heap-size-capacity.svg" alt="Seven occupied entries and three unused slots" /></p>
+<ul>
+<li><strong>Capacity:</strong> how many entries the backing array can hold</li>
+<li><strong>Size:</strong> how many entries currently belong to the heap</li>
+<li>Child bounds use <code>size</code>, not <code>heap.length</code></li>
+<li>Unused capacity is not a set of tree nodes; zero can also be a valid stored key</li>
+</ul>
+<p>A growable implementation can resize its array; copying during a resize is O(n).</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Insert: Preserve Shape, Then Restore Order</h1>
+<p><img src="images/heap-sift-up.svg" alt="Insertion moves 5 through indices 7, 3, 1, and 0" /></p>
+<ol type="1">
+<li>Append the new value at index <code>size</code> to preserve completeness</li>
+<li>Compare it with its parent</li>
+<li>For a min-heap, swap upward while it is smaller</li>
+<li>Stop at the root or when parent-child order is valid</li>
+</ol>
+<p>This is <strong>sift up</strong> or <strong>bubble up</strong>; it follows one rootward path.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Insertion Trace: Add 5</h1>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Append</td>
+<td>10</td>
+<td>20</td>
+<td>15</td>
+<td>40</td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>Swap 7 with 3</td>
+<td>10</td>
+<td>20</td>
+<td>15</td>
+<td><strong>5</strong></td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Swap 3 with 1</td>
+<td>10</td>
+<td><strong>5</strong></td>
+<td>15</td>
+<td>20</td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Swap 1 with 0</td>
+<td><strong>5</strong></td>
+<td>10</td>
+<td>15</td>
+<td>20</td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+<td>40</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Only one path needs repair; the complete shape never changes during these swaps</li>
+<li>Swaps change which values occupy positions, not the index formulas</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Insertion in Java</h1>
+<pre><code class="language-java">public void add(int value) {
+    if (size == heap.length)
+        throw new IllegalStateException(&quot;Heap is full&quot;);
+    int i = size++;
+    heap[i] = value;
+    while (i &gt; 0) {
+        int parent = (i - 1) / 2;
+        if (heap[parent] &lt;= heap[i]) break;
+        swap(parent, i);
+        i = parent;
+    }
+}</code></pre>
+<p>With available capacity, at most O(log n) parent steps are needed.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Remove the Root: Why Use the Last Item?</h1>
+<ol type="1">
+<li>Save the root value for the caller</li>
+<li>Move the last occupied value into the root position</li>
+<li>Shrink the logical size by one to preserve completeness</li>
+<li>Sift the replacement down until heap order is restored</li>
+</ol>
+<p>Removing an arbitrary interior position without filling it would leave a gap in the complete shape.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Sift Down: Choose the Better Child</h1>
+<p><img src="images/heap-sift-down.svg" alt="Replacement 40 follows the smaller child at each step" /></p>
+<ul>
+<li>For a min-heap, choose the smaller existing child</li>
+<li>Swap if the parent is greater than that child</li>
+<li>Repeat from the child's position</li>
+<li>If the parent is already ≤ the smaller child, it is ≤ both children</li>
+</ul>
+<p>Choosing the wrong child can leave the parent larger than its other child.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">16</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Root Removal Trace: Continue After Adding 5</h1>
+<p>Start: [5, 10, 15, 20, 50, 30, 25, 40]. Return 5; replace it with the last value, 40.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replace root; size is 7</td>
+<td><strong>40</strong></td>
+<td>10</td>
+<td>15</td>
+<td>20</td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Swap 0 with 1</td>
+<td>10</td>
+<td><strong>40</strong></td>
+<td>15</td>
+<td>20</td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Swap 1 with 3</td>
+<td>10</td>
+<td>20</td>
+<td>15</td>
+<td><strong>40</strong></td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+</tr>
+</tbody>
+</table>
+<p>The moved value reaches a leaf; all parent-child comparisons are valid again.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">17</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Peek and Remove in Java</h1>
+<pre><code class="language-java">public int peek() {
+    if (size == 0)
+        throw new IllegalStateException(&quot;Heap is empty&quot;);
+    return heap[0];
+}
+
+public int removeMin() {
+    int result = peek();
+    heap[0] = heap[--size];
+    if (size &gt; 0) siftDown(0);
+    return result;
+}</code></pre>
+<p>For the final item, the size becomes zero and no sifting is needed. Primitive values beyond <code>size</code> are ignored.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">18</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Sift Down in Java</h1>
+<pre><code class="language-java">private void siftDown(int i) {
+    while (i &lt; size / 2) { // Nodes before size/2 have children.
+        int child = 2 * i + 1;
+        int right = child + 1;
+        if (right &lt; size &amp;&amp; heap[right] &lt; heap[child])
+            child = right;
+        if (heap[i] &lt;= heap[child]) break;
+        swap(i, child);
+        i = child;
+    }
+}</code></pre>
+<p>Only one downward path is followed: O(log n) worst-case repair.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">19</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Build a Heap from Existing Values</h1>
+<ul>
+<li>Copy the input into the occupied array range</li>
+<li>Every leaf already satisfies heap order by itself</li>
+<li>Starting with the last parent, sift down toward index 0</li>
+<li>Each parent's child subtrees are heaps before that parent is processed</li>
+</ul>
+<pre><code class="language-java">MinHeap(int[] values) {
+    heap = java.util.Arrays.copyOf(values, values.length);
+    size = values.length;
+    for (int i = size / 2 - 1; i &gt;= 0; i--)
+        siftDown(i);
+}</code></pre>
+<p>This overload uses exactly enough capacity for the input.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">20</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why Bottom-Up Build Is O(n), Not O(n log n)</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/heap-build-levels.svg" alt="Most nodes are leaves or close to leaves" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Nodes</th>
+<th>Maximum downward work per node</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>About half are leaves</td>
+<td>0 levels</td>
+</tr>
+<tr>
+<td>About a quarter are parents of leaves</td>
+<td>1 level</td>
+</tr>
+<tr>
+<td>About an eighth are one level higher</td>
+<td>2 levels</td>
+</tr>
+<tr>
+<td>Only a few are near the root</td>
+<td>Up to O(log n) levels</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Most nodes cannot travel far; summing the work gives O(n)</li>
+<li>Building by n repeated insertions instead has O(n log n) worst-case cost</li>
+</ul>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">21</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Binary Heap Operation Costs</h1>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Array min-heap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peek minimum</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Insert, with available capacity</td>
+<td>O(log n) worst case</td>
+</tr>
+<tr>
+<td>Remove minimum</td>
+<td>O(log n) worst case</td>
+</tr>
+<tr>
+<td>Bottom-up build</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Find an arbitrary key</td>
+<td>O(n) worst case</td>
+</tr>
+<tr>
+<td>Read a known array index</td>
+<td>O(1), but not sorted-rank access</td>
+</tr>
+</tbody>
+</table>
+<p>A growth operation can copy O(n) entries; geometric growth gives amortized O(log n) insertion including sifting.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">22</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Array Heap vs Linked-Node Heap</h1>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Advantages</th>
+<th>Costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Array, typical for binary heaps</td>
+<td>Dense positions; O(1) parent/child indexing; few structural fields</td>
+<td>Capacity management; resizing may copy entries</td>
+</tr>
+<tr>
+<td>Linked complete binary tree</td>
+<td>No backing-array resize; links can identify relatives</td>
+<td>Node/reference overhead; must locate the next leaf position and maintain shape</td>
+</tr>
+</tbody>
+</table>
+<p>Linked heaps are possible, but a linked list of nodes would lose the array's direct parent/child indexing advantage.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">23</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Complete Shape Makes the Array Work</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-positional-holes.svg" alt="Four nodes occupy indices 0, 2, 6, and 14" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Heap-style positional indices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete tree</td>
+<td>All positions 0 through n−1 are occupied</td>
+</tr>
+<tr>
+<td>Full but irregular tree</td>
+<td>May contain large gaps despite every node having 0 or 2 children</td>
+</tr>
+<tr>
+<td>Right-only chain of 4 nodes</td>
+<td>Occupies 0, 2, 6, 14: only 4 of 15 positions used</td>
+</tr>
+</tbody>
+</table>
+<p>Full is not enough. Complete shape prevents internal holes in an implicit array layout.</p>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">24</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Heap Order Does Not Produce a Sorted Array</h1>
+<ul>
+<li>Reading the min-heap array from left to right does not give sorted keys</li>
+<li>Inorder traversal does not give sorted keys either</li>
+<li>Repeatedly removing the minimum gives ascending output in O(n log n) total time</li>
+<li>Standard in-place heapsort uses a max-heap and an expanding sorted suffix</li>
+</ul>
+<p>A priority queue also needs a tie-breaking rule if equal-priority items must be handled in insertion order.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">25</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Choosing a Structure</h1>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Good starting point</th>
+<th>Main tradeoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repeated minimum/maximum removal</td>
+<td>Binary heap</td>
+<td>Arbitrary search is slow</td>
+</tr>
+<tr>
+<td>Ordered key lookup and updates</td>
+<td>AVL tree</td>
+<td>Rotations and node metadata</td>
+</tr>
+<tr>
+<td>Random access by sorted rank</td>
+<td>Sorted array</td>
+<td>Insertion/deletion may shift O(n) values</td>
+</tr>
+<tr>
+<td>Sorted traversal of changing keys</td>
+<td>AVL tree</td>
+<td>O(n) traversal; O(log n) updates</td>
+</tr>
+</tbody>
+</table>
+<p>All three can store ordered keys, but they maintain different relationships to make different operations fast.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">26</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Heaps: Big Ideas</h1>
+<ul>
+<li><strong>Shape supports storage:</strong> completeness makes positional arrays compact</li>
+<li><strong>Order supports an operation:</strong> parent-child priority puts the extreme at the root</li>
+<li><strong>Repairs stay local:</strong> insert and root removal follow one height-bounded path</li>
+<li><strong>Random access is not search:</strong> a known index is easy; an unknown key still needs finding</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">27</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Same Keys, Different Guarantees</h1>
+<p><img src="images/bst-versus-heap.svg" alt="A BST and a min-heap store the same keys with different roots and ordering" /></p>
+<ul>
+<li>The BST supports choosing a search branch and visiting keys in order</li>
+<li>The min-heap puts the minimum at the root without BST ordering</li>
+<li>Complete shape, key ordering, and storage layout are separate choices</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">28</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Module Summary: Shape, Order, Storage, Operations</h1>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Shape / balance rule</th>
+<th>Ordering rule</th>
+<th>Common storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary BST</td>
+<td>Can become skewed</td>
+<td>Left &lt; node &lt; right</td>
+<td>Linked nodes</td>
+</tr>
+<tr>
+<td>AVL</td>
+<td>Child heights differ by at most 1</td>
+<td>BST ordering</td>
+<td>Linked nodes plus height/balance</td>
+</tr>
+<tr>
+<td>Binary heap</td>
+<td>Complete</td>
+<td>Parent has priority over children</td>
+<td>Level-order array</td>
+</tr>
+</tbody>
+</table>
+<p>Ask: <strong>what is guaranteed, how is it stored, and which operation benefits?</strong></p>
+<p>Further reading: <a href="https://opendsa.cs.vt.edu/ODSA/Books/CS3S26notes/html/Heaps.html" target="_blank" rel="noopener noreferrer">OpenDSA — Heaps</a></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">29</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

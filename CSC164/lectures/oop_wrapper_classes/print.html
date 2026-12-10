@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>12: Wrapper Classes · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>12: Wrapper Classes</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>12: Wrapper Classes</h1>
+<h2>Overview</h2>
+<ul>
+<li>Primitive types vs object types</li>
+<li>Wrapper classes and why they exist</li>
+<li>Wrapper classes for each primitive type</li>
+<li>Autoboxing</li>
+<li>Unboxing</li>
+<li>Useful wrapper methods</li>
+<li>Wrapper class constants</li>
+</ul>
+<p>Goal:</p>
+<p>Understand how Java represents primitive values as objects and how wrapper classes provide additional functionality.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Wrapper Classes</h1>
+<p>Java has two major categories of data types:</p>
+<ul>
+<li>Primitive types</li>
+<li>Object types</li>
+</ul>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Primitive examples:</p>
+<pre><code class="language-java">int
+double
+char
+boolean</code></pre>
+</div>
+<div class="col">
+
+<p>Object (Reference) examples:</p>
+<pre><code class="language-java">String
+Scanner
+Integer
+Double</code></pre>
+</div>
+</div>
+
+<p>For every primitive type, Java provides a corresponding wrapper class.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Primitive Types and Wrappers</h1>
+<table>
+<thead>
+<tr>
+<th>Primitive</th>
+<th>Wrapper Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>byte</td>
+<td>Byte</td>
+</tr>
+<tr>
+<td>short</td>
+<td>Short</td>
+</tr>
+<tr>
+<td>int</td>
+<td>Integer</td>
+</tr>
+<tr>
+<td>long</td>
+<td>Long</td>
+</tr>
+<tr>
+<td>float</td>
+<td>Float</td>
+</tr>
+<tr>
+<td>double</td>
+<td>Double</td>
+</tr>
+<tr>
+<td>char</td>
+<td>Character</td>
+</tr>
+<tr>
+<td>boolean</td>
+<td>Boolean</td>
+</tr>
+</tbody>
+</table>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<p>Examples:</p>
+<pre><code class="language-java">int age = 18;
+
+Integer ageObj = 18;</code></pre>
+<pre><code class="language-java">double gpa = 3.75;
+
+Double gpaObj = 3.75;</code></pre>
+<p>The wrapper stores the primitive value inside an object.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Primitives vs Objects</h1>
+<p>Consider:</p>
+<pre><code class="language-java">int num = 42;</code></pre>
+<p><code>num</code> is a primitive value.</p>
+<p>Now compare:</p>
+<pre><code class="language-java">Integer numObj = 42;</code></pre>
+<p><code>numObj</code> is an object.</p>
+<p>Because wrapper classes are objects, they can:</p>
+<ul>
+<li>Have methods</li>
+<li>Have constants</li>
+<li>Be passed around like other objects</li>
+<li>Participate in object-oriented programming</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why Do Wrapper Classes Exist?</h1>
+<p>Java's primitive types are simple and efficient.</p>
+<pre><code class="language-java">int score = 100;</code></pre>
+<p>However, primitives cannot contain methods.</p>
+<p>Wrapper classes provide an object-oriented version of primitive data.</p>
+<p>Example:</p>
+<pre><code class="language-java">Integer score = 100;</code></pre>
+<p>Wrapper classes give Java a place to provide useful methods and constants related to primitive values.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Wrapper Objects Behave Like Other Objects</h1>
+<p>We have already used objects such as:</p>
+<pre><code class="language-java">String name = &quot;Alex&quot;;</code></pre>
+<pre><code class="language-java">Scanner input =
+        new Scanner(System.in);</code></pre>
+<p>Wrapper classes create objects too:</p>
+<pre><code class="language-java">Integer age = 18;
+
+Double price = 4.99;</code></pre>
+<p>Even though they represent numbers, they are still objects created from classes.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Autoboxing</h1>
+<p>Java automatically converts primitives into wrapper objects.</p>
+<p>Example:</p>
+<pre><code class="language-java">Integer num = 5;</code></pre>
+<p>Behind the scenes, Java converts:</p>
+<pre><code class="language-java">5</code></pre>
+<p>into an Integer object.</p>
+<p>This automatic conversion is called <strong>autoboxing</strong>.</p>
+<p>Another example:</p>
+<pre><code class="language-java">Double d = 3.14;</code></pre>
+<p>Java automatically creates the wrapper object.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Unboxing</h1>
+<p>Java can also convert wrapper objects back into primitives.</p>
+<p>Example:</p>
+<pre><code class="language-java">Integer num = 25;
+
+int value = num;</code></pre>
+<p>Java automatically extracts the primitive value.</p>
+<p>This process is called <strong>unboxing</strong>.</p>
+<p>Result:</p>
+<pre><code class="language-java">value == 25</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Autoboxing and Unboxing Together</h1>
+<p>Java frequently performs these conversions automatically.</p>
+<p>Example:</p>
+<pre><code class="language-java">Integer num = 25;
+
+System.out.println(num + 5);</code></pre>
+<p>What happens?</p>
+<ol type="1">
+<li><code>num</code> is an Integer object</li>
+<li>Java unboxes it to an <code>int</code></li>
+<li>The addition occurs</li>
+<li>The result is displayed</li>
+</ol>
+<p>Output:</p>
+<pre><code class="language-text">30</code></pre>
+<p>Most of the time these conversions happen behind the scenes.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Useful Wrapper Methods</h1>
+<p>Wrapper classes provide many useful methods.</p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Convert text into numbers:</p>
+<pre><code class="language-java">int num =
+        Integer.parseInt(&quot;42&quot;);</code></pre>
+<pre><code class="language-java">double d =
+        Double.parseDouble(&quot;3.14&quot;);</code></pre>
+</div>
+<div class="col">
+
+<p>Results:</p>
+<pre><code class="language-java">num == 42</code></pre>
+<pre><code class="language-java">d == 3.14</code></pre>
+</div>
+</div>
+
+<p>These methods are commonly used when working with text input.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Converting Numbers to Other Formats</h1>
+<p>The Integer class contains several utility methods.</p>
+<p>Example:</p>
+<pre><code class="language-java">Integer.toBinaryString(10);</code></pre>
+<p>Result:</p>
+<pre><code class="language-text">1010</code></pre>
+<p>Example:</p>
+<pre><code class="language-java">Integer.toHexString(255);</code></pre>
+<p>Result:</p>
+<pre><code class="language-text">ff</code></pre>
+<p>Wrapper classes provide many tools beyond simply storing values.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Integer Constants</h1>
+<p>The Integer class also provides useful constants.</p>
+<p>Example:</p>
+<pre><code class="language-java">System.out.println(
+        Integer.MAX_VALUE);</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">2147483647</code></pre>
+<p>Example:</p>
+<pre><code class="language-java">System.out.println(
+        Integer.MIN_VALUE);</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">-2147483648</code></pre>
+<p>These values represent the largest and smallest possible <code>int</code>.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Common Wrapper Classes</h1>
+<p>Some wrapper classes are used more frequently than others.</p>
+<pre><code class="language-java">Integer
+Double
+Character
+Boolean</code></pre>
+<p>Examples:</p>
+<pre><code class="language-java">Integer.parseInt(&quot;100&quot;);</code></pre>
+<pre><code class="language-java">Double.parseDouble(&quot;4.5&quot;);</code></pre>
+<pre><code class="language-java">Character.isDigit(&#39;7&#39;);</code></pre>
+<pre><code class="language-java">Boolean.parseBoolean(&quot;true&quot;);</code></pre>
+<p>Each wrapper class contains methods related to its data type.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Wrapper classes are object versions of primitive types.</li>
+<li>Every primitive type has a corresponding wrapper class.</li>
+<li>Wrapper objects behave like other Java objects.</li>
+<li>Autoboxing converts primitives into wrapper objects.</li>
+<li>Unboxing converts wrapper objects back into primitives.</li>
+<li>Wrapper classes contain useful methods and constants.</li>
+<li>Common wrapper classes include:
+<ul>
+<li><code>Integer</code></li>
+<li><code>Double</code></li>
+<li><code>Character</code></li>
+<li><code>Boolean</code></li>
+</ul></li>
+<li>Wrapper classes help connect primitive data with object-oriented programming.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

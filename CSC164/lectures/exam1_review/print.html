@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>01: CSC164 Exam 1 Review · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>01: CSC164 Exam 1 Review</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>01: CSC164 Exam 1 Review</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Exam Instructions/Policies</h1>
+<p>This assessment is closed resource (no notes, powerpoint, textbook, internet, etc.). If you open another internet browser or tab, it will be considered cheating. You may not leave the testing area for any reason. If you have any extenuating circumstances that may require any exceptions, please let the instructor/proctor know as soon as you can.</p>
+<p>This assessment MUST be completed using D2L on a lab computer during the scheduled time and location; you may not use your own device or take this assessment at a different location without prior approval.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Format</h1>
+<ul>
+<li>Entirely in D2L</li>
+<li>Multi-select</li>
+<li>Multiple choice</li>
+<li>True/false</li>
+<li>Written Response (short answer)</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Programming Style</h1>
+<ul>
+<li>Best practices</li>
+<li>Naming conventions</li>
+<li>Formatting and indentation</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Variable naming conventions</h1>
+<ul>
+<li>Descriptive, avoid single character identifiers unless they are meaningful in the context (such as x, y in a coordinate system, or i as an index/counter for a loop)</li>
+<li>Constants (final) should use all CAPS</li>
+<li>Class names start with upper case</li>
+<li>Variable names start with lower case</li>
+<li>Use camelCase</li>
+<li>with constants, use underscore to separate words</li>
+<li>These are best practices, so they are NOT syntax errors</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Data Types and Casting</h1>
+<ul>
+<li>Implicit vs explicit casting</li>
+<li>When do data types gets converted automatically?</li>
+<li>smaller to bigger</li>
+<li>Bigger to smaller, MUST explicitly cast otherwise, it’s a syntax error</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Review: Casting and Division</h1>
+<h3>What values are stored in hours and roundedDown?</h3>
+<pre><code class="language-java">int minutes = 95;
+double hours = (double) minutes / 60;
+int roundedDown = (int) hours;</code></pre>
+<div class="fragment">
+
+<p><strong>hours</strong> is approximately 1.58. Casting before the division makes it floating-point division. <strong>roundedDown</strong> is 1 because converting this positive value to int discards the fractional part.</p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Arrays</h1>
+<ul>
+<li>Single dimensional arrays</li>
+<li>two dimensional arrays</li>
+<li>Array sizing and memory allocation</li>
+<li>Initializing arrays</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Arrays</h1>
+<ul>
+<li>MUST provide a size when defining a variable</li>
+<li>explicitly: <code>int[] arr = new int[5];</code> // explicit size of 5</li>
+<li>implicitly: <code>int[] arr = {1,2,3};</code> // implicit size of 3</li>
+<li>CANNOT be resized</li>
+<li>How does it behave when passed into a method as a parameter?</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Control Structures</h1>
+<ul>
+<li>Boolean expressions</li>
+<li>If/else if/else</li>
+<li>Switch/case/default</li>
+<li>Loops (while, do while, for)</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Tracing Code</h1>
+<ul>
+<li>Some questions showing code and asking what is the output…</li>
+<li>Ability to trace code and figure out the execution order</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Switch/case</h1>
+<ul>
+<li>How does it work?</li>
+<li>break statement and fallthrough behavior</li>
+<li>What is the default case useful for?</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Methods</h1>
+<ul>
+<li>“Black box” (3 rules)</li>
+<li>Parameters</li>
+<li>Return data</li>
+<li>Defining methods</li>
+<li>Calling/invoking methods</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Methods</h1>
+<ul>
+<li>For the given method</li>
+<li>What is the return type?</li>
+<li>What are the parameter(s)?</li>
+<li>How would you call/invoke each method?</li>
+<li>static boolean isEven(int num)</li>
+<li>static int sum(int[] arr)</li>
+<li>static double sum(int num1, float num2, double num3)</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Debugging</h1>
+<ul>
+<li>Debugging Tools</li>
+<li>Breakpoints</li>
+<li>Stepping over</li>
+<li>Stepping into and out of</li>
+<li>Errors/Exceptions</li>
+<li>Compiler Errors</li>
+<li>Logic Errors</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Stepping into or over</h1>
+<ul>
+<li>What’s the difference?</li>
+<li>Why is it useful to use one or the other?</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">16</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Review: Programming Style</h1>
+<h3>Improve the names and indentation in this code. Which changes affect the calculation?</h3>
+<pre><code class="language-java">final int seatsperrow = 8;
+int r = 3;
+if (r &gt; 0) {
+System.out.println(seatsperrow * r);
+}</code></pre>
+<div class="fragment">
+
+<p>Use SEATS_PER_ROW and rowCount, then indent the print statement inside the if block. Apply the names consistently at their declarations and uses. The result stays 24.</p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">17</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Review: Conditions and Switches</h1>
+<h3>Trace this switch for "bus", then for "bike". What changes if you add a break after the bus case?</h3>
+<pre><code class="language-java">switch (mode) {
+    case &quot;bus&quot;:
+        System.out.print(&quot;Show pass. &quot;);
+    case &quot;train&quot;:
+        System.out.print(&quot;Board now.&quot;);
+        break;
+    default:
+        System.out.print(&quot;Check route.&quot;);
+}</code></pre>
+<div class="fragment">
+
+<p><strong>bus</strong> prints both messages through fallthrough. <strong>bike</strong> reaches default and prints "Check route." Adding a break after the bus case makes "bus" print only "Show pass."</p>
+</div>
+
+<div class="fragment">
+
+<h3>If discounts apply to riders under 12 or at least 65, what condition would you write?</h3>
+<p><strong>age &lt; 12 || age &gt;= 65</strong></p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">18</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Review: Tracing Loops</h1>
+<h3>What is total at the end? Which array index would you inspect first if the goal were to include every value?</h3>
+<pre><code class="language-java">int[] hours = {3, 1, 4, 2};
+int total = 0;
+for (int i = 1; i &lt; hours.length; i++) {
+    total += hours[i];
+}</code></pre>
+<div class="fragment">
+
+<p><strong>total is 7.</strong> The loop visits indices 1, 2, and 3. Start at index 0 to include the first value.</p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">19</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Review: Arrays and Method Calls</h1>
+<h3>After update(scores) runs, what are the two values in scores? Explain each assignment.</h3>
+<pre><code class="language-java">int[] scores = new int[2];
+update(scores);
+
+static void update(int[] values) {
+    values[0] = 9;
+    values = new int[] {4, 5};
+}</code></pre>
+<div class="fragment">
+
+<p><strong>scores contains 9 and 0.</strong> The first assignment changes the shared array. The second changes only the local parameter because Java passes a copy of the reference. The original array still has length 2 and its second element keeps the default value of 0.</p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">20</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Review: Methods and Debugging</h1>
+<h3>A program calls double cost = calculateCost(3) with a method that takes an int quantity and returns a double. What should callers know about this method? How would you investigate a wrong total?</h3>
+<div class="fragment">
+
+<p>Callers need the method's name, expected input, and what the returned value represents. Here the parameter is int quantity, the argument is 3, and the return type is double.</p>
+</div>
+
+<div class="fragment">
+
+<p>Set a breakpoint at the call. Step Into to inspect quantity and the calculation inside the method, or Step Over to execute the call and inspect cost from the caller.</p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">21</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Practice Programming: Count Values in a Range</h1>
+<h3>Write countInRange(int[] readings, int low, int high) to return how many readings are within the inclusive bounds. For {8, 12, 17, 21} and bounds 10 and 17, it should return 2.</h3>
+<div class="fragment">
+
+<pre><code class="language-java">static int countInRange(int[] readings, int low, int high) {
+    int count = 0;
+    for (int reading : readings) {
+        if (reading &gt;= low &amp;&amp; reading &lt;= high) {
+            count++;
+        }
+    }
+    return count;
+}</code></pre>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">22</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Practice Programming: Search a 2D Array</h1>
+<h3>Write containsValue(int[][] grid, int target) to report whether any cell contains target. Use the actual length of each row.</h3>
+<div class="fragment">
+
+<pre><code class="language-java">static boolean containsValue(int[][] grid, int target) {
+    for (int[] row : grid) {
+        for (int value : row) {
+            if (value == target) {
+                return true;
+            }
+        }
+    }
+    return false;
+}</code></pre>
+</div>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">23</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

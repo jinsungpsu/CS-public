@@ -1,0 +1,56 @@
+body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; color: #172033; background: #eef1f5; }
+a { color: #184eaf; }
+img, video, svg { max-width: 100%; height: auto; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .65em; background: #eef1f5; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #aeb8c7; padding: .2em .4em; }
+.columns-container { display: flex; gap: 1em; }
+.columns-container .col { flex: 1 1 0; min-width: 0; }
+.module-reader main, .reader-header, .print-settings { max-width: 65rem; margin: auto; padding: 1rem; }
+.reader-header nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+.reader-header h1, .print-settings h1 { margin-bottom: 0; }
+.reader-header p { margin-top: 0; }
+.module-reader article { background: white; border: 1px solid #d2d9e2; border-radius: .5rem; padding: 1rem clamp(1rem, 4vw, 3rem); margin-bottom: 1.5rem; overflow-wrap: anywhere; }
+.module-reader article header { border-bottom: 2px solid #d2d9e2; padding-bottom: 1rem; }
+.module-reader article section + section { border-top: 1px solid #d2d9e2; margin-top: 1rem; }
+.module-reader .slide-footer, .print-slide .slide-footer { font-size: .8em; color: #485569; }
+@media (max-width: 40rem) { .module-reader .columns-container { flex-direction: column; } }
+
+.print-controls { display: flex; align-items: end; gap: .8rem; flex-wrap: wrap; }
+.print-controls label { display: grid; gap: .15rem; }
+.print-controls select, .print-controls button { font: inherit; padding: .3rem; }
+.print-controls button { cursor: pointer; }
+#fit-status { color: #943600; }
+#handout-pages { overflow-x: auto; padding: .5rem; }
+.print-sheet {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  width: var(--paper-width);
+  height: var(--paper-height);
+  gap: .12in;
+  background: white;
+  margin: 0 auto 1rem;
+  box-shadow: 0 0 5px #8892a0;
+}
+.print-card { min-width: 0; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); position: relative; border: 1px solid #aaa; }
+.print-slide { padding: .1in .1in .2in; overflow: auto; font-size: var(--slide-font, 9pt); overflow-wrap: anywhere; }
+.print-slide :is(h1, h2, h3, h4, p, pre, ul, ol, figure) { margin: .25em 0; }
+.print-slide :is(ul, ol) { padding-inline-start: 1.3em; }
+.print-slide img { max-height: var(--image-height, 2in); object-fit: contain; }
+.print-number { position: absolute; bottom: .02in; right: .06in; font-size: 7pt; }
+.print-notes { display: none; background: repeating-linear-gradient(white 0 .19in, #bbb .19in .20in); }
+.has-notes .print-notes { display: block; }
+.notes-right .print-card { grid-template-columns: minmax(0, var(--slide-share)) minmax(0, var(--notes-share)); }
+.notes-left .print-card { grid-template-columns: minmax(0, var(--notes-share)) minmax(0, var(--slide-share)); }
+.notes-bottom .print-card { grid-template-rows: minmax(0, var(--slide-share)) minmax(0, var(--notes-share)); }
+.notes-top .print-card { grid-template-rows: minmax(0, var(--notes-share)) minmax(0, var(--slide-share)); }
+:is(.notes-left, .notes-top) .print-notes { order: -1; }
+@media print {
+  body.handout { background: white; }
+  .print-settings { display: none; }
+  #handout-pages { overflow: visible; padding: 0; }
+  .print-sheet { margin: 0; box-shadow: none; break-inside: avoid; }
+  .print-sheet:not(:last-child) { break-after: page; }
+  .print-notes { print-color-adjust: exact; }
+}

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>01: Control Structures I · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>01: Control Structures I</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>01: Control Structures I</h1>
+<h2>If, Else if, Else, Switch</h2>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Boolean Type</h1>
+<p>The data type boolean can only hold two values, 0 (false) and 1 (true)</p>
+<p>Used in control structures</p>
+<p>Control Structures are just a way to specify flow of control in programs. Any algorithm or program can be more clear and understood if they use self-contained modules called as logic or control structures. It basically analyzes and chooses in which direction a program flows based on certain parameters or conditions. There are three basic types of logic, or flow of control, known as:</p>
+<ul>
+<li>Sequence logic, or sequential flow</li>
+<li>Selection logic, or conditional flow</li>
+<li>Iteration logic, or repetitive flow</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://www.geeksforgeeks.org/control-structures-in-programming-languages/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/control-structures-in-programming-languages/</a></p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Examples in java</h1>
+<pre><code class="language-java">boolean answer = true;
+boolean repeat = false;</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Relational operators</h1>
+<p>Operators like any other operators… unary, binary… one or two operands</p>
+<p>Operators like plus:</p>
+<ul>
+<li>1 + 2</li>
+<li>operator is +</li>
+<li>operands are 1 and 2</li>
+<li>result of the operation is 3</li>
+<li>4 &gt; 5</li>
+<li>operator is &gt;</li>
+<li>operands are 4 and 5</li>
+<li>result of the operation is false</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>More examples</h1>
+<ul>
+<li>!(4 &gt; 5)</li>
+<li>Two separate operators, &gt; and !</li>
+<li>Order of operations applies</li>
+<li><blockquote>
+<p>operation performed first</p>
+</blockquote></li>
+<li>4 &gt; 5 = false</li>
+<li>! operation is performed second</li>
+<li>! is a unary operator, only ONE operand</li>
+<li>! false = true</li>
+<li>The overall result is true</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>More examples</h1>
+<ul>
+<li>(x &lt; 5) || (x &gt; 10)</li>
+<li>there are 3 operations (&lt;, ||, and &gt;)</li>
+<li>order of operations applies</li>
+<li>Can’t do:</li>
+<li>10 &gt; x &gt; 5</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Summary of Relational Operators</h1>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt;</td>
+<td>less than</td>
+</tr>
+<tr>
+<td>&lt;=</td>
+<td>less than or equal to</td>
+</tr>
+<tr>
+<td>&gt;</td>
+<td>greater than</td>
+</tr>
+<tr>
+<td>&gt;=</td>
+<td>greater than or equal to</td>
+</tr>
+<tr>
+<td>==</td>
+<td>equal (not to be confused with assignment operator =)</td>
+</tr>
+<tr>
+<td>!=</td>
+<td>not equal to</td>
+</tr>
+</tbody>
+</table>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Summary of Logical Operators</h1>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>!</td>
+<td>NOT</td>
+</tr>
+<tr>
+<td>&amp;&amp;</td>
+<td>AND</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Java Side Note - Strings and Equality</h1>
+<blockquote>
+<p>Be careful when comparing Strings in Java.</p>
+</blockquote>
+<div class="columns-container cols-2">
+<div class="col">
+
+<pre><code class="language-java">String a = &quot;hello&quot;;
+String b = &quot;hello&quot;;
+String c = new String(&quot;hello&quot;);
+
+System.out.println(a == b);      // true
+System.out.println(a == c);      // false
+System.out.println(a.equals(c)); // true</code></pre>
+</div>
+<div class="col">
+
+<ul>
+<li><code>==</code> compares whether two variables refer to the <strong>same object in memory</strong></li>
+<li><code>.equals()</code> compares the <strong>contents</strong> of the Strings</li>
+<li>When checking if two Strings contain the same text, use <code>.equals()</code></li>
+</ul>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>How to Check If Two Strings Are "Equal"</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Correct:</p>
+<pre><code class="language-java">if (username.equals(&quot;admin&quot;)) {
+    System.out.println(&quot;Welcome!&quot;);
+}</code></pre>
+</div>
+<div class="col">
+
+<p>Avoid:</p>
+<pre><code class="language-java">if (username == &quot;admin&quot;) {
+    System.out.println(&quot;Welcome!&quot;);
+}</code></pre>
+</div>
+</div>
+
+<blockquote>
+<p><strong>Rule of Thumb:</strong> Use <code>==</code> for primitive values (<code>int</code>, <code>double</code>, <code>char</code>, <code>boolean</code>), and use <code>.equals()</code> when comparing <code>String</code> contents.</p>
+</blockquote>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Basic Control Structures</h1>
+<ul>
+<li>Control structures are always asking a question, which is evaluated as a boolean data type</li>
+<li>If</li>
+<li>if (true)</li>
+<li>if (5 &gt; 4)</li>
+<li>if (x &lt; 5)</li>
+<li>else if</li>
+<li>else if (false)</li>
+<li>else if (x &lt; 1)</li>
+<li>else if (!(x &lt; -5))</li>
+<li>else</li>
+<li>Catch all - no question is being asked</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>If statement</h1>
+<ul>
+<li>Conditionally executed line or block of code</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Else if</h1>
+<ul>
+<li>Multiple conditions checked, but ONLY ONE is conditionally executed</li>
+<li>Checked in order, so the order matters!</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Else</h1>
+<ul>
+<li>Catch all if every other if and else if conditions are false</li>
+<li>When the else is included - guaranteed that ONE of the blocks will be executed</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Nesting</h1>
+<ul>
+<li>Always think of blocks of code as independent pieces of logic</li>
+</ul>
+<pre><code class="language-java">if (...) {
+    // whatever happens here is its own logic…
+    // which can include other control structures
+}</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Switch</h1>
+<ul>
+<li>Not about asking question using boolean data type</li>
+<li>Instead, it’s about matching…</li>
+</ul>
+<pre><code class="language-java">int x = 5;
+switch(x) {
+    case 1:
+        // if x == 5
+        break;
+    case 2:
+        // if x == 2;
+        break;
+    default:
+        // else
+}</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">16</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Useful for menu-driven programs</h1>
+<ul>
+<li>Do something</li>
+<li>Do something else</li>
+<li>Exit</li>
+</ul>
+<pre><code class="language-java">What would you like to do?  (Enter 1-3):
+switch(userInput) {
+    case 1:
+        break;
+    case 2:
+        break;
+    case 3:
+        break;
+    default:
+        // invalid input
+}</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">17</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Fall through behavior</h1>
+<ul>
+<li>If you omit the break statement, the program will just continue to the next instruction</li>
+<li>Often used when multiple cases should be handled the same way:</li>
+</ul>
+<pre><code class="language-java">char letter = ‘a’;
+switch(letter) {
+    case ‘a’:
+    case ‘A’:
+        // this handles both ‘a’ and ‘A’
+        break;
+    case ‘b’:
+    case ‘B’:
+        // this handles both ‘b’ and ‘B’
+        break;
+    default:
+        // catch all
+}</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">18</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Default case</h1>
+<ul>
+<li>Catch all</li>
+<li>Recommended to use</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">19</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Conditional operator</h1>
+<pre><code class="language-java">variable = boolean-expression ? exp1 : exp2</code></pre>
+<p>same as:</p>
+<pre><code class="language-java">if (boolean-expression) {
+    variable = exp1;
+} else {
+    variable = exp2;
+}</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">20</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Conditional Operator Example</h1>
+<pre><code class="language-java">double grade = 90.5;
+boolean passed = (grade &gt; 70.0) ? true : false;
+String passingStatus = (grade &gt; 70.0) ? “passed” : “failed”;</code></pre>
+<ul>
+<li>Often used to shorten code:</li>
+</ul>
+<pre><code class="language-java">System.out.print(“The student “ + (grade &gt; 70.0) ? “passed” : “failed”);</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">21</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>03: Minimum Spanning Trees and Course Review · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>03: Minimum Spanning Trees and Course Review</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>03: Minimum Spanning Trees and Course Review</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Distinguish connectivity and cycles</li>
+<li>Compare Kruskal and Prim strategies</li>
+<li>Review ADTs and their underlying implementations</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Minimum spanning trees</h1>
+<ul>
+<li>A <strong>spanning tree</strong> uses all the vertices of a connected, undirected graph and enough of its original edges to connect them without cycles.</li>
+<li>A spanning tree on <code>V</code> vertices has exactly <code>V - 1</code> edges.</li>
+<li>A <strong>minimum spanning tree</strong> (MST) minimizes the sum of the selected edge weights. Ties can produce more than one MST.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why use a minimum spanning tree?</h1>
+<p>Use an MST when <strong>every site needs a connection</strong> and the goal is to minimize the <strong>total cost of the links you build</strong>.</p>
+<ul>
+<li><strong>Campus networking:</strong> connect all buildings while minimizing cable installation cost.</li>
+<li><strong>Utilities:</strong> connect facilities through candidate routes whose costs vary by distance or terrain.</li>
+<li><strong>Network planning:</strong> use the minimum-cost tree as a baseline, then decide where backup links are worth the extra cost.</li>
+</ul>
+<p>A spanning tree gives exactly one route between any two sites. Losing one link splits the tree, so networks that need backup routes require additional links.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>A network design example</h1>
+<p>Four sites need to be connected. Each edge weight is the cost of installing one link. Which links connect all four sites at the lowest total cost?</p>
+<p><img src="images/mst-example-graph.svg" alt="Weighted undirected graph with A-B costing 2, B-C costing 3, A-C costing 4, C-D costing 5, and B-D costing 7." /></p>
+<p>A spanning tree needs three links for these four sites. There can be several possible sets of three links.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why avoid cycles?</h1>
+<ul>
+<li>A tree has exactly one simple path between any pair of vertices.</li>
+<li>Adding an edge between two vertices already connected in a tree creates a cycle.</li>
+<li>Removing one edge from a cycle preserves connectivity because the rest of the cycle supplies another route.</li>
+<li>A disconnected graph has no spanning tree covering all its vertices. A <strong>minimum spanning forest</strong> contains an MST for each connected component.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why choose the cheapest crossing edge?</h1>
+<p>Split the vertices into two groups. An edge that joins the groups is a <strong>crossing edge</strong>. A spanning tree needs at least one crossing edge.</p>
+<ul>
+<li>Take a cheapest crossing edge. If an MST already contains it, we can keep it.</li>
+<li>Otherwise, add it to an MST. This creates a cycle with another crossing edge on it.</li>
+<li>Remove that other crossing edge. The result is still a spanning tree, and its cost cannot increase because the edge we added was cheapest.</li>
+</ul>
+<p>This is the <strong>cut property</strong>. In Kruskal, one side can be a current component. In Prim, one side is the growing tree.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Kruskal's algorithm</h1>
+<p><a href="https://www.youtube.com/watch?v=71UQH7Pr9kU" target="_blank" rel="noopener noreferrer">Watch the Kruskal's algorithm video</a></p>
+<ol type="1">
+<li>Start with every vertex in its own component.</li>
+<li>Consider edges in increasing weight order. Accept an edge if it joins two different components, then merge those components.</li>
+<li>Stop after accepting <code>V - 1</code> edges in a connected graph. A disjoint-set structure (union-find) can track the components.</li>
+</ol>
+<p><strong>Why use an edge list?</strong> Kruskal is the first algorithm in this module that benefits from starting with an edge list. Store each undirected edge once as <code>(from, to, weight)</code> and sort the list by weight. Kruskal can then scan it in order and use union-find to decide which edges to accept.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Trace Kruskal</h1>
+<p>Process all edges in increasing order of weight.</p>
+<table>
+<thead>
+<tr>
+<th>Edge</th>
+<th>Cost</th>
+<th>Decision</th>
+<th>Components after the decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A-B</td>
+<td>2</td>
+<td>Accept</td>
+<td>{A, B}, {C}, {D}</td>
+</tr>
+<tr>
+<td>B-C</td>
+<td>3</td>
+<td>Accept</td>
+<td>{A, B, C}, {D}</td>
+</tr>
+<tr>
+<td>A-C</td>
+<td>4</td>
+<td>Skip. A and C are already connected.</td>
+<td>{A, B, C}, {D}</td>
+</tr>
+<tr>
+<td>C-D</td>
+<td>5</td>
+<td>Accept</td>
+<td>{A, B, C, D}</td>
+</tr>
+</tbody>
+</table>
+<p>Stop after three accepted edges. The total cost is <strong>2 + 3 + 5 = 10</strong>.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Prim's algorithm</h1>
+<p><a href="https://www.youtube.com/watch?v=cplfcGZmX7I" target="_blank" rel="noopener noreferrer">Watch the Prim's algorithm video</a></p>
+<ol type="1">
+<li>Start with any vertex.</li>
+<li>Choose the lightest edge from a vertex already in the growing tree to a vertex outside it.</li>
+<li>Add the edge and its outside vertex. Repeat until all vertices are included.</li>
+</ol>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Trace Prim from D</h1>
+<p>At each step, look only at the edges that connect a vertex in the tree to a vertex outside it.</p>
+<table>
+<thead>
+<tr>
+<th>Vertices in the tree</th>
+<th>Eligible edges (cost)</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>{D}</td>
+<td>C-D (5), B-D (7)</td>
+<td>C-D (5)</td>
+</tr>
+<tr>
+<td>{C, D}</td>
+<td>B-C (3), A-C (4), B-D (7)</td>
+<td>B-C (3)</td>
+</tr>
+<tr>
+<td>{B, C, D}</td>
+<td>A-B (2), A-C (4)</td>
+<td>A-B (2)</td>
+</tr>
+</tbody>
+</table>
+<p>Prim finds the same tree as Kruskal here. Its chosen costs are 5, 3, and 2 because eligibility changes as the tree grows.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Compare the results</h1>
+<p><img src="images/mst-example-result.svg" alt="Blue edges A-B, B-C, and C-D form the minimum spanning tree. Dashed edges A-C and B-D were excluded." /></p>
+<ul>
+<li><strong>Kruskal</strong> joins separate components using the cheapest eligible edges across the graph.</li>
+<li><strong>Prim</strong> grows one tree using the cheapest edge from that tree to a new vertex.</li>
+<li>Both find a tree with minimum total weight. If weights tie, they can return different trees with the same minimum cost.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>MST versus shortest paths</h1>
+<ul>
+<li>In the example MST, traveling from <code>A</code> to <code>C</code> follows <code>A-B-C</code> and costs <strong>2 + 3 = 5</strong>.</li>
+<li>In the original graph, the direct <code>A-C</code> edge costs <strong>4</strong>. It gives the shortest route from <code>A</code> to <code>C</code>.</li>
+<li>An MST minimizes the total cost of the network. A shortest-path algorithm minimizes the cost of a route from a source.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Interactive MST visualization</h1>
+<p><a href="https://visualgo.net/en/mst?slide=1" target="_blank" rel="noopener noreferrer">Step through Prim's and Kruskal's algorithms on VisuAlgo</a></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Semester Summary</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h2>ADTs</h2>
+<ul>
+<li>List</li>
+<li>Stack</li>
+<li>Queue</li>
+<li>Deque</li>
+<li>Set</li>
+<li>Map</li>
+<li>Trees (General, Binary, BST, AVL, Heap)</li>
+<li>Graphs (directed, undirected, weighted, unweighted, cyclic, acyclic)</li>
+</ul>
+</div>
+<div class="col">
+
+<h2>Implementations</h2>
+<ul>
+<li>Array</li>
+<li>SLL</li>
+<li>Circular Array</li>
+<li>DLL</li>
+<li>Circular SLL</li>
+<li>Circular DLL</li>
+<li>Hash Table</li>
+<li>Open hashing</li>
+<li>Closed hashing</li>
+<li>Arrays of Linked Lists</li>
+</ul>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Course review: choose the structure</h1>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Structure and operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process requests in arrival order</td>
+<td>Queue. Remove the oldest request first.</td>
+</tr>
+<tr>
+<td>Undo the most recent action</td>
+<td>Stack. Pop the latest action.</td>
+</tr>
+<tr>
+<td>Retrieve a value by key</td>
+<td>Map. Look up the key in a hash table or another map implementation.</td>
+</tr>
+<tr>
+<td>Repeatedly take the smallest priority</td>
+<td>Min-heap. Remove the minimum and restore heap order.</td>
+</tr>
+<tr>
+<td>Connect sites at minimum total cost</td>
+<td>Weighted graph. Use Prim or Kruskal to find an MST.</td>
+</tr>
+</tbody>
+</table>
+<p>Name the operations the application needs, then choose a representation that supports them efficiently.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">16</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>A spanning tree connects all vertices without cycles</li>
+<li>An MST minimizes total edge weight in a connected undirected weighted graph</li>
+<li>Kruskal adds low-weight edges while avoiding cycles</li>
+<li>Prim grows a tree by connecting it to a new vertex</li>
+<li>ADTs describe behavior; representations determine implementation tradeoffs</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">17</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

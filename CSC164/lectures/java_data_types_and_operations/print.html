@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>05: Java Data Types and Operations · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>05: Java Data Types and Operations</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>05: Java Data Types and Operations</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<div style="font-size:0.6em;">
+
+<h1>Java Data Types</h1>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Used For</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byte</code></td>
+<td>Small integers</td>
+<td><code>127</code></td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>Medium integers</td>
+<td><code>32000</code></td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>Regular integers</td>
+<td><code>100</code></td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>Large integers</td>
+<td><code>123456789L</code></td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>Decimal numbers</td>
+<td><code>19.99F</code></td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>Precise decimal numbers</td>
+<td><code>3.14159</code></td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>One character</td>
+<td><code>'A'</code></td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td>True/False values</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>String</code></td>
+<td>Text</td>
+<td><code>"Hello"</code></td>
+</tr>
+</tbody>
+</table>
+<div class="slide-footer">
+
+<p>https*//<em>ww.w3schools.com/java/java_data_ty</em>es.asp</p>
+</div>
+
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<div style="font-size:0.6em;">
+
+<h1>Java Primitive Type Ranges</h1>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Minimum Value</th>
+<th>Maximum Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byte</code></td>
+<td>-128</td>
+<td>127</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>-32,768</td>
+<td>32,767</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>-2,147,483,648</td>
+<td>2,147,483,647</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>-9,223,372,036,854,775,808</td>
+<td>9,223,372,036,854,775,807</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>±1.4 × 10^-45</td>
+<td>±3.4 × 10^38</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>±4.9 × 10^-324</td>
+<td>±1.8 × 10^308</td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>0 (<code>'\u0000'</code>)</td>
+<td>65,535 (<code>'\uffff'</code>)</td>
+</tr>
+<tr>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>String</h1>
+<ul>
+<li>Slightly different from the primitive data types.</li>
+<li><code>String</code> is actually a class.</li>
+<li>We'll discuss classes in more detail later.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Defining Variables</h1>
+<ul>
+<li>Same as C++</li>
+</ul>
+<pre><code class="language-java">int age = 20;
+double gpa = 3.5;
+char grade = &#39;A&#39;;
+String name = &quot;Alex&quot;;</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Numeric Operators</h1>
+<ul>
+<li>Addition (<code>+</code>)</li>
+<li>Subtraction (<code>-</code>)</li>
+<li>Multiplication (<code>*</code>)</li>
+<li>Division (<code>/</code>)</li>
+<li>Modulus (<code>%</code>)</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Augmented Operators</h1>
+<ul>
+<li>Each numeric operator has a corresponding shorthand assignment operator.</li>
+</ul>
+<pre><code class="language-java">+=
+-=
+*=
+/=
+%=</code></pre>
+<p>Example:</p>
+<pre><code class="language-java">count += 1;
+total *= 2;</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Literals vs Variables</h1>
+<ul>
+<li>A literal is a value written directly into source code.</li>
+<li>A variable stores a value in memory RAM.</li>
+</ul>
+<p>Examples of literals:</p>
+<pre><code class="language-java">1
+1.5
+&#39;A&#39;
+&quot;hello&quot;</code></pre>
+<p>Example using variables:</p>
+<pre><code class="language-java">int x = 1; 
+// in this case, 
+// 1 is a literal, 
+// x is a variable</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Numeric Literals</h1>
+<ul>
+<li>Numeric literals can include suff*xes to specify their type.</li>
+</ul>
+<pre><code class="language-java">1.23L   // long
+1.23F   // float
+1.23D   // double</code></pre>
+<h2>Scientific Notation</h2>
+<pre><code class="language-java">1e3</code></pre>
+<p>Equivalent to:</p>
+<pre><code class="language-text">1 × 10^3 or 1000</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<div style="font-size:0.7em;">
+
+<h1>Java Operator Precedence</h1>
+<table>
+<thead>
+<tr>
+<th>Precedence</th>
+<th>Operators</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Highest</td>
+<td><code>()</code> <code>[]</code> <code>.</code></td>
+<td>Parentheses, array access, member access</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>++</code> <code>--</code> <code>+</code> <code>-</code> <code>!</code></td>
+<td>Unary operators</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>*</code> <code>/</code> <code>%</code></td>
+<td>Multiplication, Division, Modulus</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>+</code> <code>-</code></td>
+<td>Addition, Subtraction</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td>
+<td>Relational operators</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>==</code> <code>!=</code></td>
+<td>Equality operators</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>&amp;&amp;</code></td>
+<td>Logical AND</td>
+</tr>
+<tr>
+<td>8</td>
+<td>`</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>=</code> <code>+=</code> <code>-=</code> <code>*=</code> <code>/=</code> <code>%=</code></td>
+<td>Assignment operators</td>
+</tr>
+</tbody>
+</table>
+<div class="slide-footer">
+
+<p><a href="https://www.programiz.com/java-programming/operator-precedence" target="_blank" rel="noopener noreferrer">https://www.programiz.com/java-programming/operator-precedence</a></p>
+</div>
+
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Operator Precedence</h1>
+<h3>Example</h3>
+<pre><code class="language-java">int result = 2 + 3 * 4;</code></pre>
+<p>Evaluates as:</p>
+<pre><code class="language-java">int result = 2 + 12;
+int result = 14;</code></pre>
+<p>Because <code>*</code> has higher precedence than <code>+</code>.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Remember PEMDAS</h1>
+<ol type="1">
+<li>Parentheses <code>()</code></li>
+<li>Multiplication, Division, Modulus <code>* / %</code></li>
+<li>Addition, Subtraction <code>+ -</code></li>
+<li>Comparisons <code>&lt; &gt; &lt;= &gt;=</code></li>
+<li>Equality <code>== !=</code></li>
+<li>Logical AND <code>&amp;&amp;</code></li>
+<li>Logical OR <code>||</code></li>
+<li>Assignment <code>=</code></li>
+</ol>
+<h3>Example</h3>
+<pre><code class="language-java">boolean answer =
+    (5 + 2 &gt; 3) &amp;&amp; (10 % 2 == 0);</code></pre>
+<ul>
+<li><code>5 + 2</code> evaluated first</li>
+<li><code>10 % 2</code> evaluated next</li>
+<li>Comparisons evaluated</li>
+<li><code>&amp;&amp;</code> evaluated last</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Modulus review</h1>
+<ul>
+<li>Simply the remainder part of division</li>
+<li>Uses of %
+<ul>
+<li>even, odd</li>
+<li>“wrapping around”
+<ul>
+<li>something that happens every n-th time in a loop</li>
+</ul></li>
+</ul></li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Increment / Decrement</h1>
+<ul>
+<li>preincrement/predecrement
+<ul>
+<li>++var, --var</li>
+<li>Change the value and use the new value in the statement</li>
+</ul></li>
+<li>postincrement/postdecrement
+<ul>
+<li>var++, var--</li>
+<li>Use the value and use the old value in the statement</li>
+</ul></li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Java Numeric Type Promotion &amp; Demotion</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h3>Promotion ↑</h3>
+<ul>
+<li>Automatic Promotion</li>
+</ul>
+</div>
+<div class="col">
+
+<p>double</p>
+<p>⬆</p>
+<p>float</p>
+<p>⬆</p>
+<p>long</p>
+<p>⬆</p>
+<p>int</p>
+<p>⬆</p>
+<p>short</p>
+<p>⬆</p>
+<p>byte</p>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Java Numeric Type Promotion &amp; Demotion</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h3>Demotion ↓</h3>
+<ul>
+<li>Explicit Demotion</li>
+</ul>
+</div>
+<div class="col">
+
+<p>double</p>
+<p>⬇ cast</p>
+<p>float</p>
+<p>⬇ cast</p>
+<p>long</p>
+<p>⬇ cast</p>
+<p>int</p>
+<p>⬇ cast</p>
+<p>short</p>
+<p>⬇ cast</p>
+<p>byte</p>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">16</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Java Numeric Type Promotion &amp; Demotion Examples</h1>
+<pre><code class="language-java">byte b = 100;
+int n = b;          // promotion
+
+double d = 3.14;
+int x = (int)d;     // demotion</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">17</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Type casting</h1>
+<pre><code class="language-java">int smallNum = 5;
+
+System.out.print(smallNum / 2); 
+// will print 2
+
+System.out.print((double)smallNum / 2); 
+// will print 2.5</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">18</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Analogy</h1>
+<ul>
+<li>Overflow <em>can</em> occur when converting from a bigger type to a smaller type - so it must be done explicitly.</li>
+</ul>
+<div class="columns-container cols-2">
+<div class="col">
+
+<pre><code class="language-java">double bigNumber = 1234.5678;
+
+int smallNumber = (int) bigNumber; 
+// this works
+
+int smallNumber = bigNumber; 
+// this is an error</code></pre>
+</div>
+<div class="col">
+
+<p><img src="images/overflow.png" alt="Overflow illustration pouring large amount of water from a 5 gallon bucket into small 8 oz cup and water overflowing" /></p>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">19</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>String concatenation for output</h1>
+<pre><code class="language-java">int students = 5;
+System.out.print(&quot;The number of students is &quot; + students);</code></pre>
+<ul>
+<li>What’s actually happening?</li>
+<li>The students variable is being converted to a string, then “added” to the rest of the string</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">20</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Print examples of conversion</h1>
+<pre><code class="language-java">System.out.print(1 + 1);
+// this outputs 2
+System.out.print(&quot;The sum is &quot; + 1 + 1);
+// the output is The sum is 11
+// because the 1’s are being treated as strings
+System.out.print(&quot;The sum is &quot; + (1+1));
+// the output is The sum is 2
+// because the (1+1) makes the operator precedence
+// add the 1+1 as integers first,
+// THEN gets converted to a string
+// before being added to the &quot;The sum is &quot; string</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">21</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

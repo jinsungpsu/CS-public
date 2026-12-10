@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>03: Output Formatting · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>03: Output Formatting</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>03: Output Formatting</h1>
+<h2>Making things look pretty</h2>
+<div class="slide-footer">
+
+<p>Delaware Technical Community College</p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Output formatting</h1>
+<ul>
+<li>print
+<ul>
+<li>regular output</li>
+</ul></li>
+<li>println
+<ul>
+<li>output followed by printing a \n (new line)</li>
+</ul></li>
+<li>printf
+<ul>
+<li>formatted output</li>
+</ul></li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>print()</h1>
+<ul>
+<li>Displays text</li>
+<li>Cursor stays on the same line</li>
+</ul>
+<pre><code class="language-java">System.out.print(&quot;Hello&quot;);
+System.out.print(&quot; World&quot;);</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">Hello World</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>println()</h1>
+<ul>
+<li>Displays text</li>
+<li>Automatically moves to the next line</li>
+</ul>
+<pre><code class="language-java">System.out.println(&quot;Hello&quot;);
+System.out.println(&quot;World&quot;);</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">Hello
+World</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>printf()</h1>
+<ul>
+<li>Formatted output</li>
+<li>Uses placeholders called format specifiers</li>
+</ul>
+<pre><code class="language-java">String name = &quot;Jin&quot;;
+int age = 21;
+
+System.out.printf(&quot;%s is %d years old&quot;, name, age);</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">Jin is 21 years old</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Formatting Decimal Numbers</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<pre><code class="language-java">double a = 3.14159265359;
+
+System.out.printf(&quot;%f\n&quot;, a);
+System.out.printf(&quot;%5.3f\n&quot;, a);
+System.out.printf(&quot;%5.2f\n&quot;, a);</code></pre>
+<p>Format Specifier Syntax:</p>
+<pre><code class="language-java">%[width].[precision]f</code></pre>
+</div>
+<div class="col">
+
+<p>Example:</p>
+<pre><code class="language-text">%5.2f
+││ │└─ f = floating-point
+││ └── 2 digits after decimal
+│└──── minimum width = 5
+└───── start format specifier</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">3.141593
+3.142
+ 3.14</code></pre>
+<div class="slide-footer">
+
+<p><a href="https://www.geeksforgeeks.org/formatted-output-in-java/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/formatted-output-in-java/</a></p>
+</div>
+
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Common Format Specifiers</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<pre><code class="language-text">%s  String
+%d  Integer
+%f  Floating-point
+%c  Character
+%b  Boolean
+%n  Newline</code></pre>
+</div>
+<div class="col">
+
+<p>Examples:</p>
+<pre><code class="language-java">String name = &quot;Alice&quot;;
+int age = 20;
+double gpa = 3.75;
+
+System.out.printf(&quot;%s %d %.2f&quot;,
+                  name, age, gpa);</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">Alice 20 3.75</code></pre>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Width and Precision</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Format Specifier</p>
+<pre><code class="language-text">%10.2f</code></pre>
+<ul>
+<li>Width = 10</li>
+<li>Precision = 2</li>
+</ul>
+</div>
+<div class="col">
+
+<p>Output:</p>
+<pre><code class="language-text">      3.14</code></pre>
+<p>Meaning:</p>
+<ul>
+<li>Total field width is at least 10</li>
+<li>Number is rounded to 2 decimal places</li>
+<li>Extra space is filled with blanks</li>
+</ul>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>String Placeholders</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<pre><code class="language-java">String firstName = &quot;Jane&quot;;
+String lastName = &quot;Smith&quot;;
+
+System.out.printf(
+    &quot;Student: %s %s&quot;,
+    firstName,
+    lastName
+);</code></pre>
+</div>
+<div class="col">
+
+<p>Output:</p>
+<pre><code class="language-text">Student: Jane Smith</code></pre>
+<ul>
+<li><code>%s</code> inserts a String value</li>
+<li>Values replace placeholders in order</li>
+</ul>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Multiple Placeholders</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<pre><code class="language-java">String name = &quot;Bob&quot;;
+int age = 18;
+double grade = 92.456;
+
+System.out.printf(
+    &quot;%s is %d years old and has a %.1f average&quot;,
+    name,
+    age,
+    grade
+);</code></pre>
+</div>
+<div class="col">
+
+<p>Output:</p>
+<pre><code class="language-text">Bob is 18 years old and has a 92.5 average</code></pre>
+<ul>
+<li>First placeholder receives first variable</li>
+<li>Second placeholder receives second variable</li>
+<li>Third placeholder receives third variable</li>
+</ul>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Placeholder Matching</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Correct:</p>
+<pre><code class="language-java">int age = 21;
+
+System.out.printf(&quot;%d&quot;, age);</code></pre>
+<p>Incorrect:</p>
+<pre><code class="language-java">int age = 21;
+
+System.out.printf(&quot;%s&quot;, age);</code></pre>
+</div>
+<div class="col">
+
+<p>Rule:</p>
+<ul>
+<li><code>%d</code> → integer</li>
+<li><code>%f</code> → decimal number</li>
+<li><code>%s</code> → string</li>
+<li><code>%c</code> → character</li>
+</ul>
+<p>Use the placeholder that matches the data type.</p>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Quick Reference</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<pre><code class="language-text">%f      default decimal formatting
+%.2f    2 digits after decimal
+%8.2f   width 8, precision 2
+%d      integer
+%s      string
+%c      character
+%b      boolean
+%n      newline</code></pre>
+</div>
+<div class="col">
+
+<p>Remember:</p>
+<ul>
+<li>Width controls spacing</li>
+<li>Precision controls decimal places</li>
+<li><code>printf()</code> combines text and variables into a formatted message</li>
+</ul>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>More Examples</h1>
+<h2>Simplify output code</h2>
+<pre><code class="language-java">System.out.printf(&quot;Hi my name is %s&quot;, name);</code></pre>
+<p>instead of</p>
+<pre><code class="language-java">System.out.printf(&quot;Hi my name is &quot; + name);</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>More Examples</h1>
+<h2>Multiple variables</h2>
+<pre><code class="language-java">System.out.printf(&quot;i my name is %s %s&quot;, firstName, lastName);
+System.out.printf(&quot;Hi my name is %s %s and my age is %d and my grade is %.2f&quot;, 
+    firstName, lastName, age, grade);</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

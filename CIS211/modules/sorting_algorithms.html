@@ -1,0 +1,1836 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>Sorting Algorithms</title>
+<link rel="stylesheet" href="../../assets/lecture/reading.css">
+<body class="module-reader">
+<header class="reader-header">
+<nav aria-label="Module navigation"><a href="../index.html">All lectures</a>
+<a href="recursion.html">Previous module</a>
+<a href="trees.html">Next module</a></nav>
+<h1>Sorting Algorithms</h1><p>CIS211</p>
+<details><summary>Jump to lecture</summary><ul>
+<li><a href="#sorting_basics">01: Sorting Fundamentals: Simple Sorts and Shell Sort</a></li>
+<li><a href="#comparison_sorts">02: Divide and Conquer: Merge Sort and Quick Sort</a></li>
+<li><a href="#specialized_sorts">03: Non-Comparison and Hybrid Sorting</a></li>
+</ul></details></header>
+<main><article id="sorting_basics">
+<header><h2>01: Sorting Fundamentals: Simple Sorts and Shell Sort</h2><a href="../lectures/sorting_basics/lecture.html">View slides</a> · <a href="../lectures/sorting_basics/print.html">Print handout</a></header>
+<section>
+<h1>01: Sorting Fundamentals: Simple Sorts and Shell Sort</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Compare sorting strategies through an activity</li>
+<li>Identify time, space, and stability tradeoffs</li>
+<li>Define a natural ordering for objects with <code>Comparable&lt;T&gt;</code></li>
+<li>Trace selection, bubble, and insertion sorts</li>
+<li>Extend insertion sort using Shell sort's decreasing gaps</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What is Sorting?</h1>
+<ul>
+<li>Arrange elements in ascending or descending order</li>
+<li>Used for searching and data organization</li>
+</ul>
+<p>Common algorithms:</p>
+<ul>
+<li>Bubble Sort</li>
+<li>Selection Sort</li>
+<li>Insertion Sort</li>
+<li>Shell Sort</li>
+<li>Merge Sort</li>
+<li>Quick Sort</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why is Sorting Important?</h1>
+<ul>
+<li>Enables Binary Search</li>
+<li>Organizes data</li>
+<li>Improves database indexing</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Comparing Objects for Sorting</h1>
+<ul>
+<li>A comparison sort needs to decide which of two elements comes first.</li>
+<li>A Java class implements <code>Comparable&lt;T&gt;</code> to define its <strong>natural order</strong>, the default order used when sorting its objects.</li>
+<li>Read <code>a.compareTo(b)</code> as “Where does <code>a</code> belong relative to <code>b</code>?”</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Meaning for ascending order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Negative</td>
+<td><code>a</code> comes before <code>b</code></td>
+</tr>
+<tr>
+<td>Zero</td>
+<td><code>a</code> and <code>b</code> tie under this ordering</td>
+</tr>
+<tr>
+<td>Positive</td>
+<td><code>a</code> comes after <code>b</code></td>
+</tr>
+</tbody>
+</table>
+<p>Check the sign using <code>&lt; 0</code>, <code>== 0</code>, or <code>&gt; 0</code>. Any negative or positive value can represent the corresponding result.</p>
+
+</section>
+<section>
+
+
+<h1>Implementing Comparable</h1>
+<pre><code class="language-java">class Task implements Comparable&lt;Task&gt; {
+    final int priority;
+
+    Task(int priority) {
+        this.priority = priority;
+    }
+
+    @Override
+    public int compareTo(Task other) {
+        return Integer.compare(this.priority, other.priority);
+    }
+}</code></pre>
+<p>Smaller priority numbers come first. Two tasks with the same priority tie in the sort even if they are separate objects.</p>
+
+</section>
+<section>
+
+
+<h1>Sorting Comparable Objects</h1>
+<pre><code class="language-java">import java.util.Arrays;
+
+// Inside a method:
+Task[] tasks = {new Task(30), new Task(10), new Task(20)};
+Arrays.sort(tasks);
+// Priorities are now 10, 20, 30.</code></pre>
+<ul>
+<li><code>Arrays.sort(tasks)</code> uses the natural order defined by <code>Task.compareTo</code>.</li>
+<li>In selection sort, <code>tasks[j].compareTo(tasks[minIndex]) &lt; 0</code> means the candidate becomes the new minimum.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Sorting Activity</h1>
+<ul>
+<li>Sort the cards</li>
+<li>Restriction: You are not allowed to put the cards down</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Sorting Activity</h1>
+<ul>
+<li>Sort the cards</li>
+<li>You can put the cards down</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Sorting Activity</h1>
+<ul>
+<li>Sort the cards</li>
+<li>Get someone to help you</li>
+<li>Restriction: You are not allowed to put the cards down</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Sorting Activity</h1>
+<ul>
+<li>Sort the cards</li>
+<li>Get someone to help you</li>
+<li>You can put the cards down</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Reflection/Discussion</h1>
+<ul>
+<li>How fast was each strategy?</li>
+<li>How much extra space was used?</li>
+<li>Every strategy has pros and cons</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Classification of Sorting Algorithms</h1>
+<ul>
+<li>Time Complexity</li>
+<li>Space Complexity</li>
+<li>Stability</li>
+<li>Recursive vs Non-Recursive</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Sorting Time and Space Complexity Overview</h1>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>Best</th>
+<th>Worst</th>
+<th>Space</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selection</td>
+<td>O(n²)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>In-place</td>
+</tr>
+<tr>
+<td>Bubble</td>
+<td>O(n) with early exit</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>Shown code has no early exit</td>
+</tr>
+<tr>
+<td>Insertion</td>
+<td>O(n)</td>
+<td>O(n²)</td>
+<td>O(1)</td>
+<td>Almost-sorted</td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>Gap-dependent</td>
+<td>Gap-dependent</td>
+<td>O(1)</td>
+<td>Gap sequence matters</td>
+</tr>
+<tr>
+<td>Merge</td>
+<td>O(n log n)</td>
+<td>O(n log n)</td>
+<td>O(n)</td>
+<td>Stable</td>
+</tr>
+<tr>
+<td>Quick</td>
+<td>O(n log n)</td>
+<td>O(n²)</td>
+<td>O(log n) typical; O(n) worst</td>
+<td>Includes recursion stack</td>
+</tr>
+</tbody>
+</table>
+<p>Specialized sorts use different cost models; we will compare those separately.</p>
+
+</section>
+<section>
+
+
+<h1>Reading the Sorting Tables</h1>
+<ul>
+<li><strong>Across a row:</strong> follow array positions or separate groups from left to right</li>
+<li><strong>Down the rows:</strong> follow successive passes, iterations, or recursion levels, as labeled</li>
+<li><strong>Iteration:</strong> one repetition of a loop; an outer pass usually contains several inner iterations</li>
+<li><strong>Sorted run:</strong> a consecutive group already in order; it may still need merging or shifting</li>
+</ul>
+<p>Table height counts the stages shown; row width and the work hidden inside each stage also matter.</p>
+
+</section>
+<section>
+
+
+<h1>Selection Sort</h1>
+<ul>
+<li>Select smallest element</li>
+<li>Swap into correct position</li>
+<li>Each pass grows a sorted section on the left</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Selection Sort Code</h1>
+<pre><code class="language-java">void selectionSort(int arr[]) {
+    int n = arr.length;
+    for (int i = 0; i &lt; n - 1; i++) {
+        int minIdx = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            if (arr[j] &lt; arr[minIdx]) {
+                minIdx = j;
+            }
+        }
+        int temp = arr[minIdx];
+        arr[minIdx] = arr[i];
+        arr[i] = temp;
+    }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Selection Sort: Passes Down, Positions Across</h1>
+<p><strong>Bold values are fixed in their final positions.</strong> Each row follows a complete scan for the next minimum.</p>
+<table>
+<thead>
+<tr>
+<th>After outer pass</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>5</td>
+<td>2</td>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>1</strong></td>
+<td>2</td>
+<td>4</td>
+<td>5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>1</strong></td>
+<td><strong>2</strong></td>
+<td>4</td>
+<td>5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>1</strong></td>
+<td><strong>2</strong></td>
+<td><strong>3</strong></td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>1</strong></td>
+<td><strong>2</strong></td>
+<td><strong>3</strong></td>
+<td><strong>4</strong></td>
+<td><strong>5</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The sorted left section grows; the unsorted right section shrinks</li>
+<li>Inner comparisons per pass: 4 + 3 + 2 + 1; an unchanged row still costs work</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Selection Sort: Big Ideas</h1>
+<ul>
+<li><strong>Sections:</strong> a sorted section grows on the left; the unsorted section shrinks on the right</li>
+<li><strong>Final positions:</strong> each pass fixes the next smallest value at the end of the sorted section; that section is finished, while unsorted values may still move</li>
+<li><strong>Comparisons:</strong> finding the next minimum still requires scanning the remaining values</li>
+<li><strong>Movement:</strong> at most one swap per pass, even if many comparisons are needed</li>
+<li><strong>Tradeoff:</strong> O(1) extra space, but O(n²) time and no usual stability guarantee</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>From Selection to Bubble Sort</h1>
+<ul>
+<li>Selection sort searches the whole unsorted section before swapping</li>
+<li>What if we fix out-of-order neighbors as soon as we find them?</li>
+<li>Bubble sort makes that change: compare the work saved or added, not just the final result</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Bubble Sort</h1>
+<ul>
+<li>Swaps adjacent elements</li>
+<li>Each pass moves the largest remaining value to the right end</li>
+<li>Repeat on the remaining unsorted section</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Bubble Sort Code</h1>
+<pre><code class="language-java">void bubbleSort(int arr[]) {
+    int n = arr.length;
+    for (int i = 0; i &lt; n - 1; i++) {
+        for (int j = 0; j &lt; n - i - 1; j++) {
+            if (arr[j] &gt; arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Bubble Sort: Passes Down, Positions Across</h1>
+<p><strong>Bold values are fixed in their final positions.</strong> Within each row's pass, comparisons move left to right.</p>
+<table>
+<thead>
+<tr>
+<th>After outer pass</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>5</td>
+<td>2</td>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+<td><strong>4</strong></td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td><strong>3</strong></td>
+<td><strong>4</strong></td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>1</strong></td>
+<td><strong>2</strong></td>
+<td><strong>3</strong></td>
+<td><strong>4</strong></td>
+<td><strong>5</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The sorted right section grows; each pass skips that finished section</li>
+<li>The shown code still performs the fourth pass, even though the third row is already sorted</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Bubble Sort: Big Ideas</h1>
+<ul>
+<li><strong>Sections:</strong> an unsorted section remains on the left; a sorted section grows on the right</li>
+<li><strong>Final positions:</strong> each pass fixes the largest remaining value at the start of the sorted section; that section is finished, while unsorted values may still move</li>
+<li><strong>Movement:</strong> a value may need many neighboring swaps to reach its position</li>
+<li><strong>Existing order:</strong> an early-exit check can detect a pass with no swaps; the shown code does not include it</li>
+<li><strong>Tradeoff:</strong> stable with strict comparisons and O(1) extra space, but O(n²) worst-case time</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Selection Sort vs Bubble Sort</h1>
+<table>
+<thead>
+<tr>
+<th>Difference</th>
+<th>Selection Sort</th>
+<th>Bubble Sort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strategy</td>
+<td>Find the smallest remaining value</td>
+<td>Swap out-of-order neighbors</td>
+</tr>
+<tr>
+<td>After each pass</td>
+<td>Smallest remaining value is fixed on the left</td>
+<td>Largest remaining value is fixed on the right</td>
+</tr>
+<tr>
+<td>Swaps</td>
+<td>At most one per pass</td>
+<td>May swap many times per pass</td>
+</tr>
+<tr>
+<td>Already sorted input</td>
+<td>Still scans the remaining values</td>
+<td>Can stop early with a no-swap check</td>
+</tr>
+</tbody>
+</table>
+<p>Both use O(1) extra space and take O(n²) time in the worst case.</p>
+
+</section>
+<section>
+
+
+<h1>Choosing Selection Sort or Bubble Sort</h1>
+<ul>
+<li><strong>Choose selection sort when swaps are expensive:</strong> it makes at most one swap per pass</li>
+<li><strong>Choose bubble sort for already or nearly sorted data:</strong> a no-swap check can end the sort early</li>
+<li><strong>Choose bubble sort when equal values must keep their original order:</strong> swap only when the left value is larger; standard selection sort is not stable</li>
+<li><strong>For large datasets:</strong> prefer a more efficient algorithm; both can require O(n²) work</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Beyond These Two Sorts</h1>
+<ul>
+<li><strong>Neither scales well:</strong> O(n²) work becomes costly as the dataset grows</li>
+<li><strong>Their comparison gives us a framework:</strong> count comparisons, swaps, and extra storage—not just steps in the code</li>
+<li><strong>Input matters:</strong> size, existing order, and the cost of moving values can change which approach works best</li>
+<li><strong>Use these questions for every sort:</strong> Can it skip unnecessary work? Does it preserve equal-key order? What tradeoffs does it make?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Insertion Sort</h1>
+<ul>
+<li>Builds sorted section one item at a time</li>
+<li>Shift larger values right to make room for the next item</li>
+<li>Like placing a new card into an already-sorted hand</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Insertion Sort Code</h1>
+<pre><code class="language-java">void insertionSort(int arr[]) {
+    int n = arr.length;
+    for (int i = 1; i &lt; n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; arr[j] &gt; key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Insertion Sort: A Sorted Run That Can Still Move</h1>
+<p><strong>Bold marks the sorted prefix, not guaranteed final positions.</strong> Each row inserts one more item.</p>
+<table>
+<thead>
+<tr>
+<th>After insertion</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td><strong>5</strong></td>
+<td>2</td>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>i = 1</td>
+<td><strong>2</strong></td>
+<td><strong>5</strong></td>
+<td>4</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>i = 2</td>
+<td><strong>2</strong></td>
+<td><strong>4</strong></td>
+<td><strong>5</strong></td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>i = 3</td>
+<td><strong>1</strong></td>
+<td><strong>2</strong></td>
+<td><strong>4</strong></td>
+<td><strong>5</strong></td>
+<td>3</td>
+</tr>
+<tr>
+<td>i = 4</td>
+<td><strong>1</strong></td>
+<td><strong>2</strong></td>
+<td><strong>3</strong></td>
+<td><strong>4</strong></td>
+<td><strong>5</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Watch 5 move right as the sorted prefix grows</li>
+<li>The inner loop shifts as many larger values as needed; one row is not one comparison</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Insertion Sort vs Bubble Sort Video</h1>
+<p><img src="../lectures/sorting_basics/images/sorting-animation-orange-robot.jpg" alt="Sorting animation preview" /></p>
+<p><a href="https://www.youtube.com/watch?v=TZRWRjq2CAg" target="_blank" rel="noopener noreferrer">Watch: Insertion Sort vs Bubble Sort</a></p>
+
+</section>
+<section>
+
+
+<h1>Insertion Sort: Big Ideas</h1>
+<ul>
+<li><strong>Small or nearly sorted input:</strong> little work is needed to place each item</li>
+<li><strong>Growing input:</strong> insert the next value into an already-sorted section</li>
+<li><strong>Sorted does not mean final:</strong> the sorted section grows, but its values may shift again as new items are inserted; selection and bubble sort fix one more value in its final position each pass</li>
+<li><strong>Movement costs:</strong> shifting can avoid repeated swaps, but still moves many values on difficult input</li>
+<li><strong>Know its limit:</strong> reverse-sorted data requires many shifts; a larger dataset may need another strategy</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Comparing the Three Simple Sorts</h1>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Selection</th>
+<th>Bubble</th>
+<th>Insertion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How do values move?</td>
+<td>One chosen value is swapped into place</td>
+<td>Repeated neighbor swaps</td>
+<td>Larger values shift to make room</td>
+</tr>
+<tr>
+<td>Can existing order help?</td>
+<td>Little benefit</td>
+<td>Yes, with an early-exit check</td>
+<td>Yes, fewer shifts are needed</td>
+</tr>
+<tr>
+<td>Keeps equal-key order?</td>
+<td>Usually not</td>
+<td>Yes, with strict comparisons</td>
+<td>Yes, with strict comparisons</td>
+</tr>
+</tbody>
+</table>
+<p>All three use O(1) extra space and have O(n²) worst-case time.</p>
+
+</section>
+<section>
+
+
+<h1>From Insertion Sort to Shell Sort</h1>
+<ul>
+<li>Insertion sort shifts larger values one position at a time</li>
+<li>A value far from its destination can require many shifts</li>
+<li>Shell sort first compares values farther apart, then finishes with ordinary insertion sort</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Shell Sort</h1>
+<ul>
+<li>Extends insertion sort with a decreasing gap sequence</li>
+<li>Sorts groups of elements that are a gap apart</li>
+<li>Ends with gap 1: insertion sort on a mostly ordered array</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Shell Sort Code</h1>
+<pre><code class="language-java">void shellSort(int arr[]) {
+    int n = arr.length;
+    for (int gap = n / 2; gap &gt; 0; gap /= 2) {
+        for (int i = gap; i &lt; n; i++) {
+            int temp = arr[i];
+            int j;
+            for (j = i; j &gt;= gap &amp;&amp; arr[j-gap] &gt; temp; j -= gap) {
+                arr[j] = arr[j-gap];
+            }
+            arr[j] = temp;
+        }
+    }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Shell Sort: Gaps and Inner Iterations</h1>
+<p>The shown code uses gaps 3, then 1 for six items.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>gap 3, i = 3</td>
+<td>3</td>
+<td>5</td>
+<td>4</td>
+<td>6</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>gap 3, i = 4</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+<td>6</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>gap 3, i = 5</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>gap 1, after all 5 insertions</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Gap 3 orders the spaced groups (0, 3), (1, 4), and (2, 5)</li>
+<li>Two gap passes contain many iterations; the final row compresses five insertions</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Shell Sort vs Insertion Sort</h1>
+<p><img src="../lectures/sorting_basics/images/shell-insertion-sort-comparison.jpg" alt="Shell sort and insertion sort comparison preview" /></p>
+<p><a href="https://www.youtube.com/watch?v=g06hNBhoS1k" target="_blank" rel="noopener noreferrer">Watch: Shell Sort</a></p>
+
+</section>
+<section>
+
+
+<h1>Shell Sort: Big Ideas</h1>
+<ul>
+<li><strong>Compared with insertion sort:</strong> large gaps move misplaced values farther in one step</li>
+<li><strong>Memory stays small:</strong> the array is rearranged in place</li>
+<li><strong>Performance depends on the gaps:</strong> a different gap sequence changes the work required</li>
+<li><strong>Tradeoff:</strong> long-distance moves can change the relative order of equal keys</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Sorting organizes data and supports efficient searching</li>
+<li>Selection sort chooses the next smallest item</li>
+<li>Bubble sort exchanges out-of-order neighbors</li>
+<li>Insertion sort extends a sorted prefix</li>
+<li>Shell sort uses decreasing gaps to move values farther before a final insertion-sort pass</li>
+<li>Algorithm choices depend on input and resource tradeoffs</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Next: Divide the Work Differently</h1>
+<ul>
+<li>These sorts improve order through repeated passes over the array</li>
+<li>Could sorting smaller pieces avoid repeatedly working through the whole unsorted section?</li>
+<li>Next, compare merge sort and quicksort: two ways to divide a problem into smaller sorting jobs</li>
+</ul>
+
+</section>
+</article>
+<article id="comparison_sorts">
+<header><h2>02: Divide and Conquer: Merge Sort and Quick Sort</h2><a href="../lectures/comparison_sorts/lecture.html">View slides</a> · <a href="../lectures/comparison_sorts/print.html">Print handout</a></header>
+<section>
+<h1>02: Divide and Conquer: Merge Sort and Quick Sort</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Apply divide and conquer</li>
+<li>Connect balanced recursive splits to O(n log n) work</li>
+<li>Compare merging with pivot-based partitioning</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Divide and Conquer</h1>
+<ul>
+<li><strong>Divide:</strong> split a problem into smaller subproblems</li>
+<li><strong>Conquer:</strong> solve each subproblem recursively, stopping at a simple base case</li>
+<li><strong>Combine:</strong> use the smaller results to finish the original problem</li>
+<li>Merge sort divides by position; quicksort divides by value using a pivot</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Where Does log n Come From?</h1>
+<ul>
+<li>With balanced splits, each subproblem is about half as large as its parent</li>
+<li>Follow one branch: 16 → 8 → 4 → 2 → 1</li>
+<li>Halving 16 takes 4 steps: log₂ 16 = 4</li>
+<li>In general, balanced halving creates about log₂ n levels of splitting</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why n log n Work?</h1>
+<ul>
+<li>Count the work across <strong>all subproblems at one level</strong>, not just one branch</li>
+<li>Merge sort processes about n items per level: n, then 2 × n/2, then 4 × n/4</li>
+<li>O(n) work per level × O(log n) levels gives O(n log n) total work</li>
+<li>This pattern applies when the splits stay balanced and the total work per level is linear</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Divide and Conquer Is Not Automatically n log n</h1>
+<ul>
+<li>Merge sort splits into near-equal halves, so its depth stays logarithmic</li>
+<li>Quicksort has the same pattern when its partitions are reasonably balanced</li>
+<li>Repeated 1-versus-(n−1) quicksort splits can require n + (n−1) + ... + 1 work: O(n²)</li>
+<li>Ask both questions: <strong>How many levels? How much work per level?</strong></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Merge Sort</h1>
+<ul>
+<li>Divide and Conquer</li>
+<li>Split until each piece has one item, then merge sorted pieces</li>
+<li>During a merge, repeatedly take the smaller front item</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Merge Sort Code</h1>
+<pre><code class="language-java">void mergeSort(int arr[], int l, int r) {
+    if (l &lt; r) {
+        int m = l + (r - l) / 2;
+        mergeSort(arr, l, m);
+        mergeSort(arr, m + 1, r);
+        merge(arr, l, m, r);
+    }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Merge Sort: Splits Across, Levels Down</h1>
+<p>Each bracket is one subproblem. Rows group calls at the same recursion depth.</p>
+<table>
+<thead>
+<tr>
+<th>Depth</th>
+<th>Subproblems across the row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>[8 3 6 1 7 2 5 4]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>[8 3 6 1] [7 2 5 4]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>[8 3] [6 1] [7 2] [5 4]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>[8] [3] [6] [1] [7] [2] [5] [4]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Eight items need only three levels of splitting to reach single items</li>
+<li>The pieces get smaller while the total number of items across each row stays eight</li>
+<li>Java completes recursive branches in order; this table groups levels, not simultaneous execution</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Merge Sort: Sorted Runs Grow During Merging</h1>
+<p>Read downward as completed smaller results are combined into larger sorted runs.</p>
+<table>
+<thead>
+<tr>
+<th>Merge stage</th>
+<th>Sorted runs across the row</th>
+<th>Items processed at this stage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single-item runs</td>
+<td>[8] [3] [6] [1] [7] [2] [5] [4]</td>
+<td>Base cases</td>
+</tr>
+<tr>
+<td>Runs of 2</td>
+<td>[3 8] [1 6] [2 7] [4 5]</td>
+<td>4 merges × 2 = 8</td>
+</tr>
+<tr>
+<td>Runs of 4</td>
+<td>[1 3 6 8] [2 4 5 7]</td>
+<td>2 merges × 4 = 8</td>
+</tr>
+<tr>
+<td>Run of 8</td>
+<td>[1 2 3 4 5 6 7 8]</td>
+<td>1 merge × 8 = 8</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Sorted runs are not yet in their final global positions until merged with the other runs</li>
+<li>O(n) processing per merge level × O(log n) merge levels gives O(n log n)</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Merge Sort: One Merge Step</h1>
+<ul>
+<li>Start with two already-sorted halves: [2, 7] and [3, 5]</li>
+<li>Compare the front values and take the smaller: 2, then 3, then 5</li>
+<li>When one half is empty, copy the remainder: 7</li>
+<li>The result [2, 3, 5, 7] is sorted; each item is copied once during this merge</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Merge Sort: Big Ideas</h1>
+<ul>
+<li><strong>Choose it for a time guarantee:</strong> standard merge sort takes O(n log n), even on unfavorable input</li>
+<li><strong>Budget for storage:</strong> the usual array implementation needs O(n) extra space</li>
+<li><strong>Preserve equal-key order:</strong> take from the left half first when keys tie</li>
+<li><strong>Compare the work:</strong> merging copies values in order instead of repeatedly swapping neighbors</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>From Merge Sort to Quick Sort</h1>
+<ul>
+<li>Merge sort splits by position, then does the main ordering work while merging</li>
+<li>Quicksort partitions by value before recursively sorting the resulting groups</li>
+<li>The key comparison: predictable splits and extra storage versus in-place partitioning and pivot-dependent balance</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Quick Sort</h1>
+<ul>
+<li>Uses pivot element</li>
+<li>Partitioning separates smaller and larger values around the pivot</li>
+<li>Recursively sort the two sides</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Quick Sort Code</h1>
+<pre><code class="language-java">int partition(int arr[], int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;
+    for (int j = low; j &lt; high; j++) {
+        if (arr[j] &lt; pivot) {
+            i++;
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+    }
+    int temp = arr[i + 1];
+    arr[i + 1] = arr[high];
+    arr[high] = temp;
+    return i + 1;
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Quick Sort: After Partitioning</h1>
+<ul>
+<li>The shown partition function puts the pivot at its final sorted index</li>
+<li>Recursively sort the values to its left and right, excluding the pivot</li>
+<li>Stop when a subarray has zero or one item; no merge step is needed</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Quick Sort: Balanced Partitions Across the Row</h1>
+<p>Use the code's <strong>last-item pivot</strong>. Bold pivots are fixed; brackets are the remaining subproblems.</p>
+<table>
+<thead>
+<tr>
+<th>Stage grouped by depth</th>
+<th>Array and partitions across the row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>[1 3 2 6 5 7 4]</td>
+</tr>
+<tr>
+<td>Partition at depth 0</td>
+<td>[1 3 2] <strong>4</strong> [5 7 6]</td>
+</tr>
+<tr>
+<td>Partition at depth 1</td>
+<td>[1] <strong>2</strong> [3] <strong>4</strong> [5] <strong>6</strong> [7]</td>
+</tr>
+<tr>
+<td>Base cases at depth 2</td>
+<td><strong>1 2 3 4 5 6 7</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Both sides keep shrinking quickly; singleton subproblems require no partition scan</li>
+<li>A partition groups values but does not sort each group internally</li>
+<li>Rows group recursion depth; the code processes the left branch before the right</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Quick Sort: Balanced vs Uneven Table Height</h1>
+<p>Same seven items; last-item pivot. Cells show <strong>subproblem sizes</strong>, not values. Fixed pivots are omitted.</p>
+<table>
+<thead>
+<tr>
+<th>Depth</th>
+<th>Balanced example</th>
+<th>Already-sorted input: uneven splits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>[7]</td>
+<td>[7]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>[3] [3]</td>
+<td>[6]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>[1] [1] [1] [1] — stop</td>
+<td>[5]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Finished</td>
+<td>[4]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Finished</td>
+<td>[3]</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Finished</td>
+<td>[2]</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Finished</td>
+<td>[1] — stop</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Balanced splits make a short table: O(log n) depth and O(n log n) total work</li>
+<li>Uneven splits make a tall table: O(n) depth and shrinking scans totaling O(n²)</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Quick Sort Video</h1>
+<p><img src="../lectures/comparison_sorts/images/quicksort-partition-preview.jpg" alt="Quicksort partition preview" /></p>
+<p><a href="https://www.youtube.com/watch?v=kUon6854joI" target="_blank" rel="noopener noreferrer">Watch: Quick Sort</a></p>
+<p><a href="https://www.youtube.com/watch?v=aXXWXz5rF64" target="_blank" rel="noopener noreferrer">Robot Quicksort Video</a></p>
+<p><a href="https://www.youtube.com/watch?v=3San3uKKHgg" target="_blank" rel="noopener noreferrer">Optional fun video: Quick Sort — Hungarian Dance</a></p>
+
+</section>
+<section>
+
+
+<h1>Quick Sort: Pivot Choices</h1>
+<ul>
+<li>Efficient when pivot choice is good</li>
+<li>Strategies:
+<ul>
+<li>First item</li>
+<li>Last item</li>
+<li>Random pivot</li>
+<li>Median of three</li>
+</ul></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Quick Sort: Big Ideas</h1>
+<ul>
+<li><strong>Balanced partitions:</strong> usually give O(n log n) work</li>
+<li><strong>Unbalanced partitions:</strong> can lead to O(n²), such as sorted input with the shown last-item pivot</li>
+<li><strong>Memory tradeoff:</strong> partitioning is in place, but recursive calls still use stack space</li>
+<li><strong>Equal keys:</strong> the usual in-place version is not stable; pivot strategy and duplicate handling matter</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Merge Sort vs Quick Sort Video</h1>
+<p><a href="https://www.youtube.com/watch?v=es2T6KY45cA" target="_blank" rel="noopener noreferrer">Watch: Merge Sort vs Quick Sort</a></p>
+
+</section>
+<section>
+
+
+<h1>Choosing Between Merge Sort and Quick Sort</h1>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Consider</th>
+<th>Watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Predictable time and stable output</td>
+<td>Merge sort</td>
+<td>Extra array storage</td>
+</tr>
+<tr>
+<td>Good typical speed with in-place partitioning</td>
+<td>Quick sort</td>
+<td>Bad partitions, recursion depth, instability</td>
+</tr>
+</tbody>
+</table>
+<p>Choose based on the input and requirements, not the algorithm's name alone.</p>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Balanced splitting with linear work per level leads to O(n log n)</li>
+<li>Merge sort recursively divides and merges data</li>
+<li>Quicksort partitions values around a pivot</li>
+<li>Pivot choices and extra storage affect performance</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Next: Use More Than Comparisons</h1>
+<ul>
+<li>So far, ordering comes from comparing one value with another</li>
+<li>What if the keys have a small range, useful groups, or a fixed number of digits?</li>
+<li>Next, compare algorithms that exploit those properties and ask what work and storage replace comparisons</li>
+</ul>
+
+</section>
+</article>
+<article id="specialized_sorts">
+<header><h2>03: Non-Comparison and Hybrid Sorting</h2><a href="../lectures/specialized_sorts/lecture.html">View slides</a> · <a href="../lectures/specialized_sorts/print.html">Print handout</a></header>
+<section>
+<h1>03: Non-Comparison and Hybrid Sorting</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Explore counting, bucket, and radix sorts</li>
+<li>Identify restrictions on supported data</li>
+<li>Consider hybrid algorithms and library sorting</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Non-comparison Sorting</h1>
+<p>Examples:</p>
+<ul>
+<li>Counting Sort</li>
+<li>Radix Sort</li>
+<li>Bucket Sort</li>
+</ul>
+<p>Only works for restricted data.</p>
+
+</section>
+<section>
+
+
+<h1>Read the Cost Model Carefully</h1>
+<ul>
+<li><strong>n:</strong> number of items being sorted</li>
+<li><strong>Counting sort:</strong> O(n + r), where r is the size of the supported value range</li>
+<li><strong>Radix sort:</strong> O(d(n + b)) with counting-based passes; d is the number of digits and b the digit base</li>
+<li>A linear-looking runtime is useful only when its other parameters stay manageable</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Counting Sort</h1>
+<ul>
+<li>Uses count array</li>
+<li>Count how often each value occurs instead of comparing pairs</li>
+<li>Read the counts in key order to build the sorted output</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Counting Sort: Iterations Update Counts</h1>
+<p>Input: [3, 1, 2, 1]. Columns are <strong>keys</strong>, and cells are counts rather than array positions.</p>
+<table>
+<thead>
+<tr>
+<th>Input iteration</th>
+<th>Count of 1</th>
+<th>Count of 2</th>
+<th>Count of 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Read 3</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Read 1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Read 2</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Read 1</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>After counting, scan the keys in order: two 1s, one 2, one 3 → [1, 1, 2, 3]</li>
+<li>Work includes the input scan <strong>and</strong> the key-range scan; counts are not sorted runs</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Counting Sort Video</h1>
+<p><img src="../lectures/specialized_sorts/images/counting-sort-video-preview.jpg" alt="Counting sort preview" /></p>
+<p><a href="https://www.youtube.com/watch?v=OKd534EWcdk" target="_blank" rel="noopener noreferrer">Watch: Counting Sort</a></p>
+
+</section>
+<section>
+
+
+<h1>Counting Sort: Big Ideas</h1>
+<ul>
+<li><strong>Work:</strong> count the items and process the supported value range</li>
+<li><strong>Memory:</strong> a count for every possible key can be wasteful when the range is large</li>
+<li><strong>Requirements:</strong> keys must map to discrete indices; arbitrary decimals do not work directly</li>
+<li><strong>Stability:</strong> sorting records stably requires placing equal-key records in their original order</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>From Counting Values to Grouping Ranges</h1>
+<ul>
+<li>Counting sort gives each possible value its own count</li>
+<li>What if several nearby values share a bucket instead?</li>
+<li>Bucket sort saves the exact ordering work for smaller groups, so their sizes matter</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Bucket Sort</h1>
+<ul>
+<li>Scatter values into ordered ranges, such as scores 0–9, 10–19, and so on</li>
+<li>Sort the values within each bucket</li>
+<li>Gather the buckets in range order</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Bucket Sort: Groups Across, Stages Down</h1>
+<p>Input: [23, 8, 17, 4, 21, 12]. Each column holds a value range.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Bucket 0–9</th>
+<th>Bucket 10–19</th>
+<th>Bucket 20–29</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before distribution</td>
+<td>[]</td>
+<td>[]</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>After distributing all 6 items</td>
+<td>[8 4]</td>
+<td>[17 12]</td>
+<td>[23 21]</td>
+</tr>
+<tr>
+<td>After sorting within each bucket</td>
+<td>[4 8]</td>
+<td>[12 17]</td>
+<td>[21 23]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Gather left to right: [4, 8, 12, 17, 21, 23]</li>
+<li>Each stage contains iterations; the bucket-sorting row hides each inner sort's work</li>
+<li>If all values land in one bucket, the inner sorting job is still large</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Bucket Sort Video</h1>
+<p><img src="../lectures/specialized_sorts/images/bucket-sort-video-preview.jpg" alt="Bucket sort preview" /></p>
+
+</section>
+<section>
+
+
+<h1>Bucket Sort: Big Ideas</h1>
+<ul>
+<li><strong>Work:</strong> distribute items, sort each bucket, then gather buckets in range order</li>
+<li><strong>Input:</strong> evenly distributed values keep buckets small; crowded buckets lose that advantage</li>
+<li><strong>Memory:</strong> buckets and their contents require additional storage</li>
+<li><strong>Tradeoff:</strong> performance depends on bucket choices and the inner sort; it can degrade to O(n²)</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>From Buckets to Digit Passes</h1>
+<ul>
+<li>Bucket sort groups by value range, then sorts within each group</li>
+<li>Radix sort instead groups repeatedly using one digit at a time</li>
+<li>For least-significant-digit radix sort, each pass must preserve the order established by earlier passes</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Radix Sort</h1>
+<ul>
+<li>Processes digits individually</li>
+<li>For least-significant-digit radix sort, work from the ones digit leftward</li>
+<li>Each pass must preserve earlier digit ordering among equal current digits</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Radix Sort: One Digit Pass per Row</h1>
+<p>Read array positions across each row. Treat missing leading digits as zero.</p>
+<table>
+<thead>
+<tr>
+<th>After pass</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>170</td>
+<td>45</td>
+<td>75</td>
+<td>90</td>
+<td>802</td>
+<td>24</td>
+<td>2</td>
+<td>66</td>
+</tr>
+<tr>
+<td>Ones</td>
+<td>170</td>
+<td>90</td>
+<td>802</td>
+<td>2</td>
+<td>24</td>
+<td>45</td>
+<td>75</td>
+<td>66</td>
+</tr>
+<tr>
+<td>Tens</td>
+<td>802</td>
+<td>2</td>
+<td>24</td>
+<td>45</td>
+<td>66</td>
+<td>170</td>
+<td>75</td>
+<td>90</td>
+</tr>
+<tr>
+<td>Hundreds</td>
+<td>2</td>
+<td>24</td>
+<td>45</td>
+<td>66</td>
+<td>75</td>
+<td>90</td>
+<td>170</td>
+<td>802</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>After the tens pass, values are ordered by their last two digits, not their whole values</li>
+<li>Stable digit passes preserve earlier ordering; each row still processes all eight items</li>
+<li>More digits mean more rows; a short table helps only if each pass is affordable</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Radix Sort Video</h1>
+<p><img src="../lectures/specialized_sorts/images/sorting-animation-pink-robot.jpg" alt="Sorting animation preview" /></p>
+<p><a href="https://www.youtube.com/watch?v=Uey0-GOMtT8" target="_blank" rel="noopener noreferrer">Watch: Radix Sort</a></p>
+<p><a href="https://www.youtube.com/watch?v=mVRHvZF8xtg" target="_blank" rel="noopener noreferrer">Watch: Radix Sort — Additional Video</a></p>
+
+</section>
+<section>
+
+
+<h1>Radix Sort: Big Ideas</h1>
+<ul>
+<li><strong>Work:</strong> every digit adds another pass over the items</li>
+<li><strong>Input:</strong> short, consistently represented keys keep the number of passes small</li>
+<li><strong>Stability:</strong> each least-significant-digit pass must keep equal current digits in order</li>
+<li><strong>Tradeoff:</strong> fewer comparisons, but repeated passes and extra storage still have a cost</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Non-Comparison Sorts: What Replaces Comparisons?</h1>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>What drives the work?</th>
+<th>What can go wrong?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Counting</td>
+<td>Number of items and size of the value range</td>
+<td>A huge range wastes time and memory</td>
+</tr>
+<tr>
+<td>Bucket</td>
+<td>Distribution of items among buckets</td>
+<td>Crowded buckets leave large sorting jobs</td>
+</tr>
+<tr>
+<td>Radix</td>
+<td>Number of digit passes and work per pass</td>
+<td>Long keys require more passes</td>
+</tr>
+</tbody>
+</table>
+<p>Avoiding comparisons does not mean avoiding work or extra storage.</p>
+
+</section>
+<section>
+
+
+<h1>When Is a Specialized Sort Worth It?</h1>
+<ul>
+<li><strong>Check the keys first:</strong> can values be mapped to counts, ranges, or digits?</li>
+<li><strong>Check the input's shape:</strong> a small range or short keys can make specialization useful</li>
+<li><strong>Count all the costs:</strong> allocating buckets, initializing counts, moving records, and repeated passes</li>
+<li><strong>Check correctness requirements:</strong> stability may require extra storage or a stable inner sort</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Comparing the Two Families</h1>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Comparison Sorting</th>
+<th>Non-Comparison Sorting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main cost driver</td>
+<td>Comparisons and data movement</td>
+<td>Key range, digits, or bucket distribution</td>
+</tr>
+<tr>
+<td>Typical goal</td>
+<td>O(n log n) for efficient general sorts</td>
+<td>Near-linear time when assumptions hold</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Quick, Merge</td>
+<td>Counting, Radix</td>
+</tr>
+<tr>
+<td>Best Use Cases</td>
+<td>General data</td>
+<td>Integers and fixed ranges</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>From Choosing One Sort to Combining Sorts</h1>
+<ul>
+<li>Different inputs expose different strengths: small pieces, existing order, or predictable splits</li>
+<li>One algorithm does not have to handle every stage of the job</li>
+<li>A hybrid chooses strategies for parts of the problem while preserving the required guarantees</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Hybrid Sort</h1>
+<ul>
+<li>Combines multiple sorting algorithms</li>
+<li>Use different strategies for different input sizes or patterns</li>
+<li>Often switches to insertion sort for small pieces to reduce overhead</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Arrays.sort in Java</h1>
+<ul>
+<li>Primitives: Quicksort</li>
+<li>Objects: TimSort</li>
+<li>TimSort combines Merge Sort and Insertion Sort</li>
+<li>TimSort finds already-sorted runs rather than always starting from single items</li>
+<li>It extends short runs with insertion sort, then merges the runs</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Hybrid Sorting: Small Runs, Then Merges</h1>
+<p>One possible hybrid uses insertion sort for small blocks, then merges the resulting runs.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Groups or sorted runs across the row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small unsorted blocks</td>
+<td>[7 1 4] [8 3 2] [6 0 5]</td>
+</tr>
+<tr>
+<td>After insertion-sorting each block</td>
+<td>[1 4 7] [2 3 8] [0 5 6]</td>
+</tr>
+<tr>
+<td>After merging the first two runs</td>
+<td>[1 2 3 4 7 8] [0 5 6]</td>
+</tr>
+<tr>
+<td>After the final merge</td>
+<td>[0 1 2 3 4 5 6 7 8]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>These rows are phases, not individual comparisons; each phase contains its own iterations</li>
+<li>A run is internally sorted, but its values can move when merged with another run</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Hybrid Sorting: Big Ideas</h1>
+<ul>
+<li><strong>Different scales favor different strategies:</strong> insertion sort can handle small pieces with little overhead</li>
+<li><strong>Existing order is useful:</strong> recognizing sorted runs can avoid rebuilding work already done</li>
+<li><strong>Requirements still matter:</strong> combining algorithms must preserve any promised stability or memory limits</li>
+<li><strong>Measure the whole job:</strong> a better growth rate does not guarantee a faster result for every input size</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Non-comparison sorts exploit properties of keys</li>
+<li>Counting sort depends on the value range</li>
+<li>Bucket sort groups values before sorting within buckets</li>
+<li>Radix sort processes keys one digit at a time</li>
+<li>Hybrid sorts combine strategies to balance tradeoffs</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Many More Sorts, the Same Big Questions</h1>
+<ul>
+<li><strong>We studied only a sample:</strong> many other algorithms and variations target different needs</li>
+<li><strong>What work grows?</strong> Count comparisons, swaps, shifts, copies, and passes as input grows</li>
+<li><strong>What does the input offer?</strong> Consider size, existing order, duplicate keys, range, and distribution</li>
+<li><strong>What must we preserve?</strong> Balance runtime, extra memory, stability, and worst-case guarantees</li>
+</ul>
+<p>The goal is to explain why a sorting strategy fits a problem, not just memorize its steps.</p>
+
+</section>
+</article></main></body>
+
+</html>

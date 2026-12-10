@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>01: File Input and Exceptions · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>01: File Input and Exceptions</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>01: File Input and Exceptions</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Use Scanner to read data from a file</li>
+<li>Distinguish relative and absolute file paths</li>
+<li>Recognize checked and unchecked exceptions</li>
+<li>Handle failures with throws or try-catch</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>This is ALL OOP</h1>
+<ul>
+<li>Without understanding OOP, all we can hope for is to memorize/google things every time.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Scanner class</h1>
+<ul>
+<li><code>Scanner input = new Scanner(System.in);</code></li>
+<li>Scanner → class</li>
+<li>input → reference variable</li>
+<li>Scanner() → constructor</li>
+<li>System.in → argument for overloaded constructor</li>
+<li>Standard input</li>
+<li>Instance methods:
+<ul>
+<li><code>nextInt()</code></li>
+<li><code>next()</code></li>
+<li><code>nextLine()</code></li>
+<li><code>nextBoolean()</code></li>
+<li><code>nextFloat()</code></li>
+<li><code>nextDouble()</code></li>
+<li><code>next().charAt(0)</code></li>
+</ul></li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/System.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/lang/System.html</a></p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Different constructor</h1>
+<pre><code class="language-java">Scanner fileInput = new Scanner(new File(&quot;myfile.txt&quot;));
+
+File myFile = new File(&quot;myfile.txt&quot;);
+Scanner fileInput = new Scanner(myFile);</code></pre>
+<pre><code class="language-java">import java.io.File;
+import java.util.Scanner;</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Understanding Relative vs Absolute Paths</h1>
+<h2>Absolute Path</h2>
+<pre><code class="language-java">File file = new File(&quot;C:\\Users\\John\\Documents\\data.txt&quot;);
+Scanner sc = new Scanner(file);</code></pre>
+<h2>Relative Path</h2>
+<pre><code class="language-java">File file = new File(&quot;resources/data.txt&quot;);
+Scanner sc = new Scanner(file);</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Absolute vs Relative Path</h1>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Absolute Path</th>
+<th>Relative Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Portability</td>
+<td>❌ Hard to move across systems</td>
+<td>✅ Works across environments</td>
+</tr>
+<tr>
+<td>Readability</td>
+<td>❌ Long and cluttered</td>
+<td>✅ Clean and concise</td>
+</tr>
+<tr>
+<td>Usage Example</td>
+<td>Requires full OS-based path</td>
+<td>Relative to project folder</td>
+</tr>
+</tbody>
+</table>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Best Practice</h1>
+<p>Use relative paths in projects to avoid hardcoding system-specific locations.</p>
+<p>Java IDEs like IntelliJ usually treat the root folder as the working directory.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Example Using Scanner</h1>
+<pre><code class="language-java">File myFile = new File(&quot;sample.txt&quot;);
+Scanner fileInput = new Scanner(myFile);
+String name = fileInput.nextLine();
+int age = fileInput.nextInt();
+double gpa = fileInput.nextDouble();
+System.out.println(name + &quot;\n&quot; + age + &quot;\n&quot; + gpa);</code></pre>
+<p><img src="images/sample-input-file.png" alt="Sample input file" /></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>That won't work, though…</h1>
+<p><img src="images/file-not-found-error.png" alt="Compilation error" /></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>The fix</h1>
+<p><img src="images/file-exception-fix.png" alt="Exception handling fix" /></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Exceptions</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>What is an exception?</h1>
+<p>An exception is an event that occurs during the execution of a program that disrupts the normal flow of instructions.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>We've already seen exceptions</h1>
+<pre><code class="language-java">int ar[] = {1,2,3,4,5};
+for (int i = 0; i &lt;= ar.length; i++)
+    System.out.println(ar[i]);</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Checked vs Unchecked Exceptions</h1>
+<p><img src="images/checked-unchecked-exception-hierarchy.png" alt="Checked and unchecked exception hierarchy" /></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Checked exceptions</h1>
+<ul>
+<li>Use <code>throws</code></li>
+<li>Or use a <code>try-catch</code> block</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">16</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Option 1</h1>
+<pre><code class="language-java">public static void main(String[] args) throws IOException</code></pre>
+<ul>
+<li>Whoever calls this method must handle the exception.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">17</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Option 2</h1>
+<pre><code class="language-java">try {
+    Scanner fileInput = new Scanner(myFile);
+} catch (FileNotFoundException e) {
+    // do something
+}</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">18</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Try and catch</h1>
+<ul>
+<li><code>try</code> defines code to test for errors.</li>
+<li><code>catch</code> defines code to execute if an error occurs.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">19</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>In practice</h1>
+<ul>
+<li>The catch block should allow the program to continue safely or exit gracefully.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">20</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Multiple Catch Blocks</h1>
+<pre><code class="language-java">try {
+    // risky code
+} catch (IOException e) {
+    // handles IOException
+} catch (ArithmeticException e) {
+    // handles ArithmeticException
+} catch (Exception e) {
+    // handles any other exceptions
+}</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">21</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Throwable superclass</h1>
+<ul>
+<li>The <code>Throwable</code> class is the superclass of all errors and exceptions in Java.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Throwable.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/lang/Throwable.html</a></p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">22</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Best Practice</h1>
+<ul>
+<li>Place the most general exception (<code>Exception</code>) at the end.</li>
+<li>General catches can hide useful information.</li>
+</ul>
+<p><img src="images/generic-error-dialog.png" alt="Generic error dialog" /></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">23</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Other Exceptions</h1>
+<ul>
+<li>NumberFormatException</li>
+<li>InputMismatchException</li>
+<li>Many more</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://www.w3schools.com/java/java_try_catch.asp" target="_blank" rel="noopener noreferrer">https://www.w3schools.com/java/java_try_catch.asp</a></p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">24</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Scanner can read a File through an overloaded constructor</li>
+<li>Relative paths are resolved from the working directory</li>
+<li>Checked exceptions must be caught or declared</li>
+<li>Try-catch blocks provide a place to respond to failures</li>
+<li>Place specific catch clauses before more general ones</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">25</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

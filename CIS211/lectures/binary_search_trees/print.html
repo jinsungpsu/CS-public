@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>02: Binary Trees and Binary Search Trees · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>02: Binary Trees and Binary Search Trees</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>02: Binary Trees and Binary Search Trees</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Distinguish binary trees from search trees</li>
+<li>Relate search cost to tree height</li>
+<li>Apply the binary search tree ordering rules</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Binary Trees</h1>
+<ul>
+<li>Each node has at most two children, distinguished as left and right</li>
+<li>A node may have zero, one, or two children</li>
+<li>Binary describes branching; it does not specify ordering or balance</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Full, Complete, and Perfect Are Different</h1>
+<p><img src="images/tree-shape-comparison.svg" alt="Three tree shapes compared, with missing positions marked" /></p>
+<table>
+<thead>
+<tr>
+<th>Shape term</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full / proper</td>
+<td>Every node has either 0 or 2 children</td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>Every level except possibly the last is filled; the last fills left to right</td>
+</tr>
+<tr>
+<td>Perfect</td>
+<td>Every internal node has 2 children and all leaves have the same depth</td>
+</tr>
+</tbody>
+</table>
+<p>A perfect tree is both full and complete. A full tree need not be complete, and a complete tree need not be full.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Complete but Not Full</h1>
+<p><img src="images/tree-complete-not-full.svg" alt="Six nodes fill the first six positions; one parent has only a left child" /></p>
+<ul>
+<li>Six occupied positions fill levels from left to right</li>
+<li>Node 60 has one child: complete, but not full or perfect</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Full but Not Complete</h1>
+<p><img src="images/tree-full-not-complete.svg" alt="Every internal node has two children, but left-side positions are absent" /></p>
+<ul>
+<li>Every node has zero or two children: full</li>
+<li>The last level has a gap on the left: not complete</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Balanced Describes Height</h1>
+<ul>
+<li>Balance concerns how tall subtrees become, not just how many children a node has</li>
+<li>A complete binary tree has logarithmic height</li>
+<li>An AVL tree enforces a local height-balance rule at every node</li>
+<li>A balanced tree need not be complete, full, or perfect</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Shape Does Not Determine Key Order</h1>
+<ul>
+<li>The same complete shape could hold a BST, a heap, or neither</li>
+<li>BST ordering compares each key with all keys in its left and right subtrees</li>
+<li>Heap ordering compares each parent with its children</li>
+<li>Inspect both the shape and the values before naming the structure</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Recursive definition</h1>
+<ul>
+<li>Every subtree of a binary tree is a binary tree</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why do these things exist?</h1>
+<ul>
+<li>A short tree can provide a short root-to-leaf path</li>
+<li>Search is O(height) only when a rule tells us which branch to choose</li>
+<li>Height O(log n) allows logarithmic search in a BST</li>
+<li>A binary tree without an ordering rule may require examining every node</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Tree Traversal</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/bst-key-order.svg" alt="Seven-node tree with inorder key sequence" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A path down one branch has length at most the tree's height</li>
+<li>A traversal that visits every node takes O(n), even in a balanced tree</li>
+<li>Preorder visits node, left, right; inorder visits left, node, right</li>
+<li>Postorder visits left, right, node; level order visits by depth</li>
+</ul>
+<p>To avoid searching every branch, we need an ordering rule.</p>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Binary Search Tree (BST)</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/bst-key-order.svg" alt="Smaller keys on the left and larger keys on the right" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>For distinct keys: every left-subtree key is smaller than the node's key</li>
+<li>Every right-subtree key is larger; both subtrees obey the same rule</li>
+<li>This applies to whole subtrees, not only immediate children</li>
+<li>Choose an explicit duplicate-key policy; these examples ignore duplicate inserts</li>
+</ul>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why?</h1>
+<p>Facilitates Binary Searching</p>
+<p>Logical key ordering, not necessarily sorted physical storage</p>
+<p>Splits up some of the work involved in retrieval of data</p>
+<ul>
+<li>Sorts as data is inserted</li>
+<li>Intuitive binary search retrieval</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Pros and cons</h1>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Search for a key</th>
+<th>Main update cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsorted array</td>
+<td>O(n)</td>
+<td>Append is cheap when space is available</td>
+</tr>
+<tr>
+<td>Sorted array</td>
+<td>O(log n) binary search</td>
+<td>Maintain order by shifting up to O(n) values</td>
+</tr>
+<tr>
+<td>Linked BST</td>
+<td>O(h)</td>
+<td>Follow a path and change links; balance is not automatic</td>
+</tr>
+</tbody>
+</table>
+<p>An ordinary BST trades array indexing and compact storage for flexible linked structure; its shape still determines performance.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Basics</h1>
+<ul>
+<li>The left subtree of a node contains only nodes with keys lesser than the node’s key.</li>
+<li>The right subtree of a node contains only nodes with keys greater than the node’s key.</li>
+<li>The left and right subtree each must also be a binary search tree.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>A Typical Linked BST Node</h1>
+<pre><code class="language-java">class Node {
+    int key;
+    Node left;
+    Node right;
+
+    Node(int key) {
+        this.key = key;
+    }
+}</code></pre>
+<ul>
+<li>Missing children are <code>null</code>; their absence does not reserve array slots</li>
+<li>A tree object keeps a reference to its root</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">16</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Searching Follows One Path</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/bst-search-path.svg" alt="Highlighted comparisons follow 40 to 60 to 50" /></p>
+</div>
+<div class="col">
+
+<pre><code class="language-java">boolean contains(Node node, int key) {
+    while (node != null) {
+        if (key == node.key) return true;
+        node = key &lt; node.key ? node.left : node.right;
+    }
+    return false;
+}</code></pre>
+<ul>
+<li>Each comparison rules out an entire subtree</li>
+<li>Time is O(h): O(log n) when balanced, O(n) when skewed</li>
+</ul>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">17</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Refresher: Comparable Keys in a BST</h1>
+<ul>
+<li>In sorting, the sign of <code>a.compareTo(b)</code> tells us where <code>a</code> belongs relative to <code>b</code>. In a BST, it tells us which branch to follow.</li>
+<li>Compare the search key with the current node's key using <code>key.compareTo(node.key)</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Search</th>
+<th>Insert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Negative</td>
+<td>Go left</td>
+<td>Go left</td>
+</tr>
+<tr>
+<td>Zero</td>
+<td>Key found</td>
+<td>Ignore the duplicate key</td>
+</tr>
+<tr>
+<td>Positive</td>
+<td>Go right</td>
+<td>Go right</td>
+</tr>
+</tbody>
+</table>
+<p>In a tree of strings, searching for <code>"Bee"</code> starts left of <code>"Cat"</code>. If the next node is <code>"Ant"</code>, the search goes right from there.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">18</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Searching a BST with Object Keys</h1>
+<pre><code class="language-java">class KeyNode&lt;K extends Comparable&lt;K&gt;&gt; {
+    K key;
+    KeyNode&lt;K&gt; left;
+    KeyNode&lt;K&gt; right;
+}
+
+// Inside the tree class:
+static &lt;K extends Comparable&lt;K&gt;&gt; boolean contains(KeyNode&lt;K&gt; node, K key) {
+    while (node != null) {
+        int comparison = key.compareTo(node.key);
+        if (comparison == 0) return true;
+        node = comparison &lt; 0 ? node.left : node.right;
+    }
+    return false;
+}</code></pre>
+<p>The bound <code>K extends Comparable&lt;K&gt;</code> lets the search call <code>compareTo</code> on a key of type <code>K</code>. Use the same ordering when inserting and searching.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">19</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>The Same Keys Can Have Very Different Heights</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/bst-balanced-vs-chain.svg" alt="The same seven keys form a short tree or a tall chain" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Insertion order</th>
+<th>Resulting shape</th>
+<th>Height for 7 nodes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4, 2, 6, 1, 3, 5, 7</td>
+<td>Perfect BST</td>
+<td>2 edges</td>
+</tr>
+<tr>
+<td>1, 2, 3, 4, 5, 6, 7</td>
+<td>Right-only chain</td>
+<td>6 edges</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Ordinary BST insertion does not guarantee balance</li>
+<li>Inorder traversal produces 1 through 7 in either case</li>
+<li>A balanced search path and a full traversal have different costs</li>
+</ul>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">20</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>BST Updates: What Must Be Preserved?</h1>
+<ul>
+<li><strong>Insert:</strong> follow comparisons to a missing child position</li>
+<li><strong>Delete a leaf:</strong> remove its parent's link</li>
+<li><strong>Delete a one-child node:</strong> link its parent to its child</li>
+<li><strong>Delete a two-child node:</strong> replace its key with its inorder successor, then delete that successor node</li>
+</ul>
+<p>An ordinary BST preserves ordering, but these updates do not automatically restore balance.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">21</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Deleting a Two-Child Node: A Picture</h1>
+<p><img src="images/bst-delete-successor.svg" alt="Delete 40 by replacing it with successor 50 and removing the original successor" /></p>
+<ul>
+<li>The successor is the smallest key in the right subtree: 50</li>
+<li>Replace 40 with 50, then remove the original 50 node; other BST relationships remain valid</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">22</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why Linked Nodes Are Common for BSTs</h1>
+<ul>
+<li>Irregular shapes need only actual nodes, not positional holes</li>
+<li>Insertion changes a reference instead of shifting a sorted array</li>
+<li>Rotations can rearrange a few links without moving every stored value</li>
+<li>Costs include per-node allocation, reference overhead, and pointer chasing</li>
+</ul>
+<p>An array of records with child indices is also possible; it is different from a heap's implicit positional layout.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">23</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Next: Two Different Ways to Keep a Tree Short</h1>
+<ul>
+<li><strong>AVL:</strong> preserve BST ordering and repair height imbalance with rotations</li>
+<li><strong>Binary heap:</strong> preserve a complete shape and only parent-child priority order</li>
+<li>Both have logarithmic height, but they support different searches and updates</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">24</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Binary tree nodes have at most two children</li>
+<li>A binary tree alone does not guarantee efficient search</li>
+<li>BST ordering directs a search toward one subtree</li>
+<li>Search follows tree height: balanced trees offer shorter paths</li>
+<li>Insertion and retrieval involve tradeoffs in maintaining structure</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">25</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

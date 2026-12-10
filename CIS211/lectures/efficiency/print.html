@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>01: Efficiency · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>01: Efficiency</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>01: Efficiency</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Big O Analysis</h1>
+<ul>
+<li>Very basic introduction to algorithm analysis</li>
+<li>Time complexity (runtime growth)</li>
+<li>Space complexity (memory usage)</li>
+<li>Focus on behavior for sufficiently large inputs</li>
+<li>Learn to identify common complexity patterns</li>
+<li>Common vocabulary for comparing algorithms and data structures</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why Study Big O?</h1>
+<p>Suppose a program searches a directory containing 800 Pokémon and takes 2 seconds.</p>
+<p>How long would it take if the directory contained 8 million Pokémon?</p>
+<p><strong>Answer: We cannot know yet.</strong></p>
+<p>The answer depends on the algorithm.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Big O, Big Omega, and Big Theta</h1>
+<ul>
+<li>Big O: asymptotic upper bound</li>
+<li>Big Omega (Ω): asymptotic lower bound</li>
+<li>Big Theta (Θ): asymptotic tight bound</li>
+</ul>
+<p>In this course, we will focus primarily on Big O.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Big O Video</h1>
+<p><img src="images/big-o-notation-video.jpg" alt="Big O notation overview" /></p>
+<blockquote>
+<p><a href="https://www.youtube.com/watch?v=v4cd1O4zkGw" target="_blank" rel="noopener noreferrer">Big O Notation Video</a></p>
+</blockquote>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why Do We Care?</h1>
+<p><img src="images/common-growth-rates.png" alt="Growth rates chart" /></p>
+<p>As input sizes increase, small differences in growth rates become enormous differences in runtime.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Common Growth Rates</h1>
+<table>
+<thead>
+<tr>
+<th>Complexity</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O(1)</td>
+<td>Constant</td>
+</tr>
+<tr>
+<td>O(log n)</td>
+<td>Logarithmic</td>
+</tr>
+<tr>
+<td>O(n)</td>
+<td>Linear</td>
+</tr>
+<tr>
+<td>O(n²)</td>
+<td>Quadratic</td>
+</tr>
+<tr>
+<td>O(2ⁿ)</td>
+<td>Exponential</td>
+</tr>
+</tbody>
+</table>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>What Does n Mean?</h1>
+<ul>
+<li>Number of elements in an array</li>
+<li>Number of nodes in a linked list</li>
+<li>Number of records in a database</li>
+<li>Number of values being processed</li>
+</ul>
+<p>Always determine what n represents before analyzing an algorithm.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Constant Time: O(1)</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>The amount of work remains the same regardless of input size.</p>
+<p>Examples:</p>
+<pre><code class="language-java">System.out.println(arr[0]);</code></pre>
+<pre><code class="language-java">stack.peek();</code></pre>
+<pre><code class="language-java">stack.push(item);</code></pre>
+<p>(assuming no resize is required and efficient implementation of peek and push)</p>
+</div>
+<div class="col">
+
+<p><img src="images/wolfram-constant.png" alt="Constant growth rate chart" /></p>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Constant Does NOT Mean Fast</h1>
+<p>Big O describes growth.</p>
+<p>It does <strong>not</strong> describe exact execution time.</p>
+<ul>
+<li>Fast O(1)</li>
+<li>Slow O(1)</li>
+</ul>
+<p>Both are still O(1).</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Linear Time: O(n)</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Runtime grows proportionally with input size.</p>
+<p>If the input doubles, the amount of work roughly doubles.</p>
+<p>Common examples:</p>
+<ul>
+<li>Searching an unsorted array</li>
+<li>Traversing a linked list</li>
+<li>Printing every element in an array</li>
+</ul>
+</div>
+<div class="col">
+
+<p><img src="images/wolfram-linear.png" alt="Linear growth chart" /></p>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Linear Example</h1>
+<p>Searching an unsorted Pokédex:</p>
+<ul>
+<li>800 Pokémon → 5 seconds</li>
+<li>8,000 Pokémon → 50 seconds</li>
+<li>80,000 Pokémon → 500 seconds</li>
+</ul>
+<p>Every additional Pokémon may need to be checked.</p>
+<p>Runtime: <strong>O(n)</strong></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Searching for a Pokémon</h1>
+<pre><code class="language-java">public static int findPokemon(String[] pokedex, String target) {
+
+    for (int i = 0; i &lt; pokedex.length; i++) {
+        if (pokedex[i].equalsIgnoreCase(target)) {
+            return i;
+        }
+    }
+
+    return -1;
+}</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Analyzing the Search</h1>
+<p>Worst case:</p>
+<ul>
+<li>Pokémon not found</li>
+<li>Pokémon is last element</li>
+</ul>
+<p>For n Pokémon:</p>
+<ul>
+<li>Up to n comparisons</li>
+</ul>
+<p>Runtime: <strong>O(n)</strong></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Best, Average, and Worst Case</h1>
+<p>Best case:</p>
+<ul>
+<li>Pokémon is first</li>
+<li>O(1)</li>
+</ul>
+<p>Average case:</p>
+<ul>
+<li>Somewhere near the middle</li>
+<li>O(n)</li>
+</ul>
+<p>Worst case:</p>
+<ul>
+<li>Last item or missing</li>
+<li>O(n)</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Quadratic Time: O(n²)</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Every element must interact with many other elements.</p>
+<pre><code class="language-java">for (int i = 0; i &lt; N; i++) {
+    for (int j = 0; j &lt; N; j++) {
+        System.out.println(i + &quot;,&quot; + j);
+    }
+}</code></pre>
+<p>If N doubles, the amount of work grows by roughly four times.</p>
+</div>
+<div class="col">
+
+<p><img src="images/wolfram-exponential.png" alt="Quadratic growth chart" /></p>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">16</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Exponential Time: O(2ⁿ)</h1>
+<p>The amount of work doubles whenever the input grows by one.</p>
+<table>
+<thead>
+<tr>
+<th>n</th>
+<th>Operations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>32</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1,024</td>
+</tr>
+<tr>
+<td>20</td>
+<td>1,048,576</td>
+</tr>
+</tbody>
+</table>
+<p>Exponential algorithms become impractical very quickly.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">17</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Logarithmic Time: O(log n)</h1>
+<p>A logarithmic algorithm repeatedly reduces the amount of data remaining.</p>
+<pre><code class="language-text">1024
+512
+256
+128
+64
+...
+1</code></pre>
+<p>Each step cuts the problem approximately in half.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">18</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Binary Search</h1>
+<p>Requirements:</p>
+<ul>
+<li>Data must be sorted</li>
+</ul>
+<pre><code class="language-text">3 5 8 12 15 18 20</code></pre>
+<p>Search for 15.</p>
+<p>Check the middle value first.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">19</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why Binary Search is O(log n)</h1>
+<p>Each comparison eliminates about half the remaining data.</p>
+<p>1024 → 512 → 256 → 128 → ...</p>
+<p>Runtime: <strong>O(log n)</strong></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">20</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Common Rules</h1>
+<ul>
+<li>One loop → often O(n)</li>
+<li>Nested loops → often multiply</li>
+<li>Consecutive loops → add</li>
+<li>Repeated halving → O(log n)</li>
+<li>Ignore constants</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">21</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Ignoring Constants</h1>
+<pre><code class="language-java">for(int i = 0; i &lt; n; i++)</code></pre>
+<pre><code class="language-java">for(int i = 0; i &lt; 100 * n; i++)</code></pre>
+<p>Both are O(n).</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">22</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Simplifying Big O Expressions</h1>
+<p>O(n + n)</p>
+<p>→ O(2n)</p>
+<p>→ O(n)</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">23</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Simplifying Big O Expressions</h1>
+<p>O(n² + n)</p>
+<p>→ O(n²)</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">24</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Simplifying Big O Expressions</h1>
+<p>O(n³ + n² + n)</p>
+<p>→ O(n³)</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">25</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Multiple Variables</h1>
+<pre><code class="language-java">for(int i = 0; i &lt; n; i++) {
+    for(int j = 0; j &lt; m; j++) {
+    }
+}</code></pre>
+<p>Runtime: O(nm)</p>
+<p>Not O(n²).</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">26</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Practice 1</h1>
+<p>Simplify:</p>
+<h2>O(5n)</h2>
+<p class="fragment">
+Think for a moment:
+</p>
+
+<p class="fragment">
+Does multiplying by 5 change the growth rate?
+</p>
+
+<p class="fragment">
+If n doubles, does the algorithm still grow linearly?
+</p>
+
+<p class="fragment">
+Step 1: Ignore constant multipliers.
+</p>
+
+<p class="fragment">
+O(5n) → O(n)
+</p>
+
+<p class="fragment">
+<strong>Answer: O(n)</strong>
+</p>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">27</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Practice 2</h1>
+<p>Simplify:</p>
+<h2>O(n + 100)</h2>
+<p class="fragment">
+Which term matters most when n becomes very large?
+</p>
+
+<p class="fragment">
+Compare:
+</p>
+
+<p class="fragment">
+n = 100 → n + 100 = 200
+</p>
+
+<p class="fragment">
+n = 1,000,000 → n + 100 = 1,000,100
+</p>
+
+<p class="fragment">
+The constant becomes insignificant as n grows.
+</p>
+
+<p class="fragment">
+O(n + 100) → O(n)
+</p>
+
+<p class="fragment">
+<strong>Answer: O(n)</strong>
+</p>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">28</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Practice 3</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Simplify:</p>
+<h2>O(n² + n)</h2>
+</div>
+<div class="col">
+
+<p class="fragment">
+Which term grows faster?
+</p>
+
+<p class="fragment">
+n
+</p>
+
+<p class="fragment">
+or
+</p>
+
+<p class="fragment">
+n²
+</p>
+
+<p class="fragment">
+Let's test:
+</p>
+
+<p class="fragment">
+n = 10 → 100 + 10
+</p>
+
+<p class="fragment">
+n = 100 → 10,000 + 100
+</p>
+
+<p class="fragment">
+n² eventually dominates n.
+</p>
+
+<p class="fragment">
+O(n² + n) → O(n²)
+</p>
+
+<p class="fragment">
+<strong>Answer: O(n²)</strong>
+</p>
+
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">29</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Practice 4</h1>
+<p>Simplify:</p>
+<h2>O(3n² + 10n)</h2>
+<p class="fragment">
+First question:
+</p>
+
+<p class="fragment">
+Can we ignore constant multipliers?
+</p>
+
+<p class="fragment">
+O(3n² + 10n)
+</p>
+
+<p class="fragment">
+↓
+</p>
+
+<p class="fragment">
+O(n² + n)
+</p>
+
+<p class="fragment">
+Now which term grows faster?
+</p>
+
+<p class="fragment">
+n² or n?
+</p>
+
+<p class="fragment">
+n² dominates.
+</p>
+
+<p class="fragment">
+O(n² + n) → O(n²)
+</p>
+
+<p class="fragment">
+<strong>Answer: O(n²)</strong>
+</p>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">30</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Discussion Question</h1>
+<p>Without calculating the answer immediately:</p>
+<h2>Which grows faster?</h2>
+<ul>
+<li>O(n²)</li>
+<li>O(n log n)</li>
+<li>O(n)</li>
+</ul>
+<p class="fragment">
+Answer:
+</p>
+
+<p class="fragment">
+O(n²) grows fastest.
+</p>
+
+<p class="fragment">
+Ordering:
+</p>
+
+<p class="fragment">
+O(n) → O(n log n) → O(n²)
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">31</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Actual Code Analysis 1</h1>
+<pre><code class="language-java">for (int i = 0; i &lt; N; i++) {
+    System.out.print(myArray[i][0]);
+}</code></pre>
+<p class="fragment">O(n)</p>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">32</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Actual Code Analysis 2</h1>
+<pre><code class="language-java">System.out.print(myArray[0][0]);</code></pre>
+<p class="fragment">O(1)</p>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">33</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Actual Code Analysis 3</h1>
+<pre><code class="language-java">for (int i = 0; i &lt; N; i++) {
+    for (int j = 0; j &lt; M; j++) {
+        System.out.print(myArray[i][j]);
+    }
+}</code></pre>
+<p class="fragment">O(nm)</p>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">34</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Actual Code Analysis 4</h1>
+<pre><code class="language-java">for (int i = 0; i &lt; N; i++) {
+    System.out.println(myArray[i][0]);
+}
+for (int i = 0; i &lt; M; i++) {
+    System.out.println(myArray[0][i]);
+}</code></pre>
+<p class="fragment">O(n+m)</p>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">35</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Actual Code Analysis 5</h1>
+<pre><code class="language-java">for (int i = 1; i &lt; N; i *= 2) {
+    System.out.println(myArray[i][0]);
+}</code></pre>
+<p class="fragment">O(log n)</p>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">36</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Let's Put Into Our Context: Question</h1>
+<p>What is the Big O time complexity of the stack ADT?</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">37</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Not a great question to ask!</h1>
+<p><img src="images/batman-slap.png" alt="Batman slapping image funny joke" /></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">38</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why ADTs Have No Time Complexity</h1>
+<p>An ADT specifies behavior, not implementation.</p>
+<p>Examples:</p>
+<ul>
+<li>Stack</li>
+<li>Queue</li>
+<li>List</li>
+</ul>
+<p>An ADT does not specify implementation details.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">39</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Better Question</h1>
+<p>What is the Big O time complexity of push in an ArrayStack?</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">40</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Push Method Analysis</h1>
+<pre><code class="language-java">if (count &gt;= stack.length) {
+   throw new IllegalStateException();
+}
+stack[count] = item;
+count++;</code></pre>
+<p class="fragment">Runtime: O(1)</p>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">41</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>ArrayStack Pop</h1>
+<pre><code class="language-java">public T pop() {
+    return stack[--count];
+}</code></pre>
+<p class="fragment">Runtime: O(1)</p>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">42</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>ArrayStack toString</h1>
+<pre><code class="language-java">for (int i = 0; i &lt; count; i++) {
+    output.append(stack[i]);
+}</code></pre>
+<p class="fragment">Runtime: O(n)</p>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">43</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Array Resize Analysis</h1>
+<p>When resizing:</p>
+<ol type="1">
+<li>Create larger array</li>
+<li>Copy items</li>
+<li>Insert item</li>
+</ol>
+<p class="fragment">Resize runtime: O(n)</p>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">44</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Amortized Analysis</h1>
+<p>Amortized analysis looks at the average cost of an operation over many executions.</p>
+<p>Some operations may occasionally be expensive, but most are cheap.</p>
+<p>When averaged together, the operation may still be efficient.</p>
+<p>Example:</p>
+<ul>
+<li>Most ArrayStack pushes → O(1)</li>
+<li>Occasionally resizing the array → O(n)</li>
+</ul>
+<p>Over many pushes:</p>
+<p><strong>Amortized Runtime: O(1)</strong></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">45</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Amortized Analysis</h1>
+<p>Most pushes:</p>
+<p>O(1)</p>
+<p>Occasional resize:</p>
+<p>O(n)</p>
+<p>Average over many pushes:</p>
+<p><strong>Amortized O(1)</strong></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">46</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Space Complexity</h1>
+<p>Time Complexity:</p>
+<p>How long an algorithm runs.</p>
+<p>Space Complexity:</p>
+<p>How much memory an algorithm uses.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">47</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>O(1) Space</h1>
+<pre><code class="language-java">int max = arr[0];
+int index = 0;</code></pre>
+<p>Only a fixed number of variables are created.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">48</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>O(n) Space</h1>
+<pre><code class="language-java">int[] copy = new int[n];</code></pre>
+<p>Memory usage grows with input size.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">49</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Array vs Linked List</h1>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Array</th>
+<th>Linked List</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access by index</td>
+<td>O(1)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Insert at front</td>
+<td>O(n)</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">50</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Common Student Mistakes</h1>
+<p>❌ O(n+n) = O(n²)</p>
+<p>✅ O(n+n) = O(n)</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">51</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Common Student Mistakes</h1>
+<p>❌ Two loops always mean O(n²)</p>
+<p>✅ Consecutive loops add</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">52</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Common Student Mistakes</h1>
+<p>❌ Big O predicts exact runtime</p>
+<p>✅ Big O predicts growth</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">53</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Big O Cheat Sheet</h1>
+<table>
+<thead>
+<tr>
+<th>Complexity</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O(1)</td>
+<td>Array access</td>
+</tr>
+<tr>
+<td>O(log n)</td>
+<td>Binary search</td>
+</tr>
+<tr>
+<td>O(n)</td>
+<td>Linear search</td>
+</tr>
+<tr>
+<td>O(n²)</td>
+<td>Nested loops</td>
+</tr>
+<tr>
+<td>O(2ⁿ)</td>
+<td>Brute force recursion</td>
+</tr>
+</tbody>
+</table>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">54</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Review Questions</h1>
+<ol type="1">
+<li>Why is binary search O(log n)?</li>
+<li>Why is linear search O(n)?</li>
+<li>Why can nested loops become O(n²)?</li>
+<li>Why do ADTs not have time complexity?</li>
+<li>What is amortized O(1)?</li>
+</ol>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">55</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

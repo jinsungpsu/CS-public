@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>03: Processing CSV Files · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>03: Processing CSV Files</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>03: Processing CSV Files</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Recognize the structure of plain text and CSV files</li>
+<li>Split simple delimited records into fields</li>
+<li>Identify limitations of basic split-based parsing</li>
+<li>Combine file reading, loops, and record processing</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Input File Formatting</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Plain text</h1>
+<ul>
+<li>Contains only text characters.</li>
+<li>No formatting.</li>
+<li>Can be opened with any text editor.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Comma Separated Values (CSV)</h1>
+<ul>
+<li>CSV = Comma-Separated Values.</li>
+<li>Each line is a row.</li>
+<li>Each value is a column.</li>
+</ul>
+<pre><code class="language-text">name,age,city
+Alice,30,New York</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why Use CSV Files?</h1>
+<ul>
+<li>Simple and lightweight</li>
+<li>Easy to read and write</li>
+<li>Compatible with many applications</li>
+<li>Good for structured data</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Structure of a CSV File</h1>
+<ul>
+<li>First line usually contains headers.</li>
+<li>Remaining lines contain data.</li>
+<li>Commas separate fields.</li>
+</ul>
+<p>Things to watch out for:</p>
+<ul>
+<li>Commas inside quotes</li>
+<li>Missing fields</li>
+<li>Different newline characters</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Reading a CSV File in Java</h1>
+<pre><code class="language-java">String line = &quot;Alice,30,New York&quot;;
+String[] parts = line.split(&quot;,&quot;);
+
+System.out.println(parts[0]);
+System.out.println(parts[1]);
+System.out.println(parts[2]);</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>How the split() Method Works</h1>
+<pre><code class="language-java">String csv = &quot;apple,banana,cherry&quot;;
+String[] fruits = csv.split(&quot;,&quot;);</code></pre>
+<p>Result:</p>
+<pre><code class="language-text">[&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>What is a Regular Expression?</h1>
+<ul>
+<li>Pattern used to match text.</li>
+<li>Useful for searching, validating, and splitting.</li>
+<li><code>,</code> matches a comma.</li>
+<li><code>\s+</code> matches whitespace.</li>
+<li><code>\d+</code> matches digits.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://regexone.com/" target="_blank" rel="noopener noreferrer">https://regexone.com/</a></p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Limitations of Basic split()</h1>
+<pre><code class="language-java">String line = &quot;John,\&quot;New York, NY\&quot;,25&quot;;
+String[] parts = line.split(&quot;,&quot;);</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">[&quot;John&quot;, &quot;\&quot;New York&quot;, &quot; NY\&quot;&quot;, &quot;25&quot;]</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Better CSV Parsing Approaches</h1>
+<ul>
+<li>OpenCSV</li>
+<li>Apache Commons CSV</li>
+</ul>
+<p>Handles:</p>
+<ul>
+<li>Quoted values</li>
+<li>Escaped characters</li>
+<li>Different delimiters</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Split Visualized</h1>
+<pre><code class="language-java">String sentence = &quot;hello, world, my, name, is, Alex&quot;;
+String[] partsOfSentence = sentence.split(&quot;,&quot;);</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Split Visualized (2)</h1>
+<pre><code class="language-text">partsOfSentence[0]
+partsOfSentence[1]
+partsOfSentence[2]
+partsOfSentence[3]
+partsOfSentence[4]
+partsOfSentence[5]</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Reading CSV files- putting it all together</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>How to read CSV files</h1>
+<ul>
+<li>Use Scanner or BufferedReader.</li>
+<li>Use try/catch.</li>
+<li>Handle headers.</li>
+<li>Loop through remaining data.</li>
+<li>Split lines into values.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">16</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Using Scanner</h1>
+<pre><code class="language-java">Scanner scanner = new Scanner(new File(filePath));
+while (scanner.hasNext()) {
+    String line = scanner.next();
+    String[] values = line.split(&quot;,&quot;);
+}</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">17</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Using BufferedReader</h1>
+<pre><code class="language-java">BufferedReader br = new BufferedReader(new FileReader(csvFile));
+while ((line = br.readLine()) != null) {
+    String[] data = line.split(&quot;,&quot;);
+}</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">18</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Different Rows in CSV</h1>
+<p>Different row formats can be handled using conditional logic during parsing.</p>
+<p>Example:</p>
+<ul>
+<li>If position == "QB", process differently than position == "RB".</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">19</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>CSV represents records as rows of separated fields</li>
+<li>A header row can describe the fields in each record</li>
+<li>String.split handles simple delimiters using a regular expression</li>
+<li>Quoted delimiters require more capable CSV parsing</li>
+<li>A reading loop processes records and can branch for different row formats</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">20</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

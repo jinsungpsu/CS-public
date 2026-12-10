@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>01: Dictionary and Map ADTs · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>01: Dictionary and Map ADTs</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>01: Dictionary and Map ADTs</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Identify keys, values, and entries.</li>
+<li>Describe dictionary operations and unique-key behavior.</li>
+<li>Compare array and linked-node implementation options.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Dictionary/Map ADT</h1>
+<ul>
+<li>A dictionary associates a <strong>key</strong> with a <strong>value</strong>.</li>
+<li>A key lets us look up its associated value.</li>
+<li>One key-value pair is called an <strong>entry</strong>.</li>
+<li>In this lecture, dictionary and map describe the same ADT.</li>
+</ul>
+<p>Example: student ID -&gt; student record</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>What is it?</h1>
+<p><span class="image-options" style="background-color: #ffffff; margin-left: auto; margin-right: auto;"><img src="images/dictionary-phone-book-key-value-pairs.png" alt="Dictionary mapping names to phone numbers" /></span></p>
+<ul>
+<li>Key: a person's name; value: a phone number.</li>
+<li>A printed dictionary uses words as keys and definitions as values.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>A Familiar Dictionary</h1>
+<p><span class="image-options image-sized" style="width: 30%; margin-left: auto; margin-right: auto;"><img src="images/dictionary-definition-photo.jpg" alt="Printed dictionary definitions" /></span></p>
+<p>Look up a word to retrieve its definition.</p>
+<p>The key tells us <strong>what to find</strong>; the implementation determines <strong>how to find it</strong>.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Access by Key, Rather Than Position</h1>
+<ul>
+<li>A list uses a position: "Give me the item at index 3."</li>
+<li>A dictionary uses a key: "Give me the student with ID 700000001."</li>
+<li>Keys do not need to be consecutive integers.</li>
+<li>The dictionary ADT does not require a particular iteration order.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>ADT vs. Storage Structure</h1>
+<ul>
+<li>Linear structures organize elements in a sequence.</li>
+<li>A dictionary describes associations between keys and values.</li>
+<li>Its implementation may still store entries in an array or linked list.</li>
+<li>Calling dictionaries "non-linear" does not tell us how entries are physically stored.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Dictionary ADT Overview</h1>
+<p>Data:</p>
+<ul>
+<li>Entries containing a key and a value</li>
+<li>Unique keys; values may repeat</li>
+</ul>
+<p>Core operations:</p>
+<ul>
+<li>Insert or update an association</li>
+<li>Remove an association by key</li>
+<li>Search for a value by key</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Operations + Parameters</h1>
+<table>
+<thead>
+<tr>
+<th>Abstract operation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>insert(key, value)</td>
+<td>Associate a value with a key</td>
+</tr>
+<tr>
+<td>remove(key)</td>
+<td>Remove the entry for that key</td>
+</tr>
+<tr>
+<td>search(key)</td>
+<td>Retrieve the value for that key</td>
+</tr>
+</tbody>
+</table>
+<p>The ADT contract must define what happens for an existing key or a missing key.</p>
+<p>We will define insert as adding a new key or updating the value for an existing key.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>How Could This Be Implemented?</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<ul>
+<li class="fragment" data-fragment-index="0">Arrays</li>
+<li class="fragment" data-fragment-index="1">Linked Nodes</li>
+</ul>
+</div>
+<div class="col">
+
+<div class="fragment" data-fragment-index="2" data-markdown>
+
+<ul>
+<li>An array of key-value entries</li>
+<li>A linked list whose nodes each contain a key and a value</li>
+</ul>
+</div>
+
+</div>
+</div>
+
+<div class="fragment" data-fragment-index="3" data-markdown>
+Or... variations using circular arrays, singly linked lists, or doubly linked lists
+Starting point: search through entries and compare their keys.
+
+<blockquote>
+<p>Question: Does using an array automatically make lookup by key O(1)?</p>
+</blockquote>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Discussion/Demo of Array Implementation</h1>
+<p>Assume an unsorted array of entries with unique keys.</p>
+<ul>
+<li>Search: scan keys until a match is found ? O(n) worst case.</li>
+<li>Insert/update: check for an existing key before appending ? O(n).</li>
+<li>Remove: find the key, then fill the gap or shift entries ? O(n).</li>
+<li>Space: allocated capacity may exceed the number of entries.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Discussion/Demo of Linked List Implementation</h1>
+<p>Assume an unsorted singly linked list of entries with unique keys.</p>
+<ul>
+<li>Search: traverse nodes and compare keys ? O(n) worst case.</li>
+<li>Insert/update: finding an existing key takes O(n); adding at the head takes O(1).</li>
+<li>Remove: locating the node and its predecessor takes O(n); unlinking takes O(1).</li>
+<li>Space: each node stores an entry and a link; no unused array slots.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Let's Try to Improve It!</h1>
+<h2>Use an Associative Array</h2>
+<ul>
+<li>As we have done before, let's try to improve the common operations' efficiencies</li>
+<li>Is it possible to move from O(n) to O(1)?</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Associative Array</h1>
+<ul>
+<li>In a regular array, an integer index identifies a position.</li>
+<li>An associative array uses a key to identify a value.</li>
+<li>"Associative array" is another name for a dictionary/map.</li>
+<li>The name does not require an array-based implementation.</li>
+</ul>
+<p>Arrays use integer positions; dictionaries expose operations that accept keys.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>DTCC Student Information System</h1>
+<p>A direct-address array could use student IDs as indices:</p>
+<pre><code class="language-java">// Conceptual example: studentNames is a String[].
+studentNames[700000000] = &quot;John Smith&quot;;
+studentNames[700000001] = &quot;Jane Doe&quot;;</code></pre>
+<ul>
+<li>These indices require at least 700,000,002 array slots.</li>
+<li>A map lets us store entries for the IDs that are present.</li>
+</ul>
+<blockquote>
+<p><em><strong>Indexed access is O(1)</strong></em>, but most slots might be unused.</p>
+</blockquote>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Dictionary Implementations</h1>
+<p>The same operations can be supported by different storage structures.</p>
+<table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th>Finding a key</th>
+<th>Storage consideration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsorted array</td>
+<td>Scan entries</td>
+<td>Capacity and resizing</td>
+</tr>
+<tr>
+<td>Unsorted linked list</td>
+<td>Traverse nodes</td>
+<td>Links stored with each node</td>
+</tr>
+<tr>
+<td>Hash table</td>
+<td>Use a hash function</td>
+<td>Collisions and unused capacity</td>
+</tr>
+</tbody>
+</table>
+<p>Next lecture: what is a hash table and how can a hash table improve average lookup time?</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">16</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>A dictionary associates unique keys with values; values may repeat.</li>
+<li>Core operations insert/update, remove, and search by key.</li>
+<li>Arrays and linked lists can implement dictionaries, but key lookup may require a scan.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">17</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

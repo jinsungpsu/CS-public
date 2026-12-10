@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>09: The this Keyword · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>09: The this Keyword</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>09: The <code>this</code> Keyword</h1>
+<h2>Overview</h2>
+<ul>
+<li>What <code>this</code> refers to</li>
+<li>Calling methods with <code>this</code></li>
+<li>Accessing instance variables with <code>this</code></li>
+<li>Resolving naming conflicts</li>
+<li>Why <code>this</code> cannot be used in static methods</li>
+</ul>
+<p>Goal:</p>
+<p>Understand how <code>this</code> refers to the current object and how it helps objects access their own data and behavior.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>What Is <code>this</code>?</h1>
+<p><code>this</code> refers to the <strong>current object</strong>.</p>
+<p>When a method is running, Java knows which object called that method.</p>
+<p>Inside the method:</p>
+<pre><code class="language-java">this</code></pre>
+<p>represents that object.</p>
+<p>Example:</p>
+<pre><code class="language-java">Car car1 = new Car();
+
+car1.drive();</code></pre>
+<p>While <code>drive()</code> is executing:</p>
+<pre><code class="language-java">this</code></pre>
+<p>refers to:</p>
+<pre><code class="language-java">car1</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Using <code>this</code> with Methods</h1>
+<p>An object can call its own methods using <code>this</code>.</p>
+<p>Example:</p>
+<pre><code class="language-java">public void drive()
+{
+    this.accelerate();
+}</code></pre>
+<p>Equivalent to:</p>
+<pre><code class="language-java">public void drive()
+{
+    accelerate();
+}</code></pre>
+<p>Java automatically assumes the method belongs to the current object.</p>
+<p>Using <code>this</code> is optional in many cases but can improve readability.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Visualizing <code>this</code></h1>
+<p>Suppose we have:</p>
+<pre><code class="language-java">Car myCar = new Car();</code></pre>
+<p>Method call:</p>
+<pre><code class="language-java">myCar.drive();</code></pre>
+<p>Inside <code>drive()</code>:</p>
+<pre><code class="language-java">this.accelerate();</code></pre>
+<p>Java interprets it as:</p>
+<pre><code class="language-java">myCar.accelerate();</code></pre>
+<p>Visualization:</p>
+<pre><code class="language-text">this
+ |
+ v
+myCar</code></pre>
+<p><code>this</code> points to the object currently executing the method.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Accessing Instance Variables</h1>
+<p><code>this</code> is commonly used to access instance variables.</p>
+<p>Example:</p>
+<pre><code class="language-java">public void setModel(String model)
+{
+    this.model = model;
+}</code></pre>
+<p>The current object stores its value in:</p>
+<pre><code class="language-java">this.model</code></pre>
+<p>Using <code>this</code> makes it clear we are working with the object's data.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why Do We Need <code>this</code>?</h1>
+<p>Consider:</p>
+<pre><code class="language-java">public Car(String model)
+{
+    model = model;
+}</code></pre>
+<p>This does <strong>not</strong> do what we want.</p>
+<p>Both references point to the parameter:</p>
+<pre><code class="language-java">model</code></pre>
+<p>The instance variable never changes.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Resolving Naming Conflicts</h1>
+<p>The correct version is:</p>
+<pre><code class="language-java">public Car(String model)
+{
+    this.model = model;
+}</code></pre>
+<p>Left side:</p>
+<pre><code class="language-java">this.model</code></pre>
+<p>The object's instance variable.</p>
+<p>Right side:</p>
+<pre><code class="language-java">model</code></pre>
+<p>The constructor parameter.</p>
+<p>Visualization:</p>
+<pre><code class="language-text">this.model = model
+     ↑        ↑
+ instance  parameter
+ variable</code></pre>
+<p><code>this</code> removes the ambiguity.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Another Example</h1>
+<p>Suppose the class contains:</p>
+<pre><code class="language-java">private int year;</code></pre>
+<p>Constructor:</p>
+<pre><code class="language-java">public Car(int year)
+{
+    this.year = year;
+}</code></pre>
+<p>Without <code>this</code>, Java cannot distinguish between:</p>
+<ul>
+<li>The instance variable</li>
+<li>The parameter</li>
+</ul>
+<p>Using <code>this</code> clearly identifies the object's variable.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1><code>this</code> Refers to the Current Object</h1>
+<p>Imagine two objects:</p>
+<pre><code class="language-java">Car car1 = new Car(&quot;Honda&quot;);
+
+Car car2 = new Car(&quot;Toyota&quot;);</code></pre>
+<p>When <code>car1</code> executes a method:</p>
+<pre><code class="language-java">this</code></pre>
+<p>refers to <code>car1</code>.</p>
+<p>When <code>car2</code> executes the same method:</p>
+<pre><code class="language-java">this</code></pre>
+<p>refers to <code>car2</code>.</p>
+<p>Each object gets its own version of <code>this</code>.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Common Uses of <code>this</code></h1>
+<p>You will most often see <code>this</code> used for:</p>
+<p>Accessing instance variables:</p>
+<pre><code class="language-java">this.model</code></pre>
+<p>Calling methods:</p>
+<pre><code class="language-java">this.accelerate();</code></pre>
+<p>Constructor chaining:</p>
+<pre><code class="language-java">this(&quot;Unknown&quot;);</code></pre>
+<p>In every case, <code>this</code> refers to the current object.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1><code>this</code> in Static Methods</h1>
+<p>Consider:</p>
+<pre><code class="language-java">public static void test()
+{
+    this.drive();
+}</code></pre>
+<p>This code is invalid.</p>
+<p>Java will generate an error.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why Doesn't This Work?</h1>
+<p>Static methods belong to the class itself.</p>
+<p>Example:</p>
+<pre><code class="language-java">Math.sqrt(25);</code></pre>
+<p>No object is involved.</p>
+<p>Because static methods are not associated with a specific object:</p>
+<ul>
+<li>No current object exists</li>
+<li>No instance variables exist</li>
+<li>No <code>this</code> reference exists</li>
+</ul>
+<p>Therefore:</p>
+<pre><code class="language-java">this</code></pre>
+<p>cannot be used inside a static method.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Instance Methods vs Static Methods</h1>
+<p>Instance method:</p>
+<pre><code class="language-java">public void drive()
+{
+    this.accelerate();
+}</code></pre>
+<p>Works because an object is executing the method.</p>
+<p>Static method:</p>
+<pre><code class="language-java">public static void test()
+{
+    this.accelerate();
+}</code></pre>
+<p>Invalid because no object is involved.</p>
+<p>Rule:</p>
+<ul>
+<li>Instance methods can use <code>this</code></li>
+<li>Static methods cannot use <code>this</code></li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Key Takeaways</h1>
+<ul>
+<li><code>this</code> refers to the current object.</li>
+<li><code>this</code> can access instance variables.</li>
+<li><code>this</code> can call other instance methods.</li>
+<li><code>this.variable</code> helps distinguish instance variables from parameters.</li>
+<li><code>this</code> is commonly used in constructors and setters.</li>
+<li>Every object has its own <code>this</code> reference while executing methods.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

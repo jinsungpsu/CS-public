@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>Doubly-Linked Node Implementation of the Deque ADT</title>
+<link rel="stylesheet" href="../../assets/lecture/reading.css">
+<body class="module-reader">
+<header class="reader-header">
+<nav aria-label="Module navigation"><a href="../index.html">All lectures</a>
+<a href="circular_array_queue.html">Previous module</a>
+<a href="hash_tables.html">Next module</a></nav>
+<h1>Doubly-Linked Node Implementation of the Deque ADT</h1><p>CIS211</p>
+<details><summary>Jump to lecture</summary><ul>
+<li><a href="#dll_deque">01: Deque ADT Implemented with Linked Nodes</a></li>
+</ul></details></header>
+<main><article id="dll_deque">
+<header><h2>01: Deque ADT Implemented with Linked Nodes</h2><a href="../lectures/dll_deque/lecture.html">View slides</a> · <a href="../lectures/dll_deque/print.html">Print handout</a></header>
+<section>
+<h1>01: Deque ADT Implemented with Linked Nodes</h1>
+<h2>Module Overview</h2>
+<p>In this lecture we will:</p>
+<ul>
+<li>Review why arrays are not always ideal</li>
+<li>Examine doubly linked lists (DLLs)</li>
+<li>See how deques benefit from DLLs</li>
+<li>Analyze common operations and their efficiency</li>
+<li>Introduce circular linked lists</li>
+<li>Compare ADTs vs. implementations</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Review: Arrays vs. Linked Lists</h1>
+<p>Data structures involve tradeoffs.</p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h2>Arrays</h2>
+<ul>
+<li>Fixed-size structure</li>
+<li>Fast random access: <code>O(1)</code></li>
+<li>Good cache performance</li>
+<li>Minimal memory overhead</li>
+<li>Expensive resizing</li>
+</ul>
+</div>
+<div class="col">
+
+<h2>Linked Lists</h2>
+<ul>
+<li>Dynamic size</li>
+<li>Easy insertion/removal</li>
+<li>No random access</li>
+<li>Additional node references consume memory</li>
+<li>Traversal required to reach specific positions</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Pros/Cons of Arrays? They Stay the Same</h1>
+<p>The strengths and weaknesses of arrays do not change based on the ADT being implemented.</p>
+<h2>Arrays</h2>
+<ul>
+<li>Random access</li>
+<li>Compact memory usage</li>
+<li>Fixed size</li>
+<li>Insertions/removals often require shifting</li>
+</ul>
+<h2>Linked Lists</h2>
+<ul>
+<li>Dynamic growth</li>
+<li>Fast insertion/removal when location is known</li>
+<li>No random access</li>
+<li>Extra memory per node</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why Consider a Linked Structure?</h1>
+<p>Think about queue and deque operations:</p>
+<ul>
+<li>Add to front</li>
+<li>Add to back</li>
+<li>Remove from front</li>
+<li>Remove from back</li>
+</ul>
+<p>None of these require random access.</p>
+<p>If we rarely access arbitrary indexes, linked structures become much more attractive.</p>
+
+</section>
+<section>
+
+
+<h1>A Queue or Deque...</h1>
+<p>A deque primarily works at the ends of the structure.</p>
+<ul>
+<li>Random access provides little benefit</li>
+<li>Frequent insertion/removal is important</li>
+<li>Mutability becomes more valuable than indexing</li>
+</ul>
+<p>This makes linked implementations a strong candidate.</p>
+
+</section>
+<section>
+
+
+<h1>Using a Singly Linked List</h1>
+<p>A standard singly linked list has a limitation.</p>
+<ul>
+<li>Each node only knows its next node</li>
+<li>Usually only the head is maintained</li>
+<li>Reaching the tail requires traversal</li>
+</ul>
+<p><img src="../lectures/dll_deque/images/sll.png" alt="Sinly Linked list Visualization" /></p>
+
+</section>
+<section>
+
+
+<h1>Why is This a Problem?</h1>
+<p>Consider removing from the back.</p>
+<pre><code class="language-text">Head -&gt; A -&gt; B -&gt; C -&gt; D</code></pre>
+<p>To remove <code>D</code>:</p>
+<ol type="1">
+<li>Start at the head</li>
+<li>Visit A</li>
+<li>Visit B</li>
+<li>Visit C</li>
+<li>Finally reach D</li>
+</ol>
+<p>Time complexity:</p>
+<pre><code class="language-text">O(n)</code></pre>
+<p>This becomes inefficient for deque operations.</p>
+
+</section>
+<section>
+
+
+<h1>Enter the Doubly Linked List</h1>
+<p>A doubly linked list solves this issue.</p>
+<p>Instead of storing only a next reference:</p>
+<pre><code class="language-text">Previous &lt;- Node -&gt; Next</code></pre>
+<p>Each node can move:</p>
+<ul>
+<li>Forward</li>
+<li>Backward</li>
+</ul>
+<p>This gives efficient access from both ends.</p>
+
+</section>
+<section>
+
+
+<h1>Doubly Linked List Structure</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>References maintained by the list:</p>
+<ul>
+<li>Head</li>
+<li>Tail</li>
+</ul>
+<p>Each node stores:</p>
+<ul>
+<li>Previous reference</li>
+<li>Next reference</li>
+<li>Data</li>
+</ul>
+</div>
+<div class="col">
+
+<p><img src="../lectures/dll_deque/images/dll-diagram.png" alt="Doubly Linked List Visualization" /></p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Visualizing a DLL</h1>
+<pre><code class="language-text">null &lt;- A &lt;-&gt; B &lt;-&gt; C &lt;-&gt; D -&gt; null
+         ^               ^
+       head           tail</code></pre>
+<p>Benefits:</p>
+<ul>
+<li>Traverse in either direction</li>
+<li>Easy insertion at front</li>
+<li>Easy insertion at back</li>
+<li>Easy removal at front</li>
+<li>Easy removal at back</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>DLL Implementation Details</h1>
+<pre><code class="language-java">class DoublyLinkedList&lt;T&gt; {
+
+    private Node head;
+    private Node tail;
+
+    private class Node {
+        T data;
+        Node prev;
+        Node next;
+    }
+}</code></pre>
+<p>Notice that each node stores two references instead of one.</p>
+
+</section>
+<section>
+
+
+<h1>Memory Tradeoff</h1>
+<p>The improved performance comes at a cost.</p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h2>Singly Node</h2>
+<pre><code class="language-java">Node next;</code></pre>
+<p>One reference</p>
+</div>
+<div class="col">
+
+<h2>Doubly Node</h2>
+<pre><code class="language-java">Node prev;
+Node next;</code></pre>
+<p>Two references</p>
+</div>
+</div>
+
+<p>More memory is used per node, but many operations become faster.</p>
+
+</section>
+<section>
+
+
+<h1>Why DLLs Work Well for Deques</h1>
+<p>A deque needs efficient operations at both ends.</p>
+<p>With head and tail references:</p>
+<ul>
+<li>Add front → <code>O(1)</code></li>
+<li>Add back → <code>O(1)</code></li>
+<li>Remove front → <code>O(1)</code></li>
+<li>Remove back → <code>O(1)</code></li>
+</ul>
+<p>No traversal is required.</p>
+
+</section>
+<section>
+
+
+<h1>Fast O(1) Operations on Both Ends</h1>
+<p>Typical deque operations:</p>
+<pre><code class="language-java">addFront()
+addBack()
+removeFront()
+removeBack()
+peekFront()
+peekBack()</code></pre>
+<p>All can be performed in constant time with a DLL.</p>
+
+</section>
+<section>
+
+
+<h1>Example: Add to Front</h1>
+<p>Before:</p>
+<pre><code class="language-text">head
+ |
+ A &lt;-&gt; B &lt;-&gt; C</code></pre>
+<p>Insert X:</p>
+<pre><code class="language-text">head
+ |
+ X &lt;-&gt; A &lt;-&gt; B &lt;-&gt; C</code></pre>
+<p>Only a few references need updating.</p>
+<p>Complexity:</p>
+<pre><code class="language-text">O(1)</code></pre>
+
+</section>
+<section>
+
+
+<h1>Example: Remove from Back</h1>
+<p>Before:</p>
+<pre><code class="language-text">A &lt;-&gt; B &lt;-&gt; C &lt;-&gt; D
+                 ^
+               tail</code></pre>
+<p>After removing D:</p>
+<pre><code class="language-text">A &lt;-&gt; B &lt;-&gt; C
+            ^
+          tail</code></pre>
+<p>Again, only a few references change.</p>
+<p>Complexity:</p>
+<pre><code class="language-text">O(1)</code></pre>
+
+</section>
+<section>
+
+
+<h1>Other Operations</h1>
+<p>Removing from the middle is more difficult.</p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/dll_deque/images/del-dll.png" alt="Visualization of Remove" /></p>
+</div>
+<div class="col">
+
+<p><img src="../lectures/dll_deque/images/del-dll-viz2.png" alt="Visualization of Remove" /></p>
+<div class="slide-footer">
+
+<p>Visualgo</p>
+</div>
+
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Removing a Node in the Middle</h1>
+<p>General process:</p>
+<ol type="1">
+<li>Locate the target node</li>
+<li>Access neighboring nodes</li>
+<li>Disconnect the node</li>
+<li>Connect neighbors together</li>
+</ol>
+<p>Example:</p>
+<pre><code class="language-text">A &lt;-&gt; B &lt;-&gt; C &lt;-&gt; D
+          ^
+        remove</code></pre>
+<p>Result:</p>
+<pre><code class="language-text">A &lt;-&gt; B &lt;-&gt; D</code></pre>
+
+</section>
+<section>
+
+
+<h1>Algorithm for Removing in the Middle</h1>
+<ul>
+<li>Find the node</li>
+<li>Determine which side is closer</li>
+<li>Traverse from head or tail</li>
+<li>Reach the target node</li>
+<li>Update neighboring references</li>
+<li>Orphan the removed node</li>
+<li>Decrease the size counter</li>
+</ul>
+<p>The expensive part is finding the node.</p>
+
+</section>
+<section>
+
+
+<h1>Time Complexity of Removing from the Middle?</h1>
+<p>Removing the node itself:</p>
+<pre><code class="language-text">O(1)</code></pre>
+<p>Finding the node:</p>
+<pre><code class="language-text">O(n)</code></pre>
+<p>Overall complexity:</p>
+<pre><code class="language-text">O(n)</code></pre>
+<p>The search dominates the operation.</p>
+
+</section>
+<section>
+
+
+<h1>Visualgo Demonstration</h1>
+<p>Visualizing insertions and removals often makes linked structures easier to understand.</p>
+<p>Explore:</p>
+<ul>
+<li>SLL operations</li>
+<li>DLL operations</li>
+<li>Insertions</li>
+<li>Removals</li>
+<li>Traversals</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://visualgo.net/en/list" target="_blank" rel="noopener noreferrer">https://visualgo.net/en/list</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Circular Linked Lists</h1>
+<p>A circular list connects the end of the structure back to the beginning.</p>
+<p>Instead of ending with <code>null</code>, links wrap around.</p>
+<pre><code class="language-text">tail -&gt; head</code></pre>
+<p>or</p>
+<pre><code class="language-text">head &lt;- tail</code></pre>
+<p>depending on implementation.</p>
+<p><img src="../lectures/dll_deque/images/circular-sll.png" alt="Circular SLL Diagram" /></p>
+
+</section>
+<section>
+
+
+<h1>Circular Doubly Linked List</h1>
+<ul>
+<li>Tail points to head</li>
+<li>Head points back to tail</li>
+</ul>
+<p><img src="../lectures/dll_deque/images/circular-dll2.png" alt="Circular doubly linked list" /></p>
+
+</section>
+<section>
+
+
+<h1>Why Use Circular Structures?</h1>
+<p>Possible advantages:</p>
+<ul>
+<li>Continuous traversal</li>
+<li>Convenient looping behavior</li>
+<li>Natural fit for round-robin scheduling</li>
+<li>Useful for playlists and turn-based systems</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Important Clarification</h1>
+<p>Circular lists do <strong>not</strong> automatically improve random access.</p>
+<p>You still must traverse node by node.</p>
+<p>Accessing the 500th element still requires visiting nodes.</p>
+<pre><code class="language-text">Random Access = O(n)</code></pre>
+<p>The circular connection simply changes how traversal behaves.</p>
+
+</section>
+<section>
+
+
+<h1>Big Picture Summary So Far</h1>
+<h2>ADTs</h2>
+<ul>
+<li>List</li>
+<li>Stack</li>
+<li>Queue</li>
+<li>Deque</li>
+</ul>
+<h2>Possible Implementations</h2>
+<ul>
+<li>Array</li>
+<li>Circular Array</li>
+<li>Singly Linked List</li>
+<li>Doubly Linked List</li>
+<li>Circular Singly Linked List</li>
+<li>Circular Doubly Linked List</li>
+</ul>
+<p>An ADT defines behavior.</p>
+<p>An implementation defines how that behavior is achieved.</p>
+
+</section>
+<section>
+
+
+<h1>ADTs and Implementations</h1>
+<h2>Stack</h2>
+<p>Could be implemented with:</p>
+<ul>
+<li>Array</li>
+<li>Circular Array</li>
+<li>SLL</li>
+<li>DLL</li>
+<li>Circular SLL</li>
+<li>Circular DLL</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>ADTs and Implementations</h1>
+<h2>Queue</h2>
+<p>Could be implemented with:</p>
+<ul>
+<li>Array</li>
+<li>Circular Array</li>
+<li>SLL</li>
+<li>DLL</li>
+<li>Circular SLL</li>
+<li>Circular DLL</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>ADTs and Implementations</h1>
+<h2>Deque</h2>
+<p>Could be implemented with:</p>
+<ul>
+<li>Array</li>
+<li>Circular Array</li>
+<li>SLL</li>
+<li>DLL</li>
+<li>Circular SLL</li>
+<li>Circular DLL</li>
+</ul>
+<p>Different implementations provide different performance tradeoffs.</p>
+
+</section>
+<section>
+
+
+<h1>Key Takeaways</h1>
+<ul>
+<li>Arrays provide fast random access.</li>
+<li>Linked lists provide flexibility and mutability.</li>
+<li>Deques benefit greatly from efficient end operations.</li>
+<li>Doubly linked lists support <code>O(1)</code> work at both ends.</li>
+<li>Removing from the middle still requires a search.</li>
+<li>Circular structures connect the ends together.</li>
+<li>ADTs describe behavior; implementations provide the mechanics.</li>
+</ul>
+
+</section>
+</article></main></body>
+
+</html>

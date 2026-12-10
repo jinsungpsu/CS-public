@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>06: Java Maps and Sets · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>06: Java Maps and Sets</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>06: Java Maps and Sets</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Use Map and HashMap to store key-value pairs.</li>
+<li>Insert, update, retrieve, and remove entries.</li>
+<li>Explore map views and the Set interface.</li>
+<li>Connect Java library operations to the dictionary ADT.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>From Our Implementations to java.util</h1>
+<ul>
+<li>We have studied the dictionary ADT and hash-table implementation strategies.</li>
+<li>Java's Map interface provides the operations for working with key-value pairs.</li>
+<li>HashMap is a ready-to-use hash-table implementation.</li>
+<li>We will return to the student-ID example and use library classes to manage the entries.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Java Map and HashMap</h1>
+<pre><code class="language-java">import java.util.Map;
+import java.util.HashMap;
+
+Map&lt;Integer, String&gt; students = new HashMap&lt;&gt;();
+students.put(700000000, &quot;John Smith&quot;);
+students.put(700000001, &quot;Jane Doe&quot;);</code></pre>
+<ul>
+<li>Map&lt;K, V&gt; is the interface; HashMap&lt;K, V&gt; is one implementation.</li>
+<li>Integer is the key type; String is the value type.</li>
+<li>Generics use reference types, so we use Integer rather than int.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/util/Map.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/util/Map.html</a></p>
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html</a></p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Operations in Java</h1>
+<pre><code class="language-java">students.put(700000001, &quot;Jane Smith&quot;); // Replace this key&#39;s value.
+String name = students.get(700000001); // &quot;Jane Smith&quot;
+boolean found = students.containsKey(700000001); // true
+String removed = students.remove(700000000); // &quot;John Smith&quot;</code></pre>
+<ul>
+<li>put returns the previous value, or null if there was no mapping.</li>
+<li>get and remove return null for a missing key.</li>
+<li>A stored null value can make get ambiguous; containsKey checks whether the key exists.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Other Helpful Map Operations</h1>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>size(), isEmpty()</td>
+<td>Check the number of entries</td>
+</tr>
+<tr>
+<td>keySet()</td>
+<td>Access the unique keys</td>
+</tr>
+<tr>
+<td>values()</td>
+<td>Access the values, which may repeat</td>
+</tr>
+<tr>
+<td>entrySet()</td>
+<td>Access key-value pairs</td>
+</tr>
+<tr>
+<td>forEach(...)</td>
+<td>Perform an action on each entry</td>
+</tr>
+</tbody>
+</table>
+<p>Also available: putAll(...) copies mappings; replaceAll(...) updates values.</p>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/util/Map.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/util/Map.html</a></p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Set Interface</h1>
+<p>A map's keys form a set because keys are unique.</p>
+<pre><code class="language-java">java.util.Set&lt;Integer&gt; ids = students.keySet();
+Integer[] idArray = ids.toArray(new Integer[0]);</code></pre>
+<ul>
+<li>keySet() returns a view backed by the map.</li>
+<li>Changes to the map are reflected in the view.</li>
+<li>toArray(...) creates a separate array containing the current keys.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/util/Set.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/util/Set.html</a></p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>What Is a Set?</h1>
+<ul>
+<li>A collection that contains no duplicate elements.</li>
+<li>The Set interface does not guarantee an iteration order.</li>
+<li>Specific implementations may provide ordering guarantees.</li>
+</ul>
+<p>For a map:</p>
+<ul>
+<li>Two entries cannot have equal keys.</li>
+<li>Different keys may have equal values.</li>
+</ul>
+<p>Example: two different student IDs may both map to "Alex Lee".</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Map defines key-value operations; HashMap is one implementation.</li>
+<li>put inserts or updates; get retrieves; remove deletes an entry.</li>
+<li>containsKey distinguishes a missing key from a stored null value.</li>
+<li>Keys are unique, while values may repeat.</li>
+<li>keySet(), values(), and entrySet() provide views of the map's contents.</li>
+<li>A Set contains no duplicate elements; ordering depends on its implementation.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

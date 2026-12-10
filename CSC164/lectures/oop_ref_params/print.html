@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>11: Passing Objects as Parameters · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>11: Passing Objects as Parameters</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>11: Passing Objects as Parameters</h1>
+<h2>Overview</h2>
+<ul>
+<li>Passing objects to methods</li>
+<li>How object parameters work</li>
+<li>References and memory</li>
+<li>Comparing objects and primitives</li>
+<li>Benefits of passing objects</li>
+<li>Object collaboration</li>
+</ul>
+<p>Goal:</p>
+<p>Understand what happens when an object is passed to a method and how multiple parts of a program can work with the same object.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Passing Objects as Parameters</h1>
+<p>Variables are often passed to methods.</p>
+<p>We can pass:</p>
+<ul>
+<li>Primitive values</li>
+<li>Objects</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-java">public static void wash(Car car)
+{
+    car.clean();
+}</code></pre>
+<p>Method call:</p>
+<pre><code class="language-java">wash(myCar);</code></pre>
+<p>The object stored in <code>myCar</code> is passed to the method so it can be used inside the method.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Objects Can Work Together</h1>
+<p>One major goal of OOP is allowing objects and methods to work together.</p>
+<p>Example:</p>
+<pre><code class="language-java">public static void printCar(Car car)
+{
+    System.out.println(
+            car.getModel());
+}</code></pre>
+<p>Method call:</p>
+<pre><code class="language-java">printCar(myCar);</code></pre>
+<p>The method does not create a Car.</p>
+<p>Instead, it receives an existing Car object and uses its methods.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Example: Student Object</h1>
+<p>Suppose we have a Student class:</p>
+<pre><code class="language-java">Student student =
+        new Student(&quot;Alex&quot;);</code></pre>
+<p>Method:</p>
+<pre><code class="language-java">public static void greet(
+        Student student)
+{
+    System.out.println(
+        student.getName());
+}</code></pre>
+<p>Call:</p>
+<pre><code class="language-java">greet(student);</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">Alex</code></pre>
+<p>Objects can be passed just like variables.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>What Happens Behind the Scenes?</h1>
+<p>When an object is passed to a method:</p>
+<ul>
+<li>A copy of the reference is passed</li>
+<li>No new object is created</li>
+<li>Both references point to the same object</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-java">wash(myCar);</code></pre>
+<p>Visualization:</p>
+<pre><code class="language-text">myCar ----\
+           --&gt; Car Object
+car   ----/</code></pre>
+<p>Both variables refer to the same object in memory.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>No New Object Is Created</h1>
+<p>Consider:</p>
+<pre><code class="language-java">Car myCar = new Car();</code></pre>
+<p>Then:</p>
+<pre><code class="language-java">wash(myCar);</code></pre>
+<p>The method receives a reference to the existing object.</p>
+<p>Java does <strong>not</strong> perform:</p>
+<pre><code class="language-java">new Car();</code></pre>
+<p>automatically.</p>
+<p>The same Car object is used both inside and outside the method.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Changes Affect the Same Object</h1>
+<p>Suppose:</p>
+<pre><code class="language-java">public static void wash(Car car)
+{
+    car.setClean(true);
+}</code></pre>
+<p>Method call:</p>
+<pre><code class="language-java">wash(myCar);</code></pre>
+<p>After the call:</p>
+<pre><code class="language-java">myCar.isClean()</code></pre>
+<p>returns:</p>
+<pre><code class="language-java">true</code></pre>
+<p>The object's data changed because both references point to the same object.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Example Walkthrough</h1>
+<p>Before the call:</p>
+<pre><code class="language-text">myCar
+  |
+  v
+Car Object
+clean = false</code></pre>
+<p>Method call:</p>
+<pre><code class="language-java">wash(myCar);</code></pre>
+<p>Inside the method:</p>
+<pre><code class="language-java">car.setClean(true);</code></pre>
+<p>After the call:</p>
+<pre><code class="language-text">myCar
+  |
+  v
+Car Object
+clean = true</code></pre>
+<p>The object itself was modified.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Passing Primitive Values</h1>
+<p>Primitives behave differently.</p>
+<p>Example:</p>
+<pre><code class="language-java">public static void addOne(int num)
+{
+    num++;
+}</code></pre>
+<p>Call:</p>
+<pre><code class="language-java">int x = 5;
+
+addOne(x);</code></pre>
+<p>After the method:</p>
+<pre><code class="language-java">x == 5</code></pre>
+<p>The original variable is unchanged.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Comparing the Two</h1>
+<p>Object example:</p>
+<pre><code class="language-java">wash(myCar);</code></pre>
+<p>The method can modify the object's state.</p>
+<p>Primitive example:</p>
+<pre><code class="language-java">addOne(x);</code></pre>
+<p>The method only receives a copy of the value.</p>
+<p>General rule:</p>
+<ul>
+<li>Objects share access to the same object</li>
+<li>Primitives receive their own copy of the value</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why Pass Objects?</h1>
+<p>Passing objects allows methods to:</p>
+<ul>
+<li>Read object data</li>
+<li>Update object data</li>
+<li>Reuse functionality</li>
+<li>Work with many different objects</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-java">printCar(car1);
+
+printCar(car2);
+
+printCar(car3);</code></pre>
+<p>One method can work with many objects.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Object Collaboration</h1>
+<p>Objects frequently work together in larger programs.</p>
+<p>Examples:</p>
+<ul>
+<li>A Student object passed to a registration method</li>
+<li>A Car object passed to a repair method</li>
+<li>A BankAccount object passed to a deposit method</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-java">deposit(account, 100);</code></pre>
+<p>Methods can receive objects, use their methods, and update their state when necessary.</p>
+<p>This allows classes to cooperate while keeping responsibilities separate.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Key Takeaways</h1>
+<ul>
+<li>Objects can be passed as parameters to methods.</li>
+<li>Java passes a copy of the object's reference.</li>
+<li>No new object is created when an object is passed.</li>
+<li>Multiple references can refer to the same object.</li>
+<li>Methods can access and modify an object's state.</li>
+<li>Primitive values and objects behave differently when passed to methods.</li>
+<li>Passing objects allows methods and classes to work together effectively.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

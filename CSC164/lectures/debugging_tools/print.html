@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>02: Debugging I · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>02: Debugging I</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>02: Debugging I</h1>
+<p>Break points, Step Over</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Debugging</h1>
+<ul>
+<li>Getting familiar with the debugging tools will be very helpful when using methods</li>
+<li>Also, getting familiar with the call stack will be vitally important in order to fully understand how methods work</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Have you ever done this?</h1>
+<ul>
+<li>There’s a better way!!</li>
+</ul>
+<p><img src="images/intellij-diagnostic-output.png" alt="Screenshot showing diagnostic output to console" /></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Breakpoints and Debug Mode</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/intellij-debug-breakpoint.png" alt="Screenshot showing intellij breakpoint in code" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>Entering Debug Mode <img src="images/intellij-debug-button.png" alt="IntelliJ Screenshot How to Start Debug Mode" /></li>
+</ul>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Breakpoints</h1>
+<ul>
+<li>Program stop BEFORE the instruction at the breakpoint is executed</li>
+<li>You can add/remove breakpoints while in debug mode</li>
+<li>If you make any changes to the source code, you must recompile/restart debug mode</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Variable values</h1>
+<ul>
+<li>Displayed inline in the source code</li>
+<li>Displayed in the “Threads &amp; Variables” section on the bottom</li>
+<li>Console output is in a separate tab</li>
+</ul>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/intellij-debug-inline-var-values.png" alt="Screenshot of IntelliJ showing inline variable values" /></p>
+</div>
+<div class="col">
+
+<p><img src="images/intellij-debug-main.png" alt="threads-and-variables" /></p>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Debug Mode Controls</h1>
+<p><img src="images/intellij-debug-controls.png" alt="debug-controls" /></p>
+<ul>
+<li>Re-compile and start debug process again</li>
+<li>Stop</li>
+<li>Resume
+<ul>
+<li>Continue program until it encounters next breakpoint</li>
+</ul></li>
+<li>Pause</li>
+<li>Step over
+<ul>
+<li>Executes current instruction and stops before executing the next instruction</li>
+</ul></li>
+<li>Step in (more on this later)</li>
+<li>Step out (more on this later)</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

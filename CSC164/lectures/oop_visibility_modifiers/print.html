@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>03: Visibility Modifiers · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>03: Visibility Modifiers</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>03: Visibility Modifiers</h1>
+<p>Visibility modifiers control <strong>who can access fields, methods, and constructors</strong>.</p>
+<p>They are an important part of <strong>encapsulation</strong>, which helps protect an object's data from unwanted changes.</p>
+<p>Java provides four access levels:</p>
+<ul>
+<li><code>public</code></li>
+<li><code>private</code></li>
+<li><code>protected</code></li>
+<li><code>default</code> (package-private)</li>
+</ul>
+<p>Think of visibility modifiers as determining <strong>who is allowed through the door.</strong></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why Visibility Matters</h1>
+<p>Without access control, any code could modify an object's data.</p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<pre><code class="language-java">public class BankAccount {
+    double balance;
+}</code></pre>
+</div>
+<div class="col">
+
+<p>Anywhere in the program:</p>
+<pre><code class="language-java">BankAccount account = new BankAccount();
+account.balance = -5000;</code></pre>
+</div>
+</div>
+
+<h3>Problem</h3>
+<p>The object's data can be changed in ways the programmer may not want.</p>
+<p>Visibility modifiers help protect object state.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Public Members</h1>
+<p>A <code>public</code> member can be accessed from anywhere.</p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<pre><code class="language-java">public class Student {
+    public String name;
+}</code></pre>
+</div>
+<div class="col">
+
+<p>Usage:</p>
+<pre><code class="language-java">Student s = new Student();
+s.name = &quot;Alex&quot;;
+System.out.println(s.name);</code></pre>
+</div>
+</div>
+
+<h3>Characteristics</h3>
+<ul>
+<li>Accessible from any class</li>
+<li>No restrictions on access</li>
+<li>Often used for methods</li>
+<li>Less commonly used for fields</li>
+</ul>
+<h3>Think Of It As</h3>
+<p>A public website that anyone can visit.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Private Members</h1>
+<p>A <code>private</code> member can only be accessed within the same class.</p>
+<pre><code class="language-java">public class Student {
+    private String name;
+}</code></pre>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>This is allowed:</p>
+<pre><code class="language-java">public class Student {
+    private String name;
+
+    void printName() {
+        System.out.println(name);
+    }
+}</code></pre>
+</div>
+<div class="col">
+
+<p>This is NOT allowed:</p>
+<pre><code class="language-java">Student s = new Student();
+s.name = &quot;Alex&quot;;      // Compile-time error</code></pre>
+</div>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Private Members</h1>
+<h3>Characteristics</h3>
+<ul>
+<li>Most restrictive access level</li>
+<li>Hides implementation details</li>
+<li>Protects object data</li>
+<li>Commonly used for fields</li>
+</ul>
+<h3>Think Of It As</h3>
+<p>Your password. Only you should have direct access.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Protected Members</h1>
+<p>A <code>protected</code> member is accessible:</p>
+<ul>
+<li>Within the same package</li>
+<li>By subclasses, even in different packages</li>
+</ul>
+<blockquote>
+<p>More on this later!</p>
+</blockquote>
+
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Default Access (Package-Private)</h1>
+<p>If no access modifier is specified, Java uses <strong>default access</strong>.</p>
+<pre><code class="language-java">public class Student {
+    String name;
+}</code></pre>
+<p>Notice there is no modifier before <code>String</code>.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Default Access</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h3>Accessible By</h3>
+<ul>
+<li>Classes in the same package</li>
+</ul>
+</div>
+<div class="col">
+
+<h3>Not Accessible By</h3>
+<ul>
+<li>Classes in different packages</li>
+</ul>
+</div>
+</div>
+
+<p>Example:</p>
+<pre><code class="language-java">class Course {
+    void display() {
+        // Can access package-private members
+    }
+}</code></pre>
+<h3>Think Of It As</h3>
+<p>A classroom where only students enrolled in that course may enter.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Visibility Comparison</h1>
+<p>Imagine a school building:</p>
+<table>
+<thead>
+<tr>
+<th>Modifier</th>
+<th>Who Has Access?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>public</td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td>protected</td>
+<td>Same package + subclasses</td>
+</tr>
+<tr>
+<td>default</td>
+<td>Same package only</td>
+</tr>
+<tr>
+<td>private</td>
+<td>Same class only</td>
+</tr>
+</tbody>
+</table>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h3>Most Open</h3>
+<pre><code class="language-text">public</code></pre>
+<p>↓</p>
+<pre><code class="language-text">protected</code></pre>
+<p>↓</p>
+<pre><code class="language-text">default</code></pre>
+<p>↓</p>
+<pre><code class="language-text">private</code></pre>
+<h3>Most Restricted</h3>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Summary</h1>
+<table>
+<thead>
+<tr>
+<th>Modifier</th>
+<th>Can Be Accessed By</th>
+<th>Usage Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>public</td>
+<td>Anywhere</td>
+<td><code>public void display()</code></td>
+</tr>
+<tr>
+<td>private</td>
+<td>Only within the same class</td>
+<td><code>private String model</code></td>
+</tr>
+<tr>
+<td>protected</td>
+<td>Same package and subclasses</td>
+<td><code>protected void display()</code></td>
+</tr>
+<tr>
+<td>default</td>
+<td>Only within the same package</td>
+<td><code>void display()</code></td>
+</tr>
+</tbody>
+</table>
+<h3>General Rule</h3>
+<ul>
+<li>Fields are usually <code>private</code></li>
+<li>Methods are often <code>public</code></li>
+<li><code>protected</code> is common with inheritance</li>
+<li><code>default</code> is used when access should stay within a package</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

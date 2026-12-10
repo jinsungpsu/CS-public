@@ -1,0 +1,1667 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>Exam Review</title>
+<link rel="stylesheet" href="../../assets/lecture/reading.css">
+<body class="module-reader">
+<header class="reader-header">
+<nav aria-label="Module navigation"><a href="../index.html">All lectures</a>
+<a href="file_io_and_exceptions.html">Previous module</a>
+</nav>
+<h1>Exam Review</h1><p>CSC164</p>
+<details><summary>Jump to lecture</summary><ul>
+<li><a href="#exam1_review">01: CSC164 Exam 1 Review</a></li>
+<li><a href="#exam2_review">02: CSC164 Exam 2 Review</a></li>
+<li><a href="#exam3_review">03: CSC164 Exam 3 Review</a></li>
+<li><a href="#exam4_review">04: CSC164 Exam 4 Review</a></li>
+</ul></details></header>
+<main><article id="exam1_review">
+<header><h2>01: CSC164 Exam 1 Review</h2><a href="../lectures/exam1_review/lecture.html">View slides</a> · <a href="../lectures/exam1_review/print.html">Print handout</a></header>
+<section>
+<h1>01: CSC164 Exam 1 Review</h1>
+
+</section>
+<section>
+
+
+<h1>Exam Instructions/Policies</h1>
+<p>This assessment is closed resource (no notes, powerpoint, textbook, internet, etc.). If you open another internet browser or tab, it will be considered cheating. You may not leave the testing area for any reason. If you have any extenuating circumstances that may require any exceptions, please let the instructor/proctor know as soon as you can.</p>
+<p>This assessment MUST be completed using D2L on a lab computer during the scheduled time and location; you may not use your own device or take this assessment at a different location without prior approval.</p>
+
+</section>
+<section>
+
+
+<h1>Format</h1>
+<ul>
+<li>Entirely in D2L</li>
+<li>Multi-select</li>
+<li>Multiple choice</li>
+<li>True/false</li>
+<li>Written Response (short answer)</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Programming Style</h1>
+<ul>
+<li>Best practices</li>
+<li>Naming conventions</li>
+<li>Formatting and indentation</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Variable naming conventions</h1>
+<ul>
+<li>Descriptive, avoid single character identifiers unless they are meaningful in the context (such as x, y in a coordinate system, or i as an index/counter for a loop)</li>
+<li>Constants (final) should use all CAPS</li>
+<li>Class names start with upper case</li>
+<li>Variable names start with lower case</li>
+<li>Use camelCase</li>
+<li>with constants, use underscore to separate words</li>
+<li>These are best practices, so they are NOT syntax errors</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Data Types and Casting</h1>
+<ul>
+<li>Implicit vs explicit casting</li>
+<li>When do data types gets converted automatically?</li>
+<li>smaller to bigger</li>
+<li>Bigger to smaller, MUST explicitly cast otherwise, it’s a syntax error</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Review: Casting and Division</h1>
+<h3>What values are stored in hours and roundedDown?</h3>
+<pre><code class="language-java">int minutes = 95;
+double hours = (double) minutes / 60;
+int roundedDown = (int) hours;</code></pre>
+<div class="fragment">
+
+<p><strong>hours</strong> is approximately 1.58. Casting before the division makes it floating-point division. <strong>roundedDown</strong> is 1 because converting this positive value to int discards the fractional part.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Arrays</h1>
+<ul>
+<li>Single dimensional arrays</li>
+<li>two dimensional arrays</li>
+<li>Array sizing and memory allocation</li>
+<li>Initializing arrays</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Arrays</h1>
+<ul>
+<li>MUST provide a size when defining a variable</li>
+<li>explicitly: <code>int[] arr = new int[5];</code> // explicit size of 5</li>
+<li>implicitly: <code>int[] arr = {1,2,3};</code> // implicit size of 3</li>
+<li>CANNOT be resized</li>
+<li>How does it behave when passed into a method as a parameter?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Control Structures</h1>
+<ul>
+<li>Boolean expressions</li>
+<li>If/else if/else</li>
+<li>Switch/case/default</li>
+<li>Loops (while, do while, for)</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Tracing Code</h1>
+<ul>
+<li>Some questions showing code and asking what is the output…</li>
+<li>Ability to trace code and figure out the execution order</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Switch/case</h1>
+<ul>
+<li>How does it work?</li>
+<li>break statement and fallthrough behavior</li>
+<li>What is the default case useful for?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Methods</h1>
+<ul>
+<li>“Black box” (3 rules)</li>
+<li>Parameters</li>
+<li>Return data</li>
+<li>Defining methods</li>
+<li>Calling/invoking methods</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Methods</h1>
+<ul>
+<li>For the given method</li>
+<li>What is the return type?</li>
+<li>What are the parameter(s)?</li>
+<li>How would you call/invoke each method?</li>
+<li>static boolean isEven(int num)</li>
+<li>static int sum(int[] arr)</li>
+<li>static double sum(int num1, float num2, double num3)</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Debugging</h1>
+<ul>
+<li>Debugging Tools</li>
+<li>Breakpoints</li>
+<li>Stepping over</li>
+<li>Stepping into and out of</li>
+<li>Errors/Exceptions</li>
+<li>Compiler Errors</li>
+<li>Logic Errors</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Stepping into or over</h1>
+<ul>
+<li>What’s the difference?</li>
+<li>Why is it useful to use one or the other?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Review: Programming Style</h1>
+<h3>Improve the names and indentation in this code. Which changes affect the calculation?</h3>
+<pre><code class="language-java">final int seatsperrow = 8;
+int r = 3;
+if (r &gt; 0) {
+System.out.println(seatsperrow * r);
+}</code></pre>
+<div class="fragment">
+
+<p>Use SEATS_PER_ROW and rowCount, then indent the print statement inside the if block. Apply the names consistently at their declarations and uses. The result stays 24.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Review: Conditions and Switches</h1>
+<h3>Trace this switch for "bus", then for "bike". What changes if you add a break after the bus case?</h3>
+<pre><code class="language-java">switch (mode) {
+    case &quot;bus&quot;:
+        System.out.print(&quot;Show pass. &quot;);
+    case &quot;train&quot;:
+        System.out.print(&quot;Board now.&quot;);
+        break;
+    default:
+        System.out.print(&quot;Check route.&quot;);
+}</code></pre>
+<div class="fragment">
+
+<p><strong>bus</strong> prints both messages through fallthrough. <strong>bike</strong> reaches default and prints "Check route." Adding a break after the bus case makes "bus" print only "Show pass."</p>
+</div>
+
+<div class="fragment">
+
+<h3>If discounts apply to riders under 12 or at least 65, what condition would you write?</h3>
+<p><strong>age &lt; 12 || age &gt;= 65</strong></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Review: Tracing Loops</h1>
+<h3>What is total at the end? Which array index would you inspect first if the goal were to include every value?</h3>
+<pre><code class="language-java">int[] hours = {3, 1, 4, 2};
+int total = 0;
+for (int i = 1; i &lt; hours.length; i++) {
+    total += hours[i];
+}</code></pre>
+<div class="fragment">
+
+<p><strong>total is 7.</strong> The loop visits indices 1, 2, and 3. Start at index 0 to include the first value.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Review: Arrays and Method Calls</h1>
+<h3>After update(scores) runs, what are the two values in scores? Explain each assignment.</h3>
+<pre><code class="language-java">int[] scores = new int[2];
+update(scores);
+
+static void update(int[] values) {
+    values[0] = 9;
+    values = new int[] {4, 5};
+}</code></pre>
+<div class="fragment">
+
+<p><strong>scores contains 9 and 0.</strong> The first assignment changes the shared array. The second changes only the local parameter because Java passes a copy of the reference. The original array still has length 2 and its second element keeps the default value of 0.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Review: Methods and Debugging</h1>
+<h3>A program calls double cost = calculateCost(3) with a method that takes an int quantity and returns a double. What should callers know about this method? How would you investigate a wrong total?</h3>
+<div class="fragment">
+
+<p>Callers need the method's name, expected input, and what the returned value represents. Here the parameter is int quantity, the argument is 3, and the return type is double.</p>
+</div>
+
+<div class="fragment">
+
+<p>Set a breakpoint at the call. Step Into to inspect quantity and the calculation inside the method, or Step Over to execute the call and inspect cost from the caller.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Practice Programming: Count Values in a Range</h1>
+<h3>Write countInRange(int[] readings, int low, int high) to return how many readings are within the inclusive bounds. For {8, 12, 17, 21} and bounds 10 and 17, it should return 2.</h3>
+<div class="fragment">
+
+<pre><code class="language-java">static int countInRange(int[] readings, int low, int high) {
+    int count = 0;
+    for (int reading : readings) {
+        if (reading &gt;= low &amp;&amp; reading &lt;= high) {
+            count++;
+        }
+    }
+    return count;
+}</code></pre>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Practice Programming: Search a 2D Array</h1>
+<h3>Write containsValue(int[][] grid, int target) to report whether any cell contains target. Use the actual length of each row.</h3>
+<div class="fragment">
+
+<pre><code class="language-java">static boolean containsValue(int[][] grid, int target) {
+    for (int[] row : grid) {
+        for (int value : row) {
+            if (value == target) {
+                return true;
+            }
+        }
+    }
+    return false;
+}</code></pre>
+</div>
+
+</section>
+</article>
+<article id="exam2_review">
+<header><h2>02: CSC164 Exam 2 Review</h2><a href="../lectures/exam2_review/lecture.html">View slides</a> · <a href="../lectures/exam2_review/print.html">Print handout</a></header>
+<section>
+<h1>02: CSC164 Exam 2 Review</h1>
+
+</section>
+<section>
+
+
+<h1>Exam Instructions/Policies</h1>
+<p>This assessment is closed resource (no notes, powerpoint, textbook, internet, etc.). If you open another internet browser or tab, it will be considered cheating. You may not leave the testing area for any reason. If you have any extenuating circumstances that may require any exceptions, please let the instructor/proctor know as soon as you can.</p>
+<p>This assessment MUST be completed using D2L on a lab computer during the scheduled time and location; you may not use your own device or take this assessment at a different location without prior approval.</p>
+
+</section>
+<section>
+
+
+<h2>Topics Covered</h2>
+<ul>
+<li>OOP Fundamentals</li>
+<li>Classes vs Objects</li>
+<li>Primitive vs Reference Types</li>
+<li>Encapsulation</li>
+<li>Constructors and Overloading</li>
+<li>Setters and Getters</li>
+<li>Static vs Instance Members</li>
+<li>Reference Variables and null</li>
+<li>Arrays of Objects</li>
+<li>Reading and Tracing Code</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What Should You Expect?</h1>
+<p>The exam focuses heavily on:</p>
+<ul>
+<li>Understanding OOP terminology</li>
+<li>Reading Java code</li>
+<li>Determining whether code compiles</li>
+<li>Determining what code outputs</li>
+<li>Understanding objects and references</li>
+<li>Writing simple methods</li>
+<li>Writing constructors</li>
+<li>Working with arrays of objects</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What is OOP?</h1>
+<p>Object-Oriented Programming (OOP) organizes code into objects.</p>
+<p>Objects contain:</p>
+<ul>
+<li>State (variables)</li>
+<li>Behavior (methods)</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-java">Student student = new Student();
+
+student.study();
+student.takeExam();</code></pre>
+<p>Benefits:</p>
+<ul>
+<li>Organization</li>
+<li>Reusability</li>
+<li>Easier maintenance</li>
+<li>Better modeling of real-world concepts</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Class vs Object</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h2>Class</h2>
+<p>Blueprint</p>
+<p>Defines:</p>
+<ul>
+<li>Variables</li>
+<li>Methods</li>
+<li>Constructors</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-java">class Student {
+
+}</code></pre>
+</div>
+<div class="col">
+
+<h2>Object</h2>
+<p>An instance of a class</p>
+<p>Example:</p>
+<pre><code class="language-java">Student s1 = new Student();
+Student s2 = new Student();</code></pre>
+<p>Each object has its own data.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>Which is the class?</h3>
+<pre><code class="language-java">Student s1 = new Student();</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<pre><code class="language-java">Student</code></pre>
+<p>The class acts as the blueprint.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>Which is the object reference variable?</h3>
+<pre><code class="language-java">Student s1 = new Student();</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<pre><code class="language-java">s1</code></pre>
+<p>The reference variable stores a reference to the object.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Primitive vs Reference Types</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h2>Primitive Types</h2>
+<p>Store actual values.</p>
+<p>Examples:</p>
+<pre><code class="language-java">int
+double
+char
+boolean</code></pre>
+</div>
+<div class="col">
+
+<h2>Reference Types</h2>
+<p>Store references to objects.</p>
+<p>Examples:</p>
+<pre><code class="language-java">String
+Scanner
+Student
+Integer</code></pre>
+<div class="slide-footer">
+
+<p>Nearly every type that begins with a capital letter is a class/reference type.</p>
+</div>
+
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Reference Type or Primitive?</h1>
+<h3>Determine whether each is primitive or reference.</h3>
+<pre><code class="language-text">boolean
+String
+double
+Integer
+Scanner
+char</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<p>Primitive:</p>
+<pre><code class="language-java">boolean
+double
+char</code></pre>
+<p>Reference:</p>
+<pre><code class="language-java">String
+Integer
+Scanner</code></pre>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Encapsulation</h1>
+<p>Encapsulation means:</p>
+<ul>
+<li>Keeping data and methods together</li>
+<li>Restricting direct access to data</li>
+</ul>
+<p>Usually:</p>
+<pre><code class="language-java">private</code></pre>
+<p>variables</p>
+<p>and</p>
+<pre><code class="language-java">public</code></pre>
+<p>methods</p>
+
+</section>
+<section>
+
+
+<h1>Why Use Private Variables?</h1>
+<p>Instead of:</p>
+<pre><code class="language-java">account.balance = -1000000;</code></pre>
+<p>We can control access through methods.</p>
+<p>Example:</p>
+<pre><code class="language-java">account.deposit(100);</code></pre>
+<p>Benefits:</p>
+<ul>
+<li>Protects data</li>
+<li>Allows validation</li>
+<li>Reduces bugs</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Setters and Getters</h1>
+<p>Setter:</p>
+<pre><code class="language-java">public void setName(String name) {
+    this.name = name;
+}</code></pre>
+<p>Getter:</p>
+<pre><code class="language-java">public String getName() {
+    return name;
+}</code></pre>
+<p>Remember:</p>
+<ul>
+<li>Setters modify values</li>
+<li>Getters return values</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>The this Keyword</h1>
+<p><code>this</code> refers to the current object.</p>
+<pre><code class="language-java">private String title;
+
+public void setTitle(String title) {
+    this.title = title;
+}</code></pre>
+<p>Without <code>this</code>, Java cannot distinguish between:</p>
+<pre><code class="language-java">title</code></pre>
+<ul>
+<li>parameter</li>
+</ul>
+<p>and</p>
+<pre><code class="language-java">title</code></pre>
+<ul>
+<li>instance variable</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>What does <code>this</code> refer to?</h3>
+<pre><code class="language-java">public void setYear(int year){
+    this.year = year;
+}</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<p><code>this.year</code></p>
+<p>refers to the instance variable belonging to the current object.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Constructors</h1>
+<p>Constructors initialize objects.</p>
+<p>Example:</p>
+<pre><code class="language-java">public Student() {
+
+}</code></pre>
+<p>Rules:</p>
+<ul>
+<li>Same name as class</li>
+<li>No return type</li>
+<li>Runs automatically when an object is created</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Constructor Example</h1>
+<pre><code class="language-java">public Student(String name) {
+    this.name = name;
+}</code></pre>
+<p>Usage:</p>
+<pre><code class="language-java">Student s =
+    new Student(&quot;Alice&quot;);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Constructor Overloading</h1>
+<p>A class may have multiple constructors.</p>
+<pre><code class="language-java">public Student() {
+
+}
+
+public Student(String name) {
+
+}
+
+public Student(String name, double gpa) {
+  ...
+}</code></pre>
+<p>Different parameter lists are required.</p>
+
+</section>
+<section>
+
+
+<h1>Important: No Return Type</h1>
+<p>Correct:</p>
+<pre><code class="language-java">public Student() {
+
+}</code></pre>
+<p>Wrong:</p>
+<pre><code class="language-java">public void Student() {
+
+}</code></pre>
+<p>Once a return type appears, it becomes a regular method.</p>
+
+</section>
+<section>
+
+
+<h1>Default Constructors</h1>
+<p>If no constructor is written:</p>
+<pre><code class="language-java">class Student {
+
+}</code></pre>
+<p>Java automatically provides a default constructor.</p>
+<p>This works:</p>
+<pre><code class="language-java">Student s =
+    new Student();</code></pre>
+
+</section>
+<section>
+
+
+<h1>Default Constructor Rule</h1>
+<p>Suppose we write:</p>
+<pre><code class="language-java">public Student(String name){
+
+}</code></pre>
+<p>Now Java does NOT automatically provide:</p>
+<pre><code class="language-java">Student()</code></pre>
+<p>This would fail:</p>
+<pre><code class="language-java">new Student();</code></pre>
+<p>unless we write that constructor ourselves.</p>
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>Will this compile?</h3>
+<pre><code class="language-java">class Course {
+
+    public Course(String name){
+
+    }
+
+}
+
+Course c = new Course();</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<p>No. The only constructor available is:</p>
+<pre><code class="language-java">Course(String name)</code></pre>
+<p>A no-argument constructor does not exist.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Method Overloading</h1>
+<p>Methods may have the same name if parameter lists differ.</p>
+<pre><code class="language-java">public void addScore(int score)
+
+public void addScore(
+    int score1,
+    int score2
+)</code></pre>
+<p>This is called overloading.</p>
+
+</section>
+<section>
+
+
+<h1>Visibility Modifiers</h1>
+<h2>public</h2>
+<p>Accessible from other classes.</p>
+<pre><code class="language-java">public void study() {
+
+}</code></pre>
+<h2>private</h2>
+<p>Accessible only inside the class.</p>
+<pre><code class="language-java">private double gpa;</code></pre>
+
+</section>
+<section>
+
+
+<h1>Static vs Instance Variables</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h2>Instance Variable</h2>
+<p>One copy per object.</p>
+<pre><code class="language-java">private String name;</code></pre>
+<p>Each object has its own value.</p>
+</div>
+<div class="col">
+
+<h2>Static Variable</h2>
+<p>One copy for entire class.</p>
+<pre><code class="language-java">private static int count;</code></pre>
+<p>Shared by all objects.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Static vs Instance Methods</h1>
+<p>Static:</p>
+<pre><code class="language-java">Math.sqrt(16);</code></pre>
+<p>No object needed.</p>
+<p>Instance:</p>
+<pre><code class="language-java">student.study();</code></pre>
+<p>Requires an object.</p>
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>True or False</h3>
+<p>A static method may be called without creating an object.</p>
+<h3>Answer</h3>
+<div class="fragment">
+
+<p>True</p>
+<p>Example:</p>
+<pre><code class="language-java">Math.sqrt(25);</code></pre>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Reference Variables</h1>
+<p>A reference variable refers to an object.</p>
+<p>Example:</p>
+<pre><code class="language-java">Book myBook;</code></pre>
+<p>The variable does not contain the object itself.</p>
+<p>It refers to the object.</p>
+
+</section>
+<section>
+
+
+<h1>The null Value</h1>
+<pre><code class="language-java">Book myBook = null;</code></pre>
+<p>Means:</p>
+<pre><code class="language-text">No object exists</code></pre>
+<p>or</p>
+<pre><code class="language-text">Refers to nothing</code></pre>
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>Will this compile?</h3>
+<pre><code class="language-java">double x = null;</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<p>No.</p>
+<p><code>null</code> may only be assigned to reference variables.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Reference Assignment</h1>
+<p>Consider:</p>
+<pre><code class="language-java">Book b1 =
+    new Book();
+
+Book b2 =
+    new Book();
+
+b1 = b2;</code></pre>
+<p>After assignment:</p>
+<pre><code class="language-text">b1 and b2
+refer to the same object</code></pre>
+
+</section>
+<section>
+
+
+<h1>Reference Assignment Example</h1>
+<pre><code class="language-java">Book b1 =
+    new Book();
+
+Book b2 =
+    new Book();
+
+b1 = b2;</code></pre>
+<p>Remember:</p>
+<pre><code class="language-java">=</code></pre>
+<p>copies the reference,</p>
+<p>NOT the object.</p>
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>How many objects remain referenced?</h3>
+<pre><code class="language-java">Book b1 =
+    new Book();
+
+Book b2 =
+    new Book();
+
+b1 = b2;</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<p>One.</p>
+<p>The original object referenced by <code>b1</code> no longer has a reference pointing to it.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Arrays of Objects</h1>
+<pre><code class="language-java">Movie[] movies =
+    new Movie[5];</code></pre>
+<p>Creates:</p>
+<pre><code class="language-text">5 reference variables</code></pre>
+<p>It does NOT create five Movie objects.</p>
+
+</section>
+<section>
+
+
+<h1>What Does the Array Contain?</h1>
+<pre><code class="language-java">Movie[] movies =
+    new Movie[3];</code></pre>
+<p>Immediately after creation:</p>
+<pre><code class="language-text">movies[0] = null
+movies[1] = null
+movies[2] = null</code></pre>
+<p>No Movie objects exist yet.</p>
+
+</section>
+<section>
+
+
+<h1>Creating Objects Inside the Array</h1>
+<pre><code class="language-java">Movie[] movies =
+    new Movie[3];
+
+movies[0] =
+    new Movie();</code></pre>
+<p>Now:</p>
+<pre><code class="language-text">movies[0]</code></pre>
+<p>contains a Movie object.</p>
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>What is wrong?</h3>
+<pre><code class="language-java">Movie[] movies =
+    new Movie[3];
+
+movies[0].play();</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<p><code>movies[0]</code> is still null.</p>
+<p>A Movie object must be created first:</p>
+<pre><code class="language-java">movies[0] =
+    new Movie();</code></pre>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Reading Object Creation Statements</h1>
+<pre><code class="language-java">Course myCourse =
+    new Course();</code></pre>
+<p>Know how to identify each part.</p>
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>Identify each part</h3>
+<pre><code class="language-java">Course myCourse =
+    new Course();</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<pre><code class="language-java">Course</code></pre>
+<p>Reference Type</p>
+<pre><code class="language-java">myCourse</code></pre>
+<p>Reference Variable</p>
+<pre><code class="language-java">Course()</code></pre>
+<p>Constructor</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Mini Review</h1>
+<p>Know how to:</p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<ul>
+<li><p>Identify classes and objects</p></li>
+<li><p>Identify primitive and reference types</p></li>
+<li><p>Explain encapsulation</p></li>
+<li><p>Write setters</p></li>
+<li><p>Write getters</p></li>
+<li><p>Explain <code>this</code></p></li>
+<li><p>Write constructors</p></li>
+</ul>
+</div>
+<div class="col">
+
+<ul>
+<li><p>Explain overloading</p></li>
+<li><p>Explain default constructors</p></li>
+<li><p>Explain static vs instance members</p></li>
+<li><p>Explain null</p></li>
+<li><p>Trace references</p></li>
+<li><p>Use arrays of objects</p></li>
+<li><p>Identify common runtime errors</p></li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Practice Programming</h1>
+<p>Create a <code>VideoGame</code> class.</p>
+<p>Requirements:</p>
+<ul>
+<li>title</li>
+<li>genre</li>
+<li>hoursPlayed</li>
+</ul>
+<p>Include:</p>
+<ul>
+<li>Constructor</li>
+<li>Setters</li>
+<li>Getters</li>
+</ul>
+<p>Then create an array capable of storing 5 VideoGame objects.</p>
+
+</section>
+<section>
+
+
+<h1>Practice Programming</h1>
+<p>Create a <code>Student</code> class.</p>
+<p>Requirements:</p>
+<ul>
+<li>name</li>
+<li>major</li>
+<li>gpa</li>
+</ul>
+<p>Write:</p>
+<ul>
+<li>A no-argument constructor</li>
+<li>A parameterized constructor</li>
+<li>Getters</li>
+<li>Setters</li>
+</ul>
+<p>In <code>main</code>, create two Student objects and print their information.</p>
+
+</section>
+</article>
+<article id="exam3_review">
+<header><h2>03: CSC164 Exam 3 Review</h2><a href="../lectures/exam3_review/lecture.html">View slides</a> · <a href="../lectures/exam3_review/print.html">Print handout</a></header>
+<section>
+<h1>03: CSC164 Exam 3 Review</h1>
+
+</section>
+<section>
+
+
+<h1>Exam Instructions/Policies</h1>
+<p>This assessment is closed resource (no notes, powerpoint, textbook, internet, etc.). If you open another internet browser or tab, it will be considered cheating. You may not leave the testing area for any reason. If you have any extenuating circumstances that may require any exceptions, please let the instructor/proctor know as soon as you can.</p>
+<p>This assessment MUST be completed using D2L on a lab computer during the scheduled time and location; you may not use your own device or take this assessment at a different location without prior approval.</p>
+
+</section>
+<section>
+
+
+<h1>Exam Format and Review Priorities</h1>
+<ul>
+<li>D2L; multiple choice, multi-select, true/false, and short written response</li>
+<li>Applied coding questions combine several topics</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Inheritance: Concepts to Study</h1>
+<ul>
+<li>What a superclass and subclass are</li>
+<li>The purpose and benefits of inheritance: shared behavior, reuse, and maintainability</li>
+<li>The “is-a” relationship</li>
+<li>What a subclass inherits, and what it can add or customize</li>
+<li>Superclass private fields remain part of the object's state; subclasses use accessible methods to work with them</li>
+<li>The <code>extends</code> and <code>super</code> keywords</li>
+<li>Java classes have one direct superclass</li>
+<li>Understand superclass constructor chaining</li>
+<li>Use <code>super(arguments)</code> to initialize superclass state; if omitted, Java attempts an implicit <code>super()</code></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Overriding and Overloading</h1>
+<ul>
+<li><strong>Overriding:</strong> a subclass replaces inherited method behavior using a matching method signature.</li>
+<li><strong>Overloading:</strong> methods share a name but have different parameter lists.</li>
+<li>Know how to tell the two apart from a short code example.</li>
+<li>Know when <code>super</code> refers to superclass construction or behavior.</li>
+<li><code>super.method(...)</code> calls superclass behavior; it does not select the subclass override.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Review: Inheritance</h1>
+<h3>Which statements are true? Select all that apply.</h3>
+<ul>
+<li>A subclass can override an inherited method.</li>
+<li>A Java class can extend multiple classes.</li>
+<li>Inheritance can reduce duplicated code.</li>
+</ul>
+<div class="fragment">
+
+<p><strong>Answers:</strong> A subclass can override an inherited method; inheritance can reduce duplicated code.</p>
+</div>
+
+<div class="fragment">
+
+<p>A Java class has one direct superclass.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Review: Method Behavior</h1>
+<h3>Two methods have the same name but different parameter lists. Is this overriding or overloading?</h3>
+<div class="fragment">
+
+<p><strong>Overloading.</strong></p>
+</div>
+
+<div class="fragment">
+
+<p>Overriding requires a subclass method to match an inherited method's signature and provide different behavior.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1><code>Object</code> and <code>toString()</code>: Concepts to Study</h1>
+<ul>
+<li><code>Object</code> is the root superclass of Java classes.</li>
+<li>A class with no declared superclass implicitly extends <code>Object</code>.</li>
+<li>Trace indirect inheritance: <code>Object</code> → superclass → subclass; <code>String</code> also extends <code>Object</code>.</li>
+<li>Every object has a <code>toString()</code> method.</li>
+<li>Know why the default <code>toString()</code> result may not be meaningful to a user.</li>
+<li>The default result looks like <code>ClassName@hexHash</code>, rather than a description of the fields.</li>
+<li>Know the purpose of overriding <code>toString()</code> to describe an object's data.</li>
+<li>Printing an object can call its <code>toString()</code> method automatically.</li>
+<li>A subclass can build on superclass behavior without directly accessing private superclass fields.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Writing <code>toString()</code>: Study Pattern</h1>
+<ul>
+<li>Use <code>@Override</code> and the signature <code>public String toString()</code>.</li>
+<li>Return a string describing relevant fields; do not just print them.</li>
+<li>In a subclass, combine <code>super.toString()</code> with the subclass's own fields.</li>
+</ul>
+<pre><code class="language-java">@Override
+public String toString() {
+    return super.toString() + &quot;, detail=&quot; + detail;
+}</code></pre>
+<p>This subclass pattern assumes the superclass already provides a useful <code>toString()</code>.</p>
+
+</section>
+<section>
+
+
+<h1>Review: <code>Object</code> and <code>toString()</code></h1>
+<h3>True or false: A class with no <code>extends</code> clause ultimately inherits from <code>Object</code>.</h3>
+<div class="fragment">
+
+<p><strong>True.</strong></p>
+</div>
+
+<div class="fragment">
+
+<h3>Why override <code>toString()</code>?</h3>
+</div>
+
+<div class="fragment">
+
+<p>To provide a useful text description of an object instead of relying on the default representation.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Polymorphism: Concepts to Study</h1>
+<ul>
+<li>What polymorphism means in object-oriented programming</li>
+<li>A superclass reference can refer to an object of a subclass</li>
+<li>The declared reference type controls which methods are available to call</li>
+<li>An overridden method's behavior depends on the object's actual type</li>
+<li>How polymorphism supports reusable and maintainable code</li>
+<li>Recognize valid assignments such as <code>Base item = new Child(...);</code> and <code>Object item = new Child(...);</code></li>
+<li>Check local variable names too: redeclaring a name in the same scope prevents compilation</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Review: Polymorphism</h1>
+<h3>A superclass reference refers to a subclass object. Which implementation of an overridden method runs?</h3>
+<pre><code class="language-java">class Animal {
+    public String speak() { return &quot;Animal sound&quot;; }
+}
+class Cat extends Animal {
+    @Override
+    public String speak() { return &quot;Meow&quot;; }
+}
+
+// In main:
+Animal pet = new Cat();
+System.out.println(pet.speak()); // What is printed?</code></pre>
+<div class="fragment">
+
+<p><strong><code>Meow</code></strong> — the object's actual class is <code>Cat</code>, so <code>Cat.speak()</code> runs.</p>
+</div>
+
+<div class="fragment">
+
+<p>The reference type still determines which methods can be called in the first place.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1><code>ArrayList</code> and Generics: Concepts to Study</h1>
+<p>The exam provides an <code>ArrayList</code> reference. Review how to:</p>
+<ul>
+<li>Declare a list with a generic type</li>
+<li>Append with <code>add(value)</code>; insert with <code>add(index, value)</code>; access with <code>get(index)</code></li>
+<li>Replace with <code>set(index, value)</code>; insertion shifts items, replacement does not</li>
+<li>Use <code>size()</code> for the item count; indexes start at zero</li>
+<li>Use wrapper types such as <code>Integer</code>; autoboxing converts primitive values when adding them</li>
+<li>Store subclass objects in a list declared for their superclass</li>
+<li><code>ArrayList&lt;Object&gt;</code> can hold different object types because they all share <code>Object</code></li>
+<li><code>isEmpty()</code> checks whether the list has no items</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Reading and Displaying a List</h1>
+<ul>
+<li>Use <code>size()</code> and <code>get(i)</code> for a list, versus <code>length</code> and <code>[i]</code> for an array.</li>
+<li>Printing the list directly displays its contents using the collection's <code>toString()</code>, rather than <code>Object</code>'s default.</li>
+<li>Each element's <code>toString()</code> determines its text representation.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Review: <code>ArrayList</code></h1>
+<h3>Which list operation replaces an item at an existing index?</h3>
+<div class="fragment">
+
+<p><strong><code>set(... , ...)</code></strong></p>
+</div>
+
+<div class="fragment">
+
+<h3>What should a loop use as its stopping limit when visiting every list item?</h3>
+</div>
+
+<div class="fragment">
+
+<p>The list's current size; valid indexes range from zero to one less than the size.</p>
+<pre><code class="language-java">for (int i = 0; i &lt; list.size(); i++) {
+    System.out.println(list.get(i));
+}</code></pre>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Applying the Concepts</h1>
+<p>Be prepared to:</p>
+<ul>
+<li>Identify which statements or lines of code are valid</li>
+<li>Define a subclass with its own fields and behavior</li>
+<li>Initialize inherited data through constructor chaining</li>
+<li>Override <code>toString()</code> to describe an object</li>
+<li>Create a superclass-typed <code>ArrayList</code> containing superclass and subclass objects</li>
+<li>Display objects and use shared methods to calculate a value across the list</li>
+<li>Initialize an accumulator before a loop; add each object's getter result inside the loop</li>
+<li>Trace which methods actually run: a constructor that assigns a field does not automatically call its setter</li>
+</ul>
+<p>Focus on how these ideas fit together; use the provided reference material for <code>ArrayList</code> syntax.</p>
+
+</section>
+<section>
+
+
+<h1>Review: Putting It Together</h1>
+<h3>What makes a superclass-typed list polymorphic?</h3>
+<div class="fragment">
+
+<p>It can hold objects of the superclass and its subclasses.</p>
+</div>
+
+<div class="fragment">
+
+<h3>When displaying objects from that list, what controls each object's <code>toString()</code> behavior?</h3>
+</div>
+
+<div class="fragment">
+
+<p>The actual class of each object, if the class overrides <code>toString()</code>.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Final Study Checklist</h1>
+<ul>
+<li>Explain inheritance and its benefits.</li>
+<li>Distinguish constructor chaining, overriding, and overloading.</li>
+<li>Explain the role of <code>Object</code> and <code>toString()</code>.</li>
+<li>Describe polymorphism and identify reference type versus object type.</li>
+<li>Use <code>ArrayList</code> operations, indexes, and generic types.</li>
+<li>Explain how inheritance and polymorphism support working with a group of related objects.</li>
+<li>Practice short code-reading and written-response questions on each topic.</li>
+</ul>
+
+</section>
+</article>
+<article id="exam4_review">
+<header><h2>04: CSC164 Exam 4 Review</h2><a href="../lectures/exam4_review/lecture.html">View slides</a> · <a href="../lectures/exam4_review/print.html">Print handout</a></header>
+<section>
+<h1>04: CSC164 Exam 4 Review</h1>
+
+</section>
+<section>
+
+
+<h1>Exam Instructions/Policies</h1>
+<p>This assessment is closed resource (no notes, powerpoint, textbook, internet, etc.). If you open another internet browser or tab, it will be considered cheating. You may not leave the testing area for any reason. If you have any extenuating circumstances that may require any exceptions, please let the instructor/proctor know as soon as you can.</p>
+<p>This assessment MUST be completed using D2L on a lab computer during the scheduled time and location; you may not use your own device or take this assessment at a different location without prior approval.</p>
+
+</section>
+<section>
+
+
+<h1>Exam Format and Review Priorities</h1>
+<ul>
+<li>25 questions in D2L at 4 points each</li>
+<li>Multiple choice and select all that apply</li>
+<li>Practice explaining how a JavaFX interface is built and what happens when a user interacts with it.</li>
+<li>Practice tracing Java code that reads input, parses data, and handles exceptions.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Procedural and Event-Driven Programming</h1>
+<ul>
+<li><strong>Procedural flow:</strong> The program controls the order of operations. A console program might prompt for a name, read it, and print a greeting.</li>
+<li><strong>Event-driven flow:</strong> Events determine which code runs and when. A JavaFX app might wait for a user to click Save, then run the registered handler.</li>
+<li>An event handler can still execute a sequence of instructions. The event determines when that sequence starts.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>MVC and Object-Oriented GUIs</h1>
+<ul>
+<li><strong>Model:</strong> Holds application data and business rules.</li>
+<li><strong>View:</strong> Displays information and provides controls for the user.</li>
+<li><strong>Controller:</strong> Handles user actions, coordinates changes to the model, and updates the view as needed.</li>
+<li>JavaFX represents buttons, fields, and windows as objects. Reusable components and classes with clear responsibilities help you maintain and extend a complex GUI.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>OOP Principles to Study</h1>
+<ul>
+<li><strong>Abstraction:</strong> Expose essential operations and hide implementation details. A caller uses a list's add method without needing to know how the list stores items.</li>
+<li><strong>Encapsulation:</strong> Bundle state with behavior and control access. Keep a balance field private and change it through methods that enforce the rules.</li>
+<li><strong>Inheritance:</strong> A subclass acquires accessible behavior from a superclass and can extend or customize it.</li>
+<li><strong>Polymorphism:</strong> Code can use a shared type while different objects supply their own behavior through overriding.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Review: Events and MVC</h1>
+<h3>In a grade-entry app, which part handles the Save click, which part enforces the valid grade range, and which part shows the result?</h3>
+<div class="fragment">
+
+<p><strong>Controller:</strong> Handles the click. <strong>Model:</strong> Enforces the grade rule. <strong>View:</strong> Shows the result.</p>
+</div>
+
+<div class="fragment">
+
+<p>The click triggers the handler, so this interaction is event-driven.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Building a JavaFX Interface</h1>
+<ul>
+<li><strong>Java code:</strong> Construct JavaFX controls and layout panes, then assemble them in code.</li>
+<li><strong>Handwritten FXML:</strong> Describe the interface structure, layout, and initial property values in markup.</li>
+<li><strong>Scene Builder:</strong> Visually design or edit the interface and save the result as FXML.</li>
+<li>A Java controller handles events and connects the interface to application data. FXML can name that controller and refer to its handler methods.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>JavaFX Windows and Layout</h1>
+<ul>
+<li>A <strong>Stage</strong> represents a window. Its <strong>Scene</strong> holds the interface through a root node.</li>
+<li>An <strong>HBox</strong> arranges children in a horizontal row. Use it for a footer with copyright text and links on one line.</li>
+<li>A <strong>VBox</strong> arranges children in a vertical column. Use it to stack buttons in a left navigation bar.</li>
+<li>The parent layout determines where the row or column goes. A BorderPane, for example, can put the HBox at the bottom and the VBox at the left.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>FXML Injection and Controller Initialization</h1>
+<ul>
+<li>Match a control's fx:id in FXML to a controller field. Annotate a private field with @FXML so the loader can inject the control.</li>
+<li>FXMLLoader constructs the interface, injects the fields, and then calls the controller's initialize() automatically.</li>
+<li>Use initialize() to configure controls that have already been injected. The controller constructor runs before injection.</li>
+<li>Initialization is part of loading FXML. It can finish before the root is put in a Scene or the Stage is shown.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>JavaFX Controls: Reading and Updating Text</h1>
+<ul>
+<li>Set a Label's initial text in Scene Builder or by editing its text attribute in FXML.</li>
+<li>To change a Label while the app runs, call setText() on the injected Label reference.</li>
+<li>To read what the user typed in a TextField, call getText() on that TextField.</li>
+</ul>
+<pre><code class="language-java">@FXML private TextField nameField;
+@FXML private Label greetingLabel;
+
+@FXML
+private void showGreeting() {
+    String name = nameField.getText();
+    greetingLabel.setText(&quot;Hello, &quot; + name);
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>JavaFX Controls: Typed Lists</h1>
+<ul>
+<li>ListView<T> uses a generic type to specify which items it displays, much like ArrayList<T> specifies which items it stores.</li>
+<li>ListView<String> displays strings. ListView<Student> can display custom Student objects.</li>
+<li>A ListView is a UI control. Its items list holds the data displayed by the control.</li>
+</ul>
+<pre><code class="language-java">ListView&lt;String&gt; courses = new ListView&lt;&gt;();
+courses.getItems().add(&quot;CSC164&quot;);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Review: JavaFX Layout and Controls</h1>
+<h3>A photo gallery has Previous and Next buttons side by side. Under each photo, it stacks a title above a caption. How would you group those controls?</h3>
+<pre><code class="language-text">      +----------------------+
+      |        Photo         |
+      +----------------------+
+            Sunset Trail
+        A view from the ridge
+
+      [ Previous ]  [ Next ]</code></pre>
+<div class="fragment">
+
+<p>Use an <strong>HBox</strong> to group Previous and Next in a row. Use a <strong>VBox</strong> to stack the title and caption.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>UI, UX, and Wireframes</h1>
+<ul>
+<li><strong>UI:</strong> The screens, controls, and interactions the user works with.</li>
+<li><strong>UX:</strong> The overall experience of using the product, including how easy or frustrating it is to accomplish a task.</li>
+<li><strong>Wireframe:</strong> A quick, inexpensive sketch of where content and controls go and what users can do on each screen.</li>
+<li>Sketch the basic layout before spending time on exact colors, fonts, or a detailed mockup or interactive prototype.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Checked and Unchecked Exceptions</h1>
+<ul>
+<li>A <strong>checked exception</strong> such as IOException or FileNotFoundException must be caught or declared with throws when it can escape the method.</li>
+<li>An <strong>unchecked exception</strong> such as IndexOutOfBoundsException can escape without a catch or a throws declaration.</li>
+<li>RuntimeException extends Exception. Its subclasses are unchecked. The Error branch of Throwable is also unchecked and sits outside Exception.</li>
+<li>FileNotFoundException extends IOException, so catching IOException also handles FileNotFoundException.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Multiple Catch Blocks</h1>
+<ul>
+<li>One try block can have several catch clauses. Java runs the first matching clause.</li>
+<li>Put a specific type before a superclass that would also match it. Putting the superclass first makes the later specific clause unreachable.</li>
+<li>catch (Exception e) can handle many exception types, including checked exceptions and runtime exceptions.</li>
+<li>A plain try statement needs a catch or finally. Try-with-resources can stand on its own, but checked exceptions still need to be caught or declared if they can escape.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Review: Handling a Failed Import</h1>
+<h3>An import screen should ask the user to choose another file when the selected file cannot be opened. Why might the import controller handle the exception itself?</h3>
+<div class="fragment">
+
+<p>The controller can catch FileNotFoundException, show a message, and let the user try again. A lower-level file-reading method can declare throws FileNotFoundException so the controller can make that recovery decision.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>File Paths and Scanner Input</h1>
+<ul>
+<li>An <strong>absolute path</strong> starts at a filesystem root, such as C:/data/courses.csv on Windows. It identifies the same location regardless of the current working directory.</li>
+<li>A <strong>relative path</strong> such as data/courses.csv is resolved from the program's current working directory. Relative paths can improve portability when the expected folder structure is preserved.</li>
+<li>new Scanner(System.in) reads standard input, usually the keyboard. The overloaded constructor new Scanner(new File(path)) reads from a file.</li>
+<li>Scanner reads input. Use a writer when you need to produce file output.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Scanner: Check Before Reading</h1>
+<ul>
+<li>hasNext() checks whether another token is available and leaves it unread.</li>
+<li>next() consumes the token. Calling next() when input is exhausted can throw NoSuchElementException.</li>
+<li>For line-based input, such as one CSV record per line, pair hasNextLine() with nextLine().</li>
+</ul>
+<pre><code class="language-java">while (input.hasNext()) {
+    String token = input.next();
+    System.out.println(token);
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Parsing Simple CSV Rows</h1>
+<ul>
+<li>line.split(",") separates simple comma-delimited fields and returns a String[].</li>
+<li>Call trim() on each field when the input may include surrounding spaces.</li>
+<li>If the file has a header, skip it explicitly before reading data rows.</li>
+<li>Use this pattern for simple data without commas inside quoted fields.</li>
+</ul>
+<pre><code class="language-java">String line = &quot;CSC164, Java Programming&quot;;
+String[] fields = line.split(&quot;,&quot;);
+String courseCode = fields[0].trim();
+String title = fields[1].trim();</code></pre>
+
+</section>
+<section>
+
+
+<h1>Review: Tracing File Input</h1>
+<h3>A program must read a portable file path, skip a known header, and extract each course code. What does the code do at each step?</h3>
+<pre><code class="language-java">try (Scanner input = new Scanner(new File(&quot;data/courses.csv&quot;))) {
+    if (input.hasNextLine()) {
+        input.nextLine();
+    }
+    while (input.hasNextLine()) {
+        String[] fields = input.nextLine().split(&quot;,&quot;);
+        System.out.println(fields[0].trim());
+    }
+} catch (FileNotFoundException e) {
+    System.out.println(&quot;Could not open the course file.&quot;);
+}</code></pre>
+<div class="fragment">
+
+<p>The path is relative to the working directory. The first nextLine() consumes the expected header if the file has any lines. The loop reads each remaining line, splits it at commas, trims the first field, and prints it. The catch handles a failure to open the file.</p>
+</div>
+
+</section>
+</article></main></body>
+
+</html>

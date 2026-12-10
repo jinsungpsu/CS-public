@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>02: Divide and Conquer: Merge Sort and Quick Sort · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>02: Divide and Conquer: Merge Sort and Quick Sort</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>02: Divide and Conquer: Merge Sort and Quick Sort</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Apply divide and conquer</li>
+<li>Connect balanced recursive splits to O(n log n) work</li>
+<li>Compare merging with pivot-based partitioning</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Divide and Conquer</h1>
+<ul>
+<li><strong>Divide:</strong> split a problem into smaller subproblems</li>
+<li><strong>Conquer:</strong> solve each subproblem recursively, stopping at a simple base case</li>
+<li><strong>Combine:</strong> use the smaller results to finish the original problem</li>
+<li>Merge sort divides by position; quicksort divides by value using a pivot</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Where Does log n Come From?</h1>
+<ul>
+<li>With balanced splits, each subproblem is about half as large as its parent</li>
+<li>Follow one branch: 16 → 8 → 4 → 2 → 1</li>
+<li>Halving 16 takes 4 steps: log₂ 16 = 4</li>
+<li>In general, balanced halving creates about log₂ n levels of splitting</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why n log n Work?</h1>
+<ul>
+<li>Count the work across <strong>all subproblems at one level</strong>, not just one branch</li>
+<li>Merge sort processes about n items per level: n, then 2 × n/2, then 4 × n/4</li>
+<li>O(n) work per level × O(log n) levels gives O(n log n) total work</li>
+<li>This pattern applies when the splits stay balanced and the total work per level is linear</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Divide and Conquer Is Not Automatically n log n</h1>
+<ul>
+<li>Merge sort splits into near-equal halves, so its depth stays logarithmic</li>
+<li>Quicksort has the same pattern when its partitions are reasonably balanced</li>
+<li>Repeated 1-versus-(n−1) quicksort splits can require n + (n−1) + ... + 1 work: O(n²)</li>
+<li>Ask both questions: <strong>How many levels? How much work per level?</strong></li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Merge Sort</h1>
+<ul>
+<li>Divide and Conquer</li>
+<li>Split until each piece has one item, then merge sorted pieces</li>
+<li>During a merge, repeatedly take the smaller front item</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Merge Sort Code</h1>
+<pre><code class="language-java">void mergeSort(int arr[], int l, int r) {
+    if (l &lt; r) {
+        int m = l + (r - l) / 2;
+        mergeSort(arr, l, m);
+        mergeSort(arr, m + 1, r);
+        merge(arr, l, m, r);
+    }
+}</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Merge Sort: Splits Across, Levels Down</h1>
+<p>Each bracket is one subproblem. Rows group calls at the same recursion depth.</p>
+<table>
+<thead>
+<tr>
+<th>Depth</th>
+<th>Subproblems across the row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>[8 3 6 1 7 2 5 4]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>[8 3 6 1] [7 2 5 4]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>[8 3] [6 1] [7 2] [5 4]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>[8] [3] [6] [1] [7] [2] [5] [4]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Eight items need only three levels of splitting to reach single items</li>
+<li>The pieces get smaller while the total number of items across each row stays eight</li>
+<li>Java completes recursive branches in order; this table groups levels, not simultaneous execution</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Merge Sort: Sorted Runs Grow During Merging</h1>
+<p>Read downward as completed smaller results are combined into larger sorted runs.</p>
+<table>
+<thead>
+<tr>
+<th>Merge stage</th>
+<th>Sorted runs across the row</th>
+<th>Items processed at this stage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single-item runs</td>
+<td>[8] [3] [6] [1] [7] [2] [5] [4]</td>
+<td>Base cases</td>
+</tr>
+<tr>
+<td>Runs of 2</td>
+<td>[3 8] [1 6] [2 7] [4 5]</td>
+<td>4 merges × 2 = 8</td>
+</tr>
+<tr>
+<td>Runs of 4</td>
+<td>[1 3 6 8] [2 4 5 7]</td>
+<td>2 merges × 4 = 8</td>
+</tr>
+<tr>
+<td>Run of 8</td>
+<td>[1 2 3 4 5 6 7 8]</td>
+<td>1 merge × 8 = 8</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Sorted runs are not yet in their final global positions until merged with the other runs</li>
+<li>O(n) processing per merge level × O(log n) merge levels gives O(n log n)</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Merge Sort: One Merge Step</h1>
+<ul>
+<li>Start with two already-sorted halves: [2, 7] and [3, 5]</li>
+<li>Compare the front values and take the smaller: 2, then 3, then 5</li>
+<li>When one half is empty, copy the remainder: 7</li>
+<li>The result [2, 3, 5, 7] is sorted; each item is copied once during this merge</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Merge Sort: Big Ideas</h1>
+<ul>
+<li><strong>Choose it for a time guarantee:</strong> standard merge sort takes O(n log n), even on unfavorable input</li>
+<li><strong>Budget for storage:</strong> the usual array implementation needs O(n) extra space</li>
+<li><strong>Preserve equal-key order:</strong> take from the left half first when keys tie</li>
+<li><strong>Compare the work:</strong> merging copies values in order instead of repeatedly swapping neighbors</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>From Merge Sort to Quick Sort</h1>
+<ul>
+<li>Merge sort splits by position, then does the main ordering work while merging</li>
+<li>Quicksort partitions by value before recursively sorting the resulting groups</li>
+<li>The key comparison: predictable splits and extra storage versus in-place partitioning and pivot-dependent balance</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Quick Sort</h1>
+<ul>
+<li>Uses pivot element</li>
+<li>Partitioning separates smaller and larger values around the pivot</li>
+<li>Recursively sort the two sides</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Quick Sort Code</h1>
+<pre><code class="language-java">int partition(int arr[], int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;
+    for (int j = low; j &lt; high; j++) {
+        if (arr[j] &lt; pivot) {
+            i++;
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+    }
+    int temp = arr[i + 1];
+    arr[i + 1] = arr[high];
+    arr[high] = temp;
+    return i + 1;
+}</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Quick Sort: After Partitioning</h1>
+<ul>
+<li>The shown partition function puts the pivot at its final sorted index</li>
+<li>Recursively sort the values to its left and right, excluding the pivot</li>
+<li>Stop when a subarray has zero or one item; no merge step is needed</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">16</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Quick Sort: Balanced Partitions Across the Row</h1>
+<p>Use the code's <strong>last-item pivot</strong>. Bold pivots are fixed; brackets are the remaining subproblems.</p>
+<table>
+<thead>
+<tr>
+<th>Stage grouped by depth</th>
+<th>Array and partitions across the row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>[1 3 2 6 5 7 4]</td>
+</tr>
+<tr>
+<td>Partition at depth 0</td>
+<td>[1 3 2] <strong>4</strong> [5 7 6]</td>
+</tr>
+<tr>
+<td>Partition at depth 1</td>
+<td>[1] <strong>2</strong> [3] <strong>4</strong> [5] <strong>6</strong> [7]</td>
+</tr>
+<tr>
+<td>Base cases at depth 2</td>
+<td><strong>1 2 3 4 5 6 7</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Both sides keep shrinking quickly; singleton subproblems require no partition scan</li>
+<li>A partition groups values but does not sort each group internally</li>
+<li>Rows group recursion depth; the code processes the left branch before the right</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">17</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Quick Sort: Balanced vs Uneven Table Height</h1>
+<p>Same seven items; last-item pivot. Cells show <strong>subproblem sizes</strong>, not values. Fixed pivots are omitted.</p>
+<table>
+<thead>
+<tr>
+<th>Depth</th>
+<th>Balanced example</th>
+<th>Already-sorted input: uneven splits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>[7]</td>
+<td>[7]</td>
+</tr>
+<tr>
+<td>1</td>
+<td>[3] [3]</td>
+<td>[6]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>[1] [1] [1] [1] — stop</td>
+<td>[5]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Finished</td>
+<td>[4]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Finished</td>
+<td>[3]</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Finished</td>
+<td>[2]</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Finished</td>
+<td>[1] — stop</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Balanced splits make a short table: O(log n) depth and O(n log n) total work</li>
+<li>Uneven splits make a tall table: O(n) depth and shrinking scans totaling O(n²)</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">18</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Quick Sort Video</h1>
+<p><img src="images/quicksort-partition-preview.jpg" alt="Quicksort partition preview" /></p>
+<p><a href="https://www.youtube.com/watch?v=kUon6854joI" target="_blank" rel="noopener noreferrer">Watch: Quick Sort</a></p>
+<p><a href="https://www.youtube.com/watch?v=aXXWXz5rF64" target="_blank" rel="noopener noreferrer">Robot Quicksort Video</a></p>
+<p><a href="https://www.youtube.com/watch?v=3San3uKKHgg" target="_blank" rel="noopener noreferrer">Optional fun video: Quick Sort — Hungarian Dance</a></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">19</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Quick Sort: Pivot Choices</h1>
+<ul>
+<li>Efficient when pivot choice is good</li>
+<li>Strategies:
+<ul>
+<li>First item</li>
+<li>Last item</li>
+<li>Random pivot</li>
+<li>Median of three</li>
+</ul></li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">20</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Quick Sort: Big Ideas</h1>
+<ul>
+<li><strong>Balanced partitions:</strong> usually give O(n log n) work</li>
+<li><strong>Unbalanced partitions:</strong> can lead to O(n²), such as sorted input with the shown last-item pivot</li>
+<li><strong>Memory tradeoff:</strong> partitioning is in place, but recursive calls still use stack space</li>
+<li><strong>Equal keys:</strong> the usual in-place version is not stable; pivot strategy and duplicate handling matter</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">21</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Merge Sort vs Quick Sort Video</h1>
+<p><a href="https://www.youtube.com/watch?v=es2T6KY45cA" target="_blank" rel="noopener noreferrer">Watch: Merge Sort vs Quick Sort</a></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">22</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Choosing Between Merge Sort and Quick Sort</h1>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Consider</th>
+<th>Watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Predictable time and stable output</td>
+<td>Merge sort</td>
+<td>Extra array storage</td>
+</tr>
+<tr>
+<td>Good typical speed with in-place partitioning</td>
+<td>Quick sort</td>
+<td>Bad partitions, recursion depth, instability</td>
+</tr>
+</tbody>
+</table>
+<p>Choose based on the input and requirements, not the algorithm's name alone.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">23</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Balanced splitting with linear work per level leads to O(n log n)</li>
+<li>Merge sort recursively divides and merges data</li>
+<li>Quicksort partitions values around a pivot</li>
+<li>Pivot choices and extra storage affect performance</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">24</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Next: Use More Than Comparisons</h1>
+<ul>
+<li>So far, ordering comes from comparing one value with another</li>
+<li>What if the keys have a small range, useful groups, or a fixed number of digits?</li>
+<li>Next, compare algorithms that exploit those properties and ask what work and storage replace comparisons</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">25</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

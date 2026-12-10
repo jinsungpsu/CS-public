@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>08: Instance vs Static · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>08: Instance vs Static</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>08: Instance vs Static</h1>
+<h2>Overview</h2>
+<ul>
+<li>Instance variables</li>
+<li>Instance methods</li>
+<li>Static variables</li>
+<li>Static methods</li>
+<li>Differences between instance and static members</li>
+<li>When to use each</li>
+</ul>
+<p>Goal:</p>
+<p>Understand which members belong to individual objects and which belong to the class itself.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Two Types of Class Members</h1>
+<p>Classes commonly contain:</p>
+<ul>
+<li>Instance members</li>
+<li>Static members</li>
+</ul>
+<p>Instance members belong to objects.</p>
+<p>Static members belong to the class.</p>
+<p>Example:</p>
+<pre><code class="language-java">public class Car
+{
+    private String model;      // Instance
+
+    private static int count;  // Static
+}</code></pre>
+<p>Understanding the difference is essential when designing classes.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Instance Variables</h1>
+<p><strong>Instance variables belong to objects.</strong></p>
+<p>Example:</p>
+<pre><code class="language-java">public class Car
+{
+    private String model;
+    private int year;
+}</code></pre>
+<p>Characteristics:</p>
+<ul>
+<li>Declared inside a class</li>
+<li>Outside methods</li>
+<li>Store object data</li>
+<li>Every object gets its own copy</li>
+</ul>
+<p>Instance variables describe the state of an object.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Instance Variable Example</h1>
+<p>Creating objects:</p>
+<pre><code class="language-java">Car car1 = new Car(&quot;Ford&quot;);
+Car car2 = new Car(&quot;Tesla&quot;);</code></pre>
+<p>Conceptually:</p>
+<pre><code class="language-text">car1.model -&gt; Ford
+car2.model -&gt; Tesla</code></pre>
+<p>Each object stores its own values.</p>
+<p>Changing one object does not automatically change another.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Another Instance Variable Example</h1>
+<p>Suppose the class contains:</p>
+<pre><code class="language-java">private int speed;</code></pre>
+<p>Two objects:</p>
+<pre><code class="language-java">Car car1 = new Car();
+Car car2 = new Car();</code></pre>
+<p>After:</p>
+<pre><code class="language-java">car1.setSpeed(60);
+car2.setSpeed(30);</code></pre>
+<p>Conceptually:</p>
+<pre><code class="language-text">car1.speed -&gt; 60
+car2.speed -&gt; 30</code></pre>
+<p>Every object has its own copy of instance variables.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Instance Methods</h1>
+<p>Instance methods belong to objects.</p>
+<p>Example:</p>
+<pre><code class="language-java">public void accelerate()
+{
+    speed++;
+}</code></pre>
+<p>Method call:</p>
+<pre><code class="language-java">car.accelerate();</code></pre>
+<p>Instance methods typically work with the data stored inside an object.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Instance Methods Work With Object Data</h1>
+<p>Example:</p>
+<pre><code class="language-java">private String model;
+
+public void printModel()
+{
+    System.out.println(model);
+}</code></pre>
+<p>Method call:</p>
+<pre><code class="language-java">car.printModel();</code></pre>
+<p>The method can access the object's instance variables because it belongs to that object.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Example: Multiple Objects</h1>
+<p>Suppose we have:</p>
+<pre><code class="language-java">Car car1 = new Car();
+Car car2 = new Car();</code></pre>
+<p>Method call:</p>
+<pre><code class="language-java">car1.accelerate();</code></pre>
+<p>Only <code>car1</code> is affected.</p>
+<p>Conceptually:</p>
+<pre><code class="language-text">car1.speed -&gt; increased
+car2.speed -&gt; unchanged</code></pre>
+<p>Instance methods work with one object at a time.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Static Variables</h1>
+<p><strong>Static variables belong to the class, not individual objects.</strong></p>
+<p>Example:</p>
+<pre><code class="language-java">public class Car
+{
+    public static int count = 0;
+}</code></pre>
+<p>Characteristics:</p>
+<ul>
+<li>Shared by all objects</li>
+<li>Only one copy exists</li>
+<li>Created when the class is loaded</li>
+</ul>
+<p>Every object sees the same static variable.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Visualizing Static Variables</h1>
+<p>Instance variables:</p>
+<pre><code class="language-text">car1.model -&gt; Ford
+car2.model -&gt; Tesla</code></pre>
+<p>Static variables:</p>
+<pre><code class="language-text">Car.count -&gt; 2</code></pre>
+<p>There is only one shared copy.</p>
+<p>All objects access the same variable.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why Use Static Variables?</h1>
+<p>Static variables are useful when data should be shared.</p>
+<p>Examples:</p>
+<ul>
+<li>Counting objects</li>
+<li>Shared settings</li>
+<li>Application-wide values</li>
+<li>Constants</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-java">Car.count++;</code></pre>
+<p>All Car objects see the same value.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Static Variable Example</h1>
+<pre><code class="language-java">public class Car
+{
+    public static int count = 0;
+
+    public Car()
+    {
+        count++;
+    }
+}</code></pre>
+<p>Creating objects:</p>
+<pre><code class="language-java">new Car();
+new Car();</code></pre>
+<p>Display:</p>
+<pre><code class="language-java">System.out.println(Car.count);</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">2</code></pre>
+<p>The count is shared among all Car objects.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Instance vs Static Variables</h1>
+<p>Instance variable:</p>
+<pre><code class="language-java">private String model;</code></pre>
+<p>Static variable:</p>
+<pre><code class="language-java">private static int count;</code></pre>
+<p>Key difference:</p>
+<pre><code class="language-text">Instance -&gt; One copy per object
+Static   -&gt; One copy per class</code></pre>
+<p>Ask yourself:</p>
+<p>"Should every object have its own value?"</p>
+<p>If yes, use an instance variable.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Static Methods</h1>
+<p>Static methods belong to the class.</p>
+<p>Example:</p>
+<pre><code class="language-java">public static void sayHello()
+{
+    System.out.println(&quot;Hello&quot;);
+}</code></pre>
+<p>Method call:</p>
+<pre><code class="language-java">MyClass.sayHello();</code></pre>
+<p>No object is required.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Common Static Method Examples</h1>
+<p>You have already used static methods.</p>
+<p>Example:</p>
+<pre><code class="language-java">Math.sqrt(25);</code></pre>
+<p>Example:</p>
+<pre><code class="language-java">Math.pow(2, 3);</code></pre>
+<p>Example:</p>
+<pre><code class="language-java">Integer.parseInt(&quot;42&quot;);</code></pre>
+<p>Notice:</p>
+<pre><code class="language-java">Math</code></pre>
+<p>and</p>
+<pre><code class="language-java">Integer</code></pre>
+<p>are class names, not object names.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why Make a Method Static?</h1>
+<p>A method should often be static when it does not need object data.</p>
+<p>Example:</p>
+<pre><code class="language-java">public static int add(int a,
+                      int b)
+{
+    return a + b;
+}</code></pre>
+<p>The method only uses parameters.</p>
+<p>It does not rely on object-specific data.</p>
+<p>No object is necessary.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">16</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Static Methods Cannot Directly Access Instance Variables</h1>
+<p>Suppose a class contains:</p>
+<pre><code class="language-java">private String model;</code></pre>
+<p>This is invalid:</p>
+<pre><code class="language-java">public static void printModel()
+{
+    System.out.println(model);
+}</code></pre>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">17</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Why?</h1>
+<p>Because a static method belongs to the class.</p>
+<p>There may be many Car objects, each with a different model.</p>
+<p>Java would not know which object's model to use.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">18</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Instance Methods Can Access Static Variables</h1>
+<p>Instance methods can use shared class data.</p>
+<p>Example:</p>
+<pre><code class="language-java">public void displayInfo()
+{
+    System.out.println(count);
+}</code></pre>
+<p>Since there is only one shared copy of a static variable, every object can access it.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">19</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Static vs Instance Methods</h1>
+<table>
+<thead>
+<tr>
+<th>Static Method</th>
+<th>Instance Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Belongs to class</td>
+<td>Belongs to object</td>
+</tr>
+<tr>
+<td>No object required</td>
+<td>Object required</td>
+</tr>
+<tr>
+<td>Called with class name</td>
+<td>Called with object reference</td>
+</tr>
+<tr>
+<td>Usually works with shared data</td>
+<td>Usually works with object data</td>
+</tr>
+<tr>
+<td>Cannot directly access instance variables</td>
+<td>Can access instance variables</td>
+</tr>
+</tbody>
+</table>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">20</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Memory Summary</h1>
+<p>Suppose:</p>
+<pre><code class="language-java">Car car1 = new Car(&quot;Ford&quot;);
+Car car2 = new Car(&quot;Tesla&quot;);</code></pre>
+<p>Conceptually:</p>
+<pre><code class="language-text">car1.model -&gt; Ford
+car2.model -&gt; Tesla
+
+Car.count -&gt; 2</code></pre>
+<p>Notice:</p>
+<ul>
+<li>Each object has its own model</li>
+<li>The class has one shared count</li>
+</ul>
+<p>This is the fundamental difference between instance and static members.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">21</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Looking Ahead</h1>
+<p>We have seen that instance methods work with object data.</p>
+<p>Example:</p>
+<pre><code class="language-java">car1.accelerate();</code></pre>
+<pre><code class="language-java">car2.accelerate();</code></pre>
+<p>The same method can be called by different objects.</p>
+<p>How does Java know which object's data a method should work with?</p>
+<p>In the next lesson, we'll learn about the special keyword:</p>
+<pre><code class="language-java">this</code></pre>
+<p>which allows an object to refer to itself.</p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">22</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Key Takeaways</h1>
+<ul>
+<li>Instance variables belong to individual objects.</li>
+<li>Each object gets its own copy of instance variables.</li>
+<li>Instance methods operate on object data.</li>
+<li>Static variables belong to the class.</li>
+<li>Static variables are shared by all objects.</li>
+<li>Static methods belong to the class.</li>
+<li>Static methods are called using the class name.</li>
+<li>Instance methods can access static variables.</li>
+<li>Static methods cannot directly access instance variables.</li>
+<li>Use instance members for object-specific data and static members for shared data.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">23</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>

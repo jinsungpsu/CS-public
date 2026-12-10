@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>Input/Output and Exceptions</title>
+<link rel="stylesheet" href="../../assets/lecture/reading.css">
+<body class="module-reader">
+<header class="reader-header">
+<nav aria-label="Module navigation"><a href="../index.html">All lectures</a>
+<a href="event_driven_programming.html">Previous module</a>
+<a href="exam_review.html">Next module</a></nav>
+<h1>Input/Output and Exceptions</h1><p>CSC164</p>
+<details><summary>Jump to lecture</summary><ul>
+<li><a href="#fileio">01: File Input and Exceptions</a></li>
+<li><a href="#reading_text">02: Reading and Parsing Text Files</a></li>
+<li><a href="#csv_files">03: Processing CSV Files</a></li>
+<li><a href="#writing_files">04: Writing Text Files</a></li>
+</ul></details></header>
+<main><article id="fileio">
+<header><h2>01: File Input and Exceptions</h2><a href="../lectures/fileio/lecture.html">View slides</a> · <a href="../lectures/fileio/print.html">Print handout</a></header>
+<section>
+<h1>01: File Input and Exceptions</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Use Scanner to read data from a file</li>
+<li>Distinguish relative and absolute file paths</li>
+<li>Recognize checked and unchecked exceptions</li>
+<li>Handle failures with throws or try-catch</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>This is ALL OOP</h1>
+<ul>
+<li>Without understanding OOP, all we can hope for is to memorize/google things every time.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Scanner class</h1>
+<ul>
+<li><code>Scanner input = new Scanner(System.in);</code></li>
+<li>Scanner → class</li>
+<li>input → reference variable</li>
+<li>Scanner() → constructor</li>
+<li>System.in → argument for overloaded constructor</li>
+<li>Standard input</li>
+<li>Instance methods:
+<ul>
+<li><code>nextInt()</code></li>
+<li><code>next()</code></li>
+<li><code>nextLine()</code></li>
+<li><code>nextBoolean()</code></li>
+<li><code>nextFloat()</code></li>
+<li><code>nextDouble()</code></li>
+<li><code>next().charAt(0)</code></li>
+</ul></li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/System.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/lang/System.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Different constructor</h1>
+<pre><code class="language-java">Scanner fileInput = new Scanner(new File(&quot;myfile.txt&quot;));
+
+File myFile = new File(&quot;myfile.txt&quot;);
+Scanner fileInput = new Scanner(myFile);</code></pre>
+<pre><code class="language-java">import java.io.File;
+import java.util.Scanner;</code></pre>
+
+</section>
+<section>
+
+
+<h1>Understanding Relative vs Absolute Paths</h1>
+<h2>Absolute Path</h2>
+<pre><code class="language-java">File file = new File(&quot;C:\\Users\\John\\Documents\\data.txt&quot;);
+Scanner sc = new Scanner(file);</code></pre>
+<h2>Relative Path</h2>
+<pre><code class="language-java">File file = new File(&quot;resources/data.txt&quot;);
+Scanner sc = new Scanner(file);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Absolute vs Relative Path</h1>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Absolute Path</th>
+<th>Relative Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Portability</td>
+<td>❌ Hard to move across systems</td>
+<td>✅ Works across environments</td>
+</tr>
+<tr>
+<td>Readability</td>
+<td>❌ Long and cluttered</td>
+<td>✅ Clean and concise</td>
+</tr>
+<tr>
+<td>Usage Example</td>
+<td>Requires full OS-based path</td>
+<td>Relative to project folder</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Best Practice</h1>
+<p>Use relative paths in projects to avoid hardcoding system-specific locations.</p>
+<p>Java IDEs like IntelliJ usually treat the root folder as the working directory.</p>
+
+</section>
+<section>
+
+
+<h1>Example Using Scanner</h1>
+<pre><code class="language-java">File myFile = new File(&quot;sample.txt&quot;);
+Scanner fileInput = new Scanner(myFile);
+String name = fileInput.nextLine();
+int age = fileInput.nextInt();
+double gpa = fileInput.nextDouble();
+System.out.println(name + &quot;\n&quot; + age + &quot;\n&quot; + gpa);</code></pre>
+<p><img src="../lectures/fileio/images/sample-input-file.png" alt="Sample input file" /></p>
+
+</section>
+<section>
+
+
+<h1>That won't work, though…</h1>
+<p><img src="../lectures/fileio/images/file-not-found-error.png" alt="Compilation error" /></p>
+
+</section>
+<section>
+
+
+<h1>The fix</h1>
+<p><img src="../lectures/fileio/images/file-exception-fix.png" alt="Exception handling fix" /></p>
+
+</section>
+<section>
+
+
+<h1>Exceptions</h1>
+
+</section>
+<section>
+
+
+<h1>What is an exception?</h1>
+<p>An exception is an event that occurs during the execution of a program that disrupts the normal flow of instructions.</p>
+
+</section>
+<section>
+
+
+<h1>We've already seen exceptions</h1>
+<pre><code class="language-java">int ar[] = {1,2,3,4,5};
+for (int i = 0; i &lt;= ar.length; i++)
+    System.out.println(ar[i]);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Checked vs Unchecked Exceptions</h1>
+<p><img src="../lectures/fileio/images/checked-unchecked-exception-hierarchy.png" alt="Checked and unchecked exception hierarchy" /></p>
+
+</section>
+<section>
+
+
+<h1>Checked exceptions</h1>
+<ul>
+<li>Use <code>throws</code></li>
+<li>Or use a <code>try-catch</code> block</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Option 1</h1>
+<pre><code class="language-java">public static void main(String[] args) throws IOException</code></pre>
+<ul>
+<li>Whoever calls this method must handle the exception.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Option 2</h1>
+<pre><code class="language-java">try {
+    Scanner fileInput = new Scanner(myFile);
+} catch (FileNotFoundException e) {
+    // do something
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Try and catch</h1>
+<ul>
+<li><code>try</code> defines code to test for errors.</li>
+<li><code>catch</code> defines code to execute if an error occurs.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>In practice</h1>
+<ul>
+<li>The catch block should allow the program to continue safely or exit gracefully.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Multiple Catch Blocks</h1>
+<pre><code class="language-java">try {
+    // risky code
+} catch (IOException e) {
+    // handles IOException
+} catch (ArithmeticException e) {
+    // handles ArithmeticException
+} catch (Exception e) {
+    // handles any other exceptions
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Throwable superclass</h1>
+<ul>
+<li>The <code>Throwable</code> class is the superclass of all errors and exceptions in Java.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Throwable.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/lang/Throwable.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Best Practice</h1>
+<ul>
+<li>Place the most general exception (<code>Exception</code>) at the end.</li>
+<li>General catches can hide useful information.</li>
+</ul>
+<p><img src="../lectures/fileio/images/generic-error-dialog.png" alt="Generic error dialog" /></p>
+
+</section>
+<section>
+
+
+<h1>Other Exceptions</h1>
+<ul>
+<li>NumberFormatException</li>
+<li>InputMismatchException</li>
+<li>Many more</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://www.w3schools.com/java/java_try_catch.asp" target="_blank" rel="noopener noreferrer">https://www.w3schools.com/java/java_try_catch.asp</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Scanner can read a File through an overloaded constructor</li>
+<li>Relative paths are resolved from the working directory</li>
+<li>Checked exceptions must be caught or declared</li>
+<li>Try-catch blocks provide a place to respond to failures</li>
+<li>Place specific catch clauses before more general ones</li>
+</ul>
+
+</section>
+</article>
+<article id="reading_text">
+<header><h2>02: Reading and Parsing Text Files</h2><a href="../lectures/reading_text/lecture.html">View slides</a> · <a href="../lectures/reading_text/print.html">Print handout</a></header>
+<section>
+<h1>02: Reading and Parsing Text Files</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Read text with BufferedReader</li>
+<li>Use loops to process files of unknown length</li>
+<li>Pair Scanner checks with matching read methods</li>
+<li>Convert text into numeric values</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>BufferedReader class</h1>
+
+</section>
+<section>
+
+
+<h1>Very similar to Scanner</h1>
+<ul>
+<li>Uses a buffer for efficiency.</li>
+<li>Reads chars and strings.</li>
+<li>Useful for processing text data.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Buffering</h1>
+<p><img src="../lectures/reading_text/images/buffering-concept.png" alt="Buffering concept" /></p>
+<div class="slide-footer">
+
+<p><a href="https://cloudinary.com/blog/how_to_implement_smooth_video_buffering_for_a_better_viewing_experience" target="_blank" rel="noopener noreferrer">https://cloudinary.com/blog/how_to_implement_smooth_video_buffering_for_a_better_viewing_experience</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>BufferedReader Example</h1>
+<pre><code class="language-java">import java.io.*;
+
+public class SimpleRead {
+    public static void main(String[] args) throws IOException {
+        BufferedReader reader = new BufferedReader(
+            new FileReader(&quot;example.txt&quot;)
+        );
+
+        String line = reader.readLine();
+        System.out.println(line);
+        reader.close();
+    }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Input using a loop</h1>
+
+</section>
+<section>
+
+
+<h1>Why use a loop?</h1>
+<ul>
+<li>Avoid repeated code.</li>
+<li>File size is often unknown.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>General Algorithm for Reading a File</h1>
+<ol type="1">
+<li>Is there something to read?</li>
+<li>Read it.</li>
+<li>Repeat.</li>
+</ol>
+
+</section>
+<section>
+
+
+<h1>Example - methods used in pairs</h1>
+<pre><code class="language-java">while (scanner.hasNext()) {
+    String input = scanner.next();
+}
+
+while (scanner.hasNextInt()) {
+    int input = scanner.nextInt();
+}
+
+while (scanner.hasNextDouble()) {
+    double input = scanner.nextDouble();
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Using Scanner</h1>
+<pre><code class="language-java">Scanner fileScanner = new Scanner(myFile);
+ArrayList&lt;String&gt; fileContents = new ArrayList&lt;&gt;();
+
+while (fileScanner.hasNext()) {
+    String line = fileScanner.next();
+    fileContents.add(line);
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Using BufferedReader</h1>
+<pre><code class="language-java">String line;
+while ((line = br.readLine()) != null) {
+    System.out.println(line);
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>String Input Processing</h1>
+
+</section>
+<section>
+
+
+<h1>Files Store Data as Text</h1>
+<ul>
+<li>File content is read as characters.</li>
+<li>Numbers and booleans are stored as text.</li>
+<li><code>BufferedReader.readLine()</code> returns String values.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Parsing Converts Strings to Data Types</h1>
+<pre><code class="language-java">int num = Integer.parseInt(line);
+double price = Double.parseDouble(line);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Benefits of This Approach</h1>
+<ul>
+<li>Keeps reading simple.</li>
+<li>Supports validation.</li>
+<li>Works with mixed-type files.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>BufferedReader reads characters and lines through a buffer</li>
+<li>File-reading loops continue until no more input remains</li>
+<li>Scanner hasNext methods check for compatible input</li>
+<li>BufferedReader readLine returns null at the end of a file</li>
+<li>Parsing converts strings into data types and may require validation</li>
+</ul>
+
+</section>
+</article>
+<article id="csv_files">
+<header><h2>03: Processing CSV Files</h2><a href="../lectures/csv_files/lecture.html">View slides</a> · <a href="../lectures/csv_files/print.html">Print handout</a></header>
+<section>
+<h1>03: Processing CSV Files</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Recognize the structure of plain text and CSV files</li>
+<li>Split simple delimited records into fields</li>
+<li>Identify limitations of basic split-based parsing</li>
+<li>Combine file reading, loops, and record processing</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Input File Formatting</h1>
+
+</section>
+<section>
+
+
+<h1>Plain text</h1>
+<ul>
+<li>Contains only text characters.</li>
+<li>No formatting.</li>
+<li>Can be opened with any text editor.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Comma Separated Values (CSV)</h1>
+<ul>
+<li>CSV = Comma-Separated Values.</li>
+<li>Each line is a row.</li>
+<li>Each value is a column.</li>
+</ul>
+<pre><code class="language-text">name,age,city
+Alice,30,New York</code></pre>
+
+</section>
+<section>
+
+
+<h1>Why Use CSV Files?</h1>
+<ul>
+<li>Simple and lightweight</li>
+<li>Easy to read and write</li>
+<li>Compatible with many applications</li>
+<li>Good for structured data</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Structure of a CSV File</h1>
+<ul>
+<li>First line usually contains headers.</li>
+<li>Remaining lines contain data.</li>
+<li>Commas separate fields.</li>
+</ul>
+<p>Things to watch out for:</p>
+<ul>
+<li>Commas inside quotes</li>
+<li>Missing fields</li>
+<li>Different newline characters</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Reading a CSV File in Java</h1>
+<pre><code class="language-java">String line = &quot;Alice,30,New York&quot;;
+String[] parts = line.split(&quot;,&quot;);
+
+System.out.println(parts[0]);
+System.out.println(parts[1]);
+System.out.println(parts[2]);</code></pre>
+
+</section>
+<section>
+
+
+<h1>How the split() Method Works</h1>
+<pre><code class="language-java">String csv = &quot;apple,banana,cherry&quot;;
+String[] fruits = csv.split(&quot;,&quot;);</code></pre>
+<p>Result:</p>
+<pre><code class="language-text">[&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]</code></pre>
+
+</section>
+<section>
+
+
+<h1>What is a Regular Expression?</h1>
+<ul>
+<li>Pattern used to match text.</li>
+<li>Useful for searching, validating, and splitting.</li>
+<li><code>,</code> matches a comma.</li>
+<li><code>\s+</code> matches whitespace.</li>
+<li><code>\d+</code> matches digits.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://regexone.com/" target="_blank" rel="noopener noreferrer">https://regexone.com/</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Limitations of Basic split()</h1>
+<pre><code class="language-java">String line = &quot;John,\&quot;New York, NY\&quot;,25&quot;;
+String[] parts = line.split(&quot;,&quot;);</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">[&quot;John&quot;, &quot;\&quot;New York&quot;, &quot; NY\&quot;&quot;, &quot;25&quot;]</code></pre>
+
+</section>
+<section>
+
+
+<h1>Better CSV Parsing Approaches</h1>
+<ul>
+<li>OpenCSV</li>
+<li>Apache Commons CSV</li>
+</ul>
+<p>Handles:</p>
+<ul>
+<li>Quoted values</li>
+<li>Escaped characters</li>
+<li>Different delimiters</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Split Visualized</h1>
+<pre><code class="language-java">String sentence = &quot;hello, world, my, name, is, Alex&quot;;
+String[] partsOfSentence = sentence.split(&quot;,&quot;);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Split Visualized (2)</h1>
+<pre><code class="language-text">partsOfSentence[0]
+partsOfSentence[1]
+partsOfSentence[2]
+partsOfSentence[3]
+partsOfSentence[4]
+partsOfSentence[5]</code></pre>
+
+</section>
+<section>
+
+
+<h1>Reading CSV files- putting it all together</h1>
+
+</section>
+<section>
+
+
+<h1>How to read CSV files</h1>
+<ul>
+<li>Use Scanner or BufferedReader.</li>
+<li>Use try/catch.</li>
+<li>Handle headers.</li>
+<li>Loop through remaining data.</li>
+<li>Split lines into values.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Using Scanner</h1>
+<pre><code class="language-java">Scanner scanner = new Scanner(new File(filePath));
+while (scanner.hasNext()) {
+    String line = scanner.next();
+    String[] values = line.split(&quot;,&quot;);
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Using BufferedReader</h1>
+<pre><code class="language-java">BufferedReader br = new BufferedReader(new FileReader(csvFile));
+while ((line = br.readLine()) != null) {
+    String[] data = line.split(&quot;,&quot;);
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Different Rows in CSV</h1>
+<p>Different row formats can be handled using conditional logic during parsing.</p>
+<p>Example:</p>
+<ul>
+<li>If position == "QB", process differently than position == "RB".</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>CSV represents records as rows of separated fields</li>
+<li>A header row can describe the fields in each record</li>
+<li>String.split handles simple delimiters using a regular expression</li>
+<li>Quoted delimiters require more capable CSV parsing</li>
+<li>A reading loop processes records and can branch for different row formats</li>
+</ul>
+
+</section>
+</article>
+<article id="writing_files">
+<header><h2>04: Writing Text Files</h2><a href="../lectures/writing_files/lecture.html">View slides</a> · <a href="../lectures/writing_files/print.html">Print handout</a></header>
+<section>
+<h1>04: Writing Text Files</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Create, replace, and append to text files.</li>
+<li>Use FileWriter, BufferedWriter, and try-with-resources.</li>
+<li>Convert objects into CSV rows and save a collection in one pass.</li>
+<li>Follow a JavaFX roster from CSV import through editing and saving.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>From Java Data to a Text File</h1>
+<ul>
+<li>A writer takes characters and sends them to a destination, such as a file.</li>
+<li>Saving a collection means choosing a text format and writing each record in that format.</li>
+<li>A relative path such as <code>students.csv</code> points to a file in the program's working directory. In an IDE, check the run configuration for that directory.</li>
+<li>Java can create the file when it opens a writer. Create any missing parent folders before opening the file.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>File and FileWriter</h1>
+<ul>
+<li>A <code>File</code> represents a pathname. Constructing one gives Java a path to work with.</li>
+<li><code>createNewFile()</code> creates an empty file and returns <code>false</code> if one already exists. Use it when you specifically need to create an empty file.</li>
+<li>Opening a <code>FileWriter</code> can create the file and prepare it for writing in one step.</li>
+</ul>
+<pre><code class="language-java">try (FileWriter writer = new FileWriter(&quot;message.txt&quot;)) {
+    writer.write(&quot;Hello from CSC164!&quot;);
+} catch (IOException e) {
+    System.err.println(&quot;Could not save the message. &quot; + e.getMessage());
+}</code></pre>
+<p>These snippets use classes from <code>java.io</code>. Import the classes you use.</p>
+
+</section>
+<section>
+
+
+<h1>Replace or Append</h1>
+<table>
+<thead>
+<tr>
+<th>Open the writer</th>
+<th>Result if the file exists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new FileWriter("roster.txt")</code></td>
+<td>Clears the old content when opened</td>
+</tr>
+<tr>
+<td><code>new FileWriter("roster.txt", true)</code></td>
+<td>Writes at the end of the existing file</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Replace</strong> when saving a complete roster after edits. Each student should appear once in the new version.</li>
+<li><strong>Append</strong> when recording a new entry in a log. Make sure existing text ends with a line break before adding another record.</li>
+<li>Both forms can create the file if it is missing. These constructors use the platform's default character encoding.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>FileWriter Inheritance Chain</h1>
+<p><img src="../lectures/writing_files/images/filewriter-inheritance-chain.png" alt="FileWriter inheritance chain" /></p>
+<p><code>FileWriter</code> inherits the character-writing operations defined by <code>Writer</code>.</p>
+
+</section>
+<section>
+
+
+<h1>Writing Text and Line Breaks</h1>
+<ul>
+<li><code>write("text")</code> writes the given text. Add a line break when each record needs its own line.</li>
+<li><code>write(65)</code> writes the character <code>A</code>. To write the digits <code>65</code>, use <code>write(Integer.toString(65))</code>.</li>
+<li><code>BufferedWriter.newLine()</code> writes the system's line separator.</li>
+<li><code>flush()</code> sends pending characters to the underlying writer and leaves the writer open. Closing a <code>BufferedWriter</code> flushes pending characters and releases the resource.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Buffering and Closing a Writer</h1>
+<p>A <code>BufferedWriter</code> groups small writes so the underlying writer can handle larger chunks. Wrap a <code>FileWriter</code> to add buffering and the <code>newLine()</code> method.</p>
+<pre><code class="language-java">try (BufferedWriter out =
+         new BufferedWriter(new FileWriter(&quot;activities.log&quot;, true))) {
+    out.write(&quot;Roster updated&quot;);
+    out.newLine();
+} catch (IOException e) {
+    System.err.println(&quot;Could not write the log. &quot; + e.getMessage());
+}</code></pre>
+<p>The try-with-resources block closes <code>out</code> and its underlying writer when the block exits, including when writing fails.</p>
+
+</section>
+<section>
+
+
+<h1>Writing a CSV Snapshot</h1>
+<ul>
+<li>Write the header once, then write one line per object.</li>
+<li>Keep the column order consistent between reading and writing.</li>
+<li>Choose the same encoding on both sides. <code>Files.newBufferedWriter(path, StandardCharsets.UTF_8)</code> opens a buffered UTF-8 writer for a new or replacement file.</li>
+<li>For this lecture's simple CSV format, fields contain ordinary text or numbers. A general CSV writer also needs to handle commas, quotes, and line breaks inside fields.</li>
+</ul>
+<pre><code class="language-java">out.write(&quot;id,name&quot;);
+out.newLine();
+out.write(101 + &quot;,&quot; + &quot;Avery Chen&quot;);
+out.newLine();</code></pre>
+
+</section>
+<section>
+
+
+<h1>Putting It Together: Student Roster</h1>
+<pre><code class="language-text">students.csv
+    ↓ BufferedReader reads rows and creates Student objects
+ArrayList&lt;Student&gt;
+    ↕ ObservableList wraps the same ArrayList
+ListView&lt;Student&gt;
+    ↓ Rename replaces one student through the wrapper
+ArrayList&lt;Student&gt;
+    ↓ BufferedWriter writes the header and all rows
+A new CSV copy</code></pre>
+<p><code>setItems()</code> connects the view to the observable list. Saving reads the current roster from the backing ArrayList.</p>
+
+</section>
+<section>
+
+
+<h1>Project Setup and Sample Input</h1>
+<p>In a JavaFX project, place <code>students.csv</code> in the working directory. Put <code>roster.fxml</code> on the classpath alongside <code>RosterApp.class</code>. The example uses the default package. In a named package, add the package prefix to the FXML controller name.</p>
+<pre><code class="language-csv">id,name
+101,Avery Chen
+102,Morgan Lee
+103,Jordan Patel</code></pre>
+<p>Assume the first row is a header and the remaining rows contain an integer ID and a name. Use names without commas, quotes, or line breaks.</p>
+
+</section>
+<section>
+
+
+<h1>1. Define the Student Object</h1>
+<p>Save this as <code>Student.java</code>. The ListView displays each object using <code>toString()</code>. The writer uses the getters to produce a CSV row.</p>
+<pre><code class="language-java">public class Student {
+    private final int id;
+    private final String name;
+
+    public Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public int getId() { return id; }
+    public String getName() { return name; }
+
+    @Override
+    public String toString() {
+        return id + &quot; - &quot; + name;
+    }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>2. Connect the FXML Controls</h1>
+<p>The existing TextField supplies the new name. Its <code>fx:id</code> connects it to a controller field. The buttons name their event handlers with <code>onAction</code>.</p>
+<pre><code class="language-xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+
+&lt;?import javafx.scene.control.Button?&gt;
+&lt;?import javafx.scene.control.ListView?&gt;
+&lt;?import javafx.scene.control.TextField?&gt;
+&lt;?import javafx.scene.layout.VBox?&gt;
+
+&lt;VBox spacing=&quot;8&quot; xmlns:fx=&quot;http://javafx.com/fxml/1&quot;
+      fx:controller=&quot;RosterApp$Controller&quot;&gt;
+    &lt;ListView fx:id=&quot;view&quot;/&gt;
+    &lt;TextField fx:id=&quot;nameField&quot; promptText=&quot;New student name&quot;/&gt;
+    &lt;Button text=&quot;Rename selected student&quot; onAction=&quot;#renameSelected&quot;/&gt;
+    &lt;Button text=&quot;Save a new CSV&quot; onAction=&quot;#saveRoster&quot;/&gt;
+&lt;/VBox&gt;</code></pre>
+
+</section>
+<section>
+
+
+<h1>3. Open the Screen</h1>
+<p>Combine this Java block and the next three into <code>RosterApp.java</code>. The launcher loads the FXML, then tells the controller to load the file. At that point, FXMLLoader has already injected the ListView and TextField.</p>
+<pre><code class="language-java">import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import javafx.application.Application;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+
+public class RosterApp extends Application {
+    @Override
+    public void start(Stage stage) {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(&quot;roster.fxml&quot;));
+        Parent root;
+        try {
+            root = loader.load();
+        } catch (IOException e) {
+            System.err.println(&quot;Could not load the roster screen: &quot; + e.getMessage());
+            return;
+        }
+        Controller controller = loader.getController();
+        if (!controller.loadRoster()) return;
+
+        stage.setTitle(&quot;Student Roster&quot;);
+        stage.setScene(new Scene(root, 380, 300));
+        stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }</code></pre>
+
+</section>
+<section>
+
+
+<h1>4. Read the CSV into the ArrayList</h1>
+<p>Read and skip the header. Each call to <code>readLine()</code> gives the next data row, or <code>null</code> at the end of the file. Split each row into fields, use them to construct a Student, and add that object to the ArrayList.</p>
+<pre><code class="language-java">    public static class Controller {
+        @FXML private ListView&lt;Student&gt; view;
+        @FXML private TextField nameField;
+
+        private final ArrayList&lt;Student&gt; roster = new ArrayList&lt;&gt;();
+        private final ObservableList&lt;Student&gt; items =
+                FXCollections.observableList(roster);
+
+        private boolean loadRoster() {
+            Path source = Paths.get(&quot;students.csv&quot;);
+            try {
+                BufferedReader in = Files.newBufferedReader(source, StandardCharsets.UTF_8);
+                try (in) {
+                    in.readLine(); // Skip the header.
+                    String line;
+                    while ((line = in.readLine()) != null) {
+                        String[] fields = line.split(&quot;,&quot;, 2);
+                        int id = Integer.parseInt(fields[0]);
+                        roster.add(new Student(id, fields[1]));
+                    }
+                }
+            } catch (IOException e) {
+                System.err.println(&quot;Could not read the roster: &quot; + e.getMessage());
+                return false;
+            }
+            view.setItems(items);
+            return true;
+        }</code></pre>
+<p><code>observableList(roster)</code> wraps the same ArrayList. The initial import fills the ArrayList before the view is connected. Once the view is connected, make edits through <code>items</code> so the view gets notified.</p>
+
+</section>
+<section>
+
+
+<h1>5. Update the Selected Student</h1>
+<p>Select a student, enter a name in the TextField, and click Rename. <code>items.set()</code> replaces the student in the backing ArrayList and tells the ListView to update that row. The new Student keeps the original ID.</p>
+<pre><code class="language-java">        @FXML
+        private void renameSelected() {
+            int index = view.getSelectionModel().getSelectedIndex();
+            if (index &lt; 0) return;
+
+            Student selected = items.get(index);
+            items.set(index, new Student(selected.getId(), nameField.getText()));
+        }</code></pre>
+
+</section>
+<section>
+
+
+<h1>6. Write the ArrayList to a New CSV</h1>
+<p><code>createTempFile()</code> creates a uniquely named file in the working directory each time Save runs. The writer adds the header and then one row per student. Check the run console for the exact filename.</p>
+<pre><code class="language-java">        @FXML
+        private void saveRoster() {
+            try {
+                Path target = Files.createTempFile(
+                        Paths.get(&quot;.&quot;), &quot;students-edited-&quot;, &quot;.csv&quot;);
+
+                BufferedWriter out = Files.newBufferedWriter(target, StandardCharsets.UTF_8);
+                try (out) {
+                    out.write(&quot;id,name&quot;);
+                    out.newLine();
+                    for (Student student : roster) {
+                        out.write(student.getId() + &quot;,&quot; + student.getName());
+                        out.newLine();
+                    }
+                }
+                System.out.println(&quot;Saved to &quot; + target.toAbsolutePath());
+            } catch (IOException e) {
+                System.err.println(&quot;Could not save the roster: &quot; + e.getMessage());
+            }
+        }
+    }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Trace an Edit and Save</h1>
+<ol type="1">
+<li>Run the app and select <code>102 - Morgan Lee</code>.</li>
+<li>Type <code>Morgan Rivera</code> in the TextField and click Rename. The ListView should show <code>102 - Morgan Rivera</code>.</li>
+<li>Click Save. Open the new CSV shown in the run console and find the row <code>102,Morgan Rivera</code>.</li>
+<li>Save again to create a second copy. The app still imports <code>students.csv</code> at startup.</li>
+</ol>
+
+</section>
+</article></main></body>
+
+</html>

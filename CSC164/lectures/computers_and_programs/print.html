@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>02: Computers and Programs · Print handout</title>
+<link rel="stylesheet" href="../../../assets/lecture/reading.css">
+<body class="handout">
+<header class="print-settings">
+<nav><a href="lecture.html">View slides</a> · <a href="../../index.html">All lectures</a></nav>
+<h1>02: Computers and Programs</h1>
+<div class="print-controls">
+<label>Layout preset <select id="preset"><option value="custom">Custom</option><option value="1,portrait,bottom">1 slide · portrait · notes</option><option value="1,landscape,none">1 slide · landscape</option><option value="2,portrait,none">2 slides · portrait</option><option value="3,portrait,right">3 slides · notes on right</option><option value="4,portrait,none">4 slides · portrait</option><option value="6,portrait,none">6 slides · portrait</option><option value="6,landscape,none">6 slides · landscape</option><option value="9,portrait,none">9 slides · portrait</option></select></label>
+<label>Slides per page <select id="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>9</option></select></label>
+<label>Orientation <select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+<label>Text size <select id="font"><option value="auto">Auto fit</option><option value="6">6 pt</option><option value="7">7 pt</option><option value="8">8 pt</option><option value="9">9 pt</option><option value="10">10 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option><option value="18">18 pt</option><option value="20">20 pt</option><option value="24">24 pt</option></select></label>
+<label>Blank notes <select id="notes"><option value="none">Off</option><option value="left">Left</option><option value="right">Right</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+<label>Notes space <input id="share" type="range" min="15" max="70" step="5" value="30" disabled><output id="share-value" for="share">30%</output></label>
+<button id="print" type="button">Print handout</button>
+</div>
+<p id="fit-status" role="status"></p>
+</header>
+<main id="handout-pages" aria-label="Handout preview">
+<article class="print-card"><div class="print-slide"><section>
+<h1>02: Computers and Programs</h1>
+<div class="slide-footer">
+
+<p>Delaware Technical Community College</p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">1</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Parts of a Computer</h1>
+<ul>
+<li>CPU</li>
+<li>RAM</li>
+<li>Storage Devices (hard drives)</li>
+<li>Input</li>
+<li>Output</li>
+<li>Etc.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">2</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Big Picture</h1>
+<p><img src="images/computer-parts.png" alt="Computer Parts Image" /></p>
+<div class="slide-footer">
+
+<p><a href="https://www.geeksforgeeks.org/computer-science-fundamentals/computer-memory/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/computer-science-fundamentals/computer-memory/</a></p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">3</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Memory Hierarchy</h1>
+<p><img src="images/memory-hierarchy.png" alt="Memory Hierarchy image showing speed/size differences between CPU Core, Cache, RAM, Secondary Memory" /></p>
+<div class="slide-footer">
+
+<p><a href="https://www.geeksforgeeks.org/computer-science-fundamentals/computer-memory/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/computer-science-fundamentals/computer-memory/</a></p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">4</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Where is the program?</h1>
+<h2>How a Computer Program Runs: From Storage to Execution</h2>
+<h3>1. Stored in Secondary Memory (Disk/SSD)</h3>
+<ul>
+<li>Program files live here until you launch them.</li>
+<li>Permanent storage, but slow.</li>
+</ul>
+<h3>2. Loaded into Primary Memory (RAM)</h3>
+<ul>
+<li>When you run the program, the OS loads its instructions and data into RAM.</li>
+<li>Faster than disk, but volatile.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">5</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Where is the program? (continued)</h1>
+<h3>3. Moved to CPU Cache</h3>
+<ul>
+<li>Frequently accessed instructions/data are copied into cache for quick access.</li>
+<li>Very fast, but tiny.</li>
+</ul>
+<h3>4. Registers &amp; Execution</h3>
+<ul>
+<li>CPU pulls instructions from cache into registers.</li>
+<li>Registers hold data for immediate execution.</li>
+<li>Actual computation happens here.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">6</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Algorithm Development</h1>
+<h2>Textbook Section 3.2</h2>
+<div class="slide-footer">
+
+<p><a href="https://math.hws.edu/javanotes/c3/s2.html" target="_blank" rel="noopener noreferrer">https://math.hws.edu/javanotes/c3/s2.html</a></p>
+</div>
+
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">7</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Programming: Difficult but Rewarding</h1>
+<ul>
+<li>Programming requires precision and attention to detail.</li>
+<li>Computers follow instructions exactly as written.</li>
+<li>Despite its difficulty, programming can be fun and fulfilling.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">8</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>What is an Algorithm?</h1>
+<ul>
+<li>An algorithm is a step-by-step procedure to solve a task.</li>
+<li>It must be unambiguous and terminate after a finite number of steps.</li>
+<li>Algorithms can be expressed in any language, including English.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">9</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Algorithm vs Program</h1>
+<ul>
+<li>An algorithm is the idea behind the steps to solve a task.</li>
+<li>A program is the implementation of an algorithm in a programming language.</li>
+<li>Programs require all details to be filled in.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">10</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Developing Algorithms</h1>
+<ul>
+<li>Algorithms are developed through thought and practice.</li>
+<li>Skill in algorithm development improves with experience.</li>
+<li>Techniques and guidelines can assist in programming in the small.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">11</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Writing a Program</h1>
+<h2>In general</h2>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">12</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Telling the computer what to do...</h1>
+<ul>
+<li>Machine Language</li>
+<li>Assembly Language</li>
+<li>High Level Language</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">13</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>High-Level Languages</h1>
+<ul>
+<li>Closer to human language (e.g., Python, Java, C#)</li>
+<li>Easier to read, write, and maintain</li>
+<li>Abstracts hardware details</li>
+<li>Requires a compiler or interpreter</li>
+<li>More portable across platforms</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">14</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Low-Level Languages</h1>
+<ul>
+<li>Closer to machine language (e.g., Assembly, Machine Code)</li>
+<li>Harder to read and write</li>
+<li>Offers direct control over hardware</li>
+<li>Faster execution and more efficient</li>
+<li>Platform-dependent</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">15</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Source Code</h1>
+<p>A program written in a high-level language is called source code.</p>
+<ul>
+<li>Must be translated into machine code for execution.</li>
+<li>Translation is performed by an interpreter or compiler.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">16</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Interpreters</h1>
+<ul>
+<li>Read one statement from source code.</li>
+<li>Translate it into machine code or virtual machine code.</li>
+<li>Execute it immediately.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">17</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Compilers</h1>
+<ul>
+<li>Translate the entire source code into a machine-code file.</li>
+<li>The machine-code file is then executed.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">18</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Compiling Java</h1>
+<ul>
+<li>Source code can be recompiled for different machines.</li>
+<li>Java compiles into bytecode.</li>
+<li>Bytecode runs on any computer with a Java Virtual Machine (JVM).</li>
+<li>JVM interprets Java bytecode.</li>
+</ul>
+<p><img src="images/jvm-overview.png" alt="JVM architecture diagram" /></p>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">19</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>(Optional) Similar to Emulators</h1>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">20</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Operating Systems</h1>
+<ul>
+<li>OS manages and controls a computer’s activities.</li>
+<li>Examples: Microsoft Windows, macOS, Linux.</li>
+<li>Application programs require an operating system.</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">21</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>Development Environment</h1>
+<p>We need a text editor, compiler, and JVM to write, compile, and execute Java programs.</p>
+<ul>
+<li>IntelliJ Community Edition (text editor)</li>
+<li>Java JDK (compiler, JVM/runtime environment)</li>
+</ul>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">22</span></article>
+<article class="print-card"><div class="print-slide"><section>
+
+
+<h1>History of Programming Languages</h1>
+<p><img src="images/history-of-languages.png" alt="History of Programming Languages Chart" /></p>
+<div class="slide-footer">
+
+<p><a href="https://www.cdslab.org/python/notes/preliminary-foundations/programming-history/PLchart.png" target="_blank" rel="noopener noreferrer">History of Languages at cdslab.org</a></p>
+</div>
+
+</section></div><div class="print-notes" aria-hidden="true"></div><span class="print-number">23</span></article>
+</main>
+<script src="../../../assets/lecture/handout.js" defer></script></body>
+
+</html>
