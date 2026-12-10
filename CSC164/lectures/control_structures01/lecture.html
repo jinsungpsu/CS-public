@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>01: Control Structures I</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="arrays_and_loops/control_structures01/lecture.md">
+  <meta name="jinbot-lecture-title" content="01: Control Structures I">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Java Arrays and Loops" data-topic="control_structures01" data-title="01: Control Structures I">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Java Arrays and Loops</span><span class="separator">&rsaquo;</span><span id="lecture-title">01: Control Structures I</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>01: Control Structures I</h1>
+<h2>If, Else if, Else, Switch</h2>
+
+</section>
+<section>
+
+
+<h1>Boolean Type</h1>
+<p>The data type boolean can only hold two values, 0 (false) and 1 (true)</p>
+<p>Used in control structures</p>
+<p>Control Structures are just a way to specify flow of control in programs. Any algorithm or program can be more clear and understood if they use self-contained modules called as logic or control structures. It basically analyzes and chooses in which direction a program flows based on certain parameters or conditions. There are three basic types of logic, or flow of control, known as:</p>
+<ul>
+<li>Sequence logic, or sequential flow</li>
+<li>Selection logic, or conditional flow</li>
+<li>Iteration logic, or repetitive flow</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://www.geeksforgeeks.org/control-structures-in-programming-languages/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/control-structures-in-programming-languages/</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Examples in java</h1>
+<pre><code class="language-java">boolean answer = true;
+boolean repeat = false;</code></pre>
+
+</section>
+<section>
+
+
+<h1>Relational operators</h1>
+<p>Operators like any other operators… unary, binary… one or two operands</p>
+<p>Operators like plus:</p>
+<ul>
+<li>1 + 2</li>
+<li>operator is +</li>
+<li>operands are 1 and 2</li>
+<li>result of the operation is 3</li>
+<li>4 &gt; 5</li>
+<li>operator is &gt;</li>
+<li>operands are 4 and 5</li>
+<li>result of the operation is false</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>More examples</h1>
+<ul>
+<li>!(4 &gt; 5)</li>
+<li>Two separate operators, &gt; and !</li>
+<li>Order of operations applies</li>
+<li><blockquote>
+<p>operation performed first</p>
+</blockquote></li>
+<li>4 &gt; 5 = false</li>
+<li>! operation is performed second</li>
+<li>! is a unary operator, only ONE operand</li>
+<li>! false = true</li>
+<li>The overall result is true</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>More examples</h1>
+<ul>
+<li>(x &lt; 5) || (x &gt; 10)</li>
+<li>there are 3 operations (&lt;, ||, and &gt;)</li>
+<li>order of operations applies</li>
+<li>Can’t do:</li>
+<li>10 &gt; x &gt; 5</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary of Relational Operators</h1>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt;</td>
+<td>less than</td>
+</tr>
+<tr>
+<td>&lt;=</td>
+<td>less than or equal to</td>
+</tr>
+<tr>
+<td>&gt;</td>
+<td>greater than</td>
+</tr>
+<tr>
+<td>&gt;=</td>
+<td>greater than or equal to</td>
+</tr>
+<tr>
+<td>==</td>
+<td>equal (not to be confused with assignment operator =)</td>
+</tr>
+<tr>
+<td>!=</td>
+<td>not equal to</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Summary of Logical Operators</h1>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>!</td>
+<td>NOT</td>
+</tr>
+<tr>
+<td>&amp;&amp;</td>
+<td>AND</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Java Side Note - Strings and Equality</h1>
+<blockquote>
+<p>Be careful when comparing Strings in Java.</p>
+</blockquote>
+<div class="columns-container cols-2">
+<div class="col">
+
+<pre><code class="language-java">String a = &quot;hello&quot;;
+String b = &quot;hello&quot;;
+String c = new String(&quot;hello&quot;);
+
+System.out.println(a == b);      // true
+System.out.println(a == c);      // false
+System.out.println(a.equals(c)); // true</code></pre>
+</div>
+<div class="col">
+
+<ul>
+<li><code>==</code> compares whether two variables refer to the <strong>same object in memory</strong></li>
+<li><code>.equals()</code> compares the <strong>contents</strong> of the Strings</li>
+<li>When checking if two Strings contain the same text, use <code>.equals()</code></li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>How to Check If Two Strings Are "Equal"</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Correct:</p>
+<pre><code class="language-java">if (username.equals(&quot;admin&quot;)) {
+    System.out.println(&quot;Welcome!&quot;);
+}</code></pre>
+</div>
+<div class="col">
+
+<p>Avoid:</p>
+<pre><code class="language-java">if (username == &quot;admin&quot;) {
+    System.out.println(&quot;Welcome!&quot;);
+}</code></pre>
+</div>
+</div>
+
+<blockquote>
+<p><strong>Rule of Thumb:</strong> Use <code>==</code> for primitive values (<code>int</code>, <code>double</code>, <code>char</code>, <code>boolean</code>), and use <code>.equals()</code> when comparing <code>String</code> contents.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Basic Control Structures</h1>
+<ul>
+<li>Control structures are always asking a question, which is evaluated as a boolean data type</li>
+<li>If</li>
+<li>if (true)</li>
+<li>if (5 &gt; 4)</li>
+<li>if (x &lt; 5)</li>
+<li>else if</li>
+<li>else if (false)</li>
+<li>else if (x &lt; 1)</li>
+<li>else if (!(x &lt; -5))</li>
+<li>else</li>
+<li>Catch all - no question is being asked</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>If statement</h1>
+<ul>
+<li>Conditionally executed line or block of code</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Else if</h1>
+<ul>
+<li>Multiple conditions checked, but ONLY ONE is conditionally executed</li>
+<li>Checked in order, so the order matters!</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Else</h1>
+<ul>
+<li>Catch all if every other if and else if conditions are false</li>
+<li>When the else is included - guaranteed that ONE of the blocks will be executed</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Nesting</h1>
+<ul>
+<li>Always think of blocks of code as independent pieces of logic</li>
+</ul>
+<pre><code class="language-java">if (...) {
+    // whatever happens here is its own logic…
+    // which can include other control structures
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Switch</h1>
+<ul>
+<li>Not about asking question using boolean data type</li>
+<li>Instead, it’s about matching…</li>
+</ul>
+<pre><code class="language-java">int x = 5;
+switch(x) {
+    case 1:
+        // if x == 5
+        break;
+    case 2:
+        // if x == 2;
+        break;
+    default:
+        // else
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Useful for menu-driven programs</h1>
+<ul>
+<li>Do something</li>
+<li>Do something else</li>
+<li>Exit</li>
+</ul>
+<pre><code class="language-java">What would you like to do?  (Enter 1-3):
+switch(userInput) {
+    case 1:
+        break;
+    case 2:
+        break;
+    case 3:
+        break;
+    default:
+        // invalid input
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Fall through behavior</h1>
+<ul>
+<li>If you omit the break statement, the program will just continue to the next instruction</li>
+<li>Often used when multiple cases should be handled the same way:</li>
+</ul>
+<pre><code class="language-java">char letter = ‘a’;
+switch(letter) {
+    case ‘a’:
+    case ‘A’:
+        // this handles both ‘a’ and ‘A’
+        break;
+    case ‘b’:
+    case ‘B’:
+        // this handles both ‘b’ and ‘B’
+        break;
+    default:
+        // catch all
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Default case</h1>
+<ul>
+<li>Catch all</li>
+<li>Recommended to use</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Conditional operator</h1>
+<pre><code class="language-java">variable = boolean-expression ? exp1 : exp2</code></pre>
+<p>same as:</p>
+<pre><code class="language-java">if (boolean-expression) {
+    variable = exp1;
+} else {
+    variable = exp2;
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Conditional Operator Example</h1>
+<pre><code class="language-java">double grade = 90.5;
+boolean passed = (grade &gt; 70.0) ? true : false;
+String passingStatus = (grade &gt; 70.0) ? “passed” : “failed”;</code></pre>
+<ul>
+<li>Often used to shorten code:</li>
+</ul>
+<pre><code class="language-java">System.out.print(“The student “ + (grade &gt; 70.0) ? “passed” : “failed”);</code></pre>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>01: ArrayList Review, Interfaces, Generics</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CIS211">
+  <meta name="jinbot-lecture-source" content="array_stack/arraylist_interfaces_generics/lecture.md">
+  <meta name="jinbot-lecture-title" content="01: ArrayList Review, Interfaces, Generics">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CIS211" data-course-title="Data Structures" data-module="Array Implementation of the Stack Abstract Data Type (ADT)" data-topic="arraylist_interfaces_generics" data-title="01: ArrayList Review, Interfaces, Generics">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CIS211</span><span class="separator">&rsaquo;</span><span id="module-name">Array Implementation of the Stack Abstract Data Type (ADT)</span><span class="separator">&rsaquo;</span><span id="lecture-title">01: ArrayList Review, Interfaces, Generics</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>01: ArrayList Review, Interfaces, Generics</h1>
+
+</section>
+<section>
+
+
+<h1>Abstract Data Type</h1>
+<p>By definition, it provides no implementation details</p>
+<h2>Java Interface</h2>
+<ul>
+<li>An interface in Java is an abstract type used to specify behavior.</li>
+</ul>
+<pre><code class="language-java">interface List {
+    ...
+}</code></pre>
+<div class="slide-footer">
+
+<p><a href="https://www.geeksforgeeks.org/interfaces-in-java/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/interfaces-in-java/</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Uses of Interfaces</h1>
+<ul>
+<li>Define a contract without providing implementation details</li>
+<li>Support abstraction by focusing on what an object does</li>
+<li>Enable polymorphism through a common interface type</li>
+<li>Allow a class to implement multiple interfacess can implement multiple interfaces</li>
+</ul>
+<p>Another way of thinking about it:</p>
+<blockquote>
+<p>An interface is a blue print for a class</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Implementing an Interface</h1>
+<ul>
+<li>Use the <code>implements</code> keyword</li>
+</ul>
+<pre><code class="language-java">class ArrayList implements List {
+    ...
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>From Previous List Example</h1>
+<ul>
+<li>List ADT - <strong>ABSTRACT</strong>
+<ul>
+<li>No implementation details!</li>
+<li><strong>EMPTY</strong> method bodies</li>
+</ul></li>
+</ul>
+<pre><code class="language-java">interface List {
+    public void add(int item);
+    public void remove(int item);
+    public int size();
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Example of List Implementation</h1>
+<ul>
+<li><code>implements</code> tells Java that <code>ArrayList</code> follows the <code>List</code> interface.</li>
+<li><code>ArrayList</code> must provide an implementation for every method declared in <code>List</code>.</li>
+<li>If any required method is missing, the class will not compile.</li>
+<li>This ensures that every <code>List</code> implementation provides the behavior defined by the interface.</li>
+</ul>
+<pre><code class="language-java">class ArrayList implements List {
+    // must implement all interface methods
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>java.util.List</h1>
+<ul>
+<li><code>List</code> is a real interface in the <code>java.util</code> package.</li>
+<li>It defines operations for working with ordered collections.</li>
+<li>Common implementations of <code>List</code> in <code>java.util</code>:
+<ul>
+<li><code>ArrayList</code></li>
+<li><code>LinkedList</code></li>
+</ul></li>
+<li>Code can use the <code>List</code> interface without depending on a specific implementation.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Polymorphism</h1>
+<pre><code class="language-java">List&lt;Integer&gt; numList = new ArrayList&lt;&gt;();
+List&lt;Integer&gt; numList2 = new LinkedList&lt;&gt;();</code></pre>
+<ul>
+<li><code>List</code>, <code>ArrayList</code>, and <code>LinkedList</code> are real types in the <code>java.util</code> package.</li>
+<li>Both variables have the type <code>List&lt;Integer&gt;</code>.</li>
+<li>The actual objects are different implementations of <code>List</code>.</li>
+<li>This allows code to work with any <code>List</code> implementation.</li>
+<li>One implementation can be replaced with another with little or no change to the rest of the code.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Generics</h1>
+<ul>
+<li>Generics are <strong>parameterized types</strong>.</li>
+<li>A type parameter acts like a placeholder for a data type.</li>
+<li>The actual type is specified when the class or interface is used.</li>
+</ul>
+<pre><code class="language-java">ArrayList&lt;String&gt; names;
+ArrayList&lt;Integer&gt; numbers;</code></pre>
+
+</section>
+<section>
+
+
+<h1>Generic Classes</h1>
+<pre><code class="language-java">ArrayList&lt;Integer&gt; myNums;
+ArrayList&lt;Character&gt; myLetters;</code></pre>
+<ul>
+<li>Generics allow classes and interfaces to work with different data types.</li>
+<li>The type inside <code>&lt; &gt;</code> specifies what kind of data can be stored.</li>
+<li><code>myNums</code> stores <code>Integer</code> objects.</li>
+<li><code>myLetters</code> stores <code>Character</code> objects.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Key Idea</h1>
+<blockquote>
+<p><strong>Generics allow you to write a class or interface once and use it with many different data types.</strong></p>
+</blockquote>
+<pre><code class="language-java">ArrayList&lt;Integer&gt; numbers;
+ArrayList&lt;String&gt; names;
+ArrayList&lt;Double&gt; prices;</code></pre>
+
+</section>
+<section>
+
+
+<h1>Why Generics?</h1>
+<ol type="1">
+<li><strong>Code reuse</strong> - One class can work with many different data types.</li>
+<li><strong>Type safety</strong> - Errors can be detected at compile time.</li>
+</ol>
+<pre><code class="language-java">ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add(&quot;Alice&quot;);
+
+// names.add(123);   // Compile-time error</code></pre>
+
+</section>
+<section>
+
+
+<h1>Future Type Constraints</h1>
+<pre><code class="language-java">class ArrayStack&lt;E extends Comparable&lt;E&gt;&gt; {
+}</code></pre>
+<ul>
+<li>Generics can restrict what types are allowed.</li>
+<li><code>extends Comparable&lt;E&gt;</code> means the type must be comparable to other objects of the same type.</li>
+<li>This allows methods such as sorting or comparing values.</li>
+</ul>
+<pre><code class="language-java">ArrayStack&lt;Integer&gt; stack = new ArrayStack&lt;&gt;();</code></pre>
+
+</section>
+<section>
+
+
+<h1>Type Safety</h1>
+<pre><code class="language-java">ArrayList&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
+
+numbers.add(10);
+numbers.add(20);
+
+// numbers.add(&quot;Hello&quot;);   // Compile-time error</code></pre>
+<ul>
+<li>Generics restrict what types can be stored.</li>
+<li>The compiler catches type mismatches before the program runs.</li>
+<li>This helps prevent bugs and makes code more reliable.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Array Implementation of List ADT</h1>
+<blockquote>
+<p><strong>Note:</strong> This is NOT the java.util.List interface, we're practicing by creating our own version</p>
+</blockquote>
+<h2>Generic List Interface</h2>
+<pre><code class="language-java">interface List&lt;T&gt; {
+    public void add(T item);
+    public void remove(int index);
+    public int size();
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Implementation of List Using Array</h1>
+<blockquote>
+<p><strong>Note:</strong> Again - this is NOT the java.util.ArrayList class, we're practicing by creating our own version</p>
+</blockquote>
+<pre><code class="language-java">class ArrayList&lt;T&gt; implements List&lt;T&gt; {
+    ...
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Demo</h1>
+<blockquote>
+<p>In class demonstration working through examples and code live in class.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>java.util.ArrayList</h1>
+<blockquote>
+<p><a href="https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/ArrayList.java" target="_blank" rel="noopener noreferrer">java.util.ArrayList Source Code</a></p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>ArrayList Example</h1>
+<p>Suppose the internal array looks like this:</p>
+<pre><code class="language-text">Index:  0   1   2
+Value: [A] [B] [C]</code></pre>
+<p>The array is full.</p>
+
+</section>
+<section>
+
+
+<h1>Adding to a Full ArrayList</h1>
+<p>What happens when we execute:</p>
+<pre><code class="language-java">list.add(&quot;D&quot;);</code></pre>
+<p>The existing array cannot store another element because it has reached its capacity.</p>
+
+</section>
+<section>
+
+
+<h2>The ArrayList Must:</h2>
+<div class="columns-container cols-2">
+<div class="col">
+
+<ol type="1">
+<li>Create a larger array</li>
+<li>Copy all existing elements</li>
+<li>Add the new element</li>
+<li>Replace the old array</li>
+</ol>
+</div>
+<div class="col">
+
+<pre><code class="language-text">Old Array
+[A] [B] [C]
+
+↓
+
+New Array
+[A] [B] [C] [D] [ ] [ ]</code></pre>
+</div>
+</div>
+
+<blockquote>
+<p>To the programmer, it looks like the ArrayList grew. Internally, a completely new array was created.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Why Are Arrays Still Fixed Size?</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>The internal storage of an <code>ArrayList</code> is still an array.</p>
+<pre><code class="language-java">int[] numbers = new int[3];</code></pre>
+</div>
+<div class="col">
+
+<p>This array has space for exactly 3 elements.</p>
+<pre><code class="language-text">Index:  0   1   2
+Value: [ ] [ ] [ ]</code></pre>
+</div>
+</div>
+
+<p>We cannot change its size later:</p>
+<pre><code class="language-java">// Not legal Java
+numbers.resize(10);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Important Distinction</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<pre><code class="language-text">Array
+    Fixed Size
+
+ArrayList
+    Uses an Array
+    +
+    Creates Larger Arrays When Needed
+    +
+    Copies Existing Data</code></pre>
+</div>
+<div class="col">
+
+<ul>
+<li>Arrays remain fixed-size data structures.</li>
+<li>The JVM allocates a fixed block of contiguous memory when the array is created.</li>
+<li>An <code>ArrayList</code> provides the illusion of resizing by allocating new arrays behind the scenes.</li>
+</ul>
+</div>
+</div>
+
+<blockquote>
+<p>Arrays never grow. ArrayLists grow by replacing one array with another larger array.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Exceptions</h1>
+<p>You have already encountered exceptions such as:</p>
+<pre><code class="language-java">IndexOutOfBoundsException</code></pre>
+<ul>
+<li>An exception is simply an object that represents an error condition.</li>
+<li>Java provides many built-in exception classes.</li>
+<li>We can create and throw exception objects when a problem occurs.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Creating an Exception Object</h1>
+<p>The <code>throw</code> statement creates an exception object and stops normal execution.</p>
+<pre><code class="language-java">throw new IllegalStateException(&quot;Array is full!&quot;);</code></pre>
+<ul>
+<li><code>new</code> calls the exception's constructor.</li>
+<li>The constructor receives the error message.</li>
+<li>The exception object is then thrown.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why Throw an Exception?</h1>
+<p>Suppose a programmer tries to add an item to a full stack:</p>
+<pre><code class="language-java">stack.add(value);</code></pre>
+<p>As the designers of the class, we must decide what should happen.</p>
+<p>Possible choices:</p>
+<ul>
+<li>Throw an exception</li>
+<li>Return an error value</li>
+<li>Ignore the operation</li>
+</ul>
+<p>Different designs may make different choices.</p>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>

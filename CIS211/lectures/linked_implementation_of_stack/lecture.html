@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>02: Linked Node Implementation of Stack ADT</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CIS211">
+  <meta name="jinbot-lecture-source" content="linked_stack/linked_implementation_of_stack/lecture.md">
+  <meta name="jinbot-lecture-title" content="02: Linked Node Implementation of Stack ADT">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CIS211" data-course-title="Data Structures" data-module="Linked Node Implementation of the Stack ADT" data-topic="linked_implementation_of_stack" data-title="02: Linked Node Implementation of Stack ADT">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CIS211</span><span class="separator">&rsaquo;</span><span id="module-name">Linked Node Implementation of the Stack ADT</span><span class="separator">&rsaquo;</span><span id="lecture-title">02: Linked Node Implementation of Stack ADT</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>02: Linked Node Implementation of Stack ADT</h1>
+
+</section>
+<section>
+
+
+<h1>Abstract Data Type</h1>
+<ul>
+<li>List is the ADT.</li>
+<li>ArrayList and LinkedList are implementations.</li>
+<li>Code interacts with both in the same way.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Making the Connection</h1>
+<ul>
+<li>Implementing the Stack ADT using a linked list</li>
+<li>Design decision required</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Stack Using a Singly Linked List</h1>
+<p>Suppose we want to implement a stack using a singly linked list.</p>
+<pre><code class="language-text">head
+ ↓
++---+---+    +---+---+    +---+------+
+| A | • | -&gt; | B | • | -&gt; | C | null |
++---+---+    +---+---+    +---+------+</code></pre>
+<p>Where should the <strong>top of the stack</strong> be?</p>
+<ul>
+<li>At the <strong>head</strong>?</li>
+<li>At the <strong>tail</strong>?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Activity</h1>
+<p>With a partner, discuss:</p>
+<ol type="1">
+<li>Should the top of the stack be the <strong>head</strong> or the <strong>tail</strong>?</li>
+<li>Where would <code>push()</code> add a new node?</li>
+<li>Where would <code>pop()</code> remove a node?</li>
+<li>Which choice would require less work?</li>
+</ol>
+<blockquote>
+<p>Be prepared to explain <strong>why</strong> your implementation is more efficient.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Option A: Top at the Head</h1>
+<pre><code class="language-text">TOP
+ ↓
+A -&gt; B -&gt; C -&gt; null
+ ^
+head</code></pre>
+<p>Operations:</p>
+<ul>
+<li><code>push(D)</code> adds a new node before <code>A</code></li>
+<li><code>pop()</code> removes <code>A</code></li>
+</ul>
+<p>Think about:</p>
+<ul>
+<li>How many nodes must be visited?</li>
+<li>Do we need to traverse the list?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Option B: Top at the Tail</h1>
+<pre><code class="language-text">head
+ ↓
+A -&gt; B -&gt; C
+           ↑
+          TOP</code></pre>
+<p>Operations:</p>
+<ul>
+<li><code>push(D)</code> adds a node after <code>C</code></li>
+<li><code>pop()</code> removes <code>C</code></li>
+</ul>
+<p>Think about:</p>
+<ul>
+<li>How do we find the node before <code>C</code>?</li>
+<li>Can we move backward in a singly linked list?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>The Better Choice</h1>
+<p>Use the <strong>head as the top of the stack</strong>.</p>
+<pre><code class="language-text">TOP
+ ↓
+A -&gt; B -&gt; C -&gt; null
+ ^
+head</code></pre>
+<p>Why?</p>
+<ul>
+<li><code>push()</code> adds at the head</li>
+<li><code>pop()</code> removes from the head</li>
+<li>No traversal is required</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why Not the Tail?</h1>
+<pre><code class="language-text">head
+ ↓
+A -&gt; B -&gt; C -&gt; D
+         ^
+     must find</code></pre>
+<p>To remove <code>D</code>, we must first find the node before it.</p>
+<p>Since a singly linked list only has <code>next</code> references:</p>
+<ul>
+<li>We cannot move backward.</li>
+<li>We must traverse from the head.</li>
+</ul>
+<p>This requires extra work and makes the implementation less efficient.</p>
+
+</section>
+<section>
+
+
+<h1><em><strong>Preferred</strong></em> Implementation</h1>
+<p>Therefore, for a stack implemented with a singly linked list:</p>
+<blockquote>
+<p>Top of Stack = Head of List</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>No random access!</h1>
+<ul>
+<li>Operations nearer to the head are simpler.</li>
+<li>Linked structures track only one node directly.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>VisuAlgo Resource</h1>
+<p>VisuAlgo provides interactive visualizations for data structures and algorithms.</p>
+<p>Use it to see operations performed step-by-step on various ADT's</p>
+<p>We will use this resource throughout the semester to help visualize course concepts.</p>
+<div class="slide-footer">
+
+<p><a href="https://visualgo.net/en/list" target="_blank" rel="noopener noreferrer">https://visualgo.net/en/list</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Pushing to a stack</h1>
+<p><img src="images/visualgo-stack-push.png" alt="Diagram showing push operation on linked stack" /></p>
+<div class="slide-footer">
+
+<p><a href="https://visualgo.net/en/list" target="_blank" rel="noopener noreferrer">https://visualgo.net/en/list</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Removing from a list</h1>
+<p><img src="images/visualgo-linkedlist-remove.png" alt="Diagram showing linked list removal" /></p>
+<div class="slide-footer">
+
+<p><a href="https://visualgo.net/en/list" target="_blank" rel="noopener noreferrer">https://visualgo.net/en/list</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Popping from a stack</h1>
+<p><img src="images/visualgo-stack-pop.png" alt="Diagram showing pop operation on linked stack" /></p>
+<div class="slide-footer">
+
+<p><a href="https://visualgo.net/en/list" target="_blank" rel="noopener noreferrer">https://visualgo.net/en/list</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Interfaces</h1>
+<p>An interface defines a set of methods that a class must provide.</p>
+<p>Interfaces describe <strong>what</strong> a class can do, not <strong>how</strong> it is implemented.</p>
+<p>For example, different stack implementations may store data differently, but they can still provide the same operations:</p>
+<ul>
+<li><code>push()</code></li>
+<li><code>pop()</code></li>
+<li><code>peek()</code></li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://en.wikipedia.org/wiki/noopener noreferrer" target="_blank" rel="noopener noreferrer"><a href="https://en.wikipedia.org/wiki/Interface_(Java)" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Interface_(Java)</a></a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Capacity Restrictions?</h1>
+<p>Some stack interfaces include the method:</p>
+<pre><code class="language-java">void push(T item) throws IllegalStateException;</code></pre>
+<p>This means implementations may throw an exception when an item cannot be added.</p>
+<p>For an <strong>array-based stack</strong>, this could happen if the stack is full.</p>
+<p>For a <strong>linked-list-based stack</strong>, capacity restrictions generally do not apply because nodes can be added dynamically.</p>
+<p>Different implementations may satisfy the same interface in different ways.</p>
+
+</section>
+<section>
+
+
+<h1>What About the Exception?</h1>
+<pre><code class="language-java">void push(T item) throws IllegalStateException;</code></pre>
+<p>Just because an exception appears in the interface does not mean every implementation must throw it.</p>
+<p>For example:</p>
+<ul>
+<li>An array-based stack might throw the exception when the stack is full.</li>
+<li>A linked-list-based stack may never need to throw it.</li>
+</ul>
+<p>The important part is that every implementation follows the interface contract.</p>
+<p>As programmers, always check the interface and documentation to understand the expected behavior.</p>
+
+</section>
+<section>
+
+
+<h1>Most Important Things to Remember</h1>
+<p>When comparing arrays and linked lists, focus on three key questions:</p>
+<ol type="1">
+<li>How quickly can we access an element?</li>
+<li>How much memory is required?</li>
+<li>How easy is it to change the size?</li>
+</ol>
+<p>Tradeoffs are everywhere in Computer Science.</p>
+<p>There is no "best" data structure.</p>
+<p>The best choice depends on the operations your program performs most often.</p>
+
+</section>
+<section>
+
+
+<h1>Arrays and Linked Lists</h1>
+<table>
+<thead>
+<tr>
+<th>Arrays</th>
+<th>Linked Lists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random Access</td>
+<td>No Random Access</td>
+</tr>
+<tr>
+<td>No Memory Overhead per Element</td>
+<td>Memory Overhead per Element</td>
+</tr>
+<tr>
+<td>Immutable</td>
+<td>Mutable</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>

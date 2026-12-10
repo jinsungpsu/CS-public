@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>03: Non-Comparison and Hybrid Sorting</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CIS211">
+  <meta name="jinbot-lecture-source" content="sorting_algorithms/specialized_sorts/lecture.md">
+  <meta name="jinbot-lecture-title" content="03: Non-Comparison and Hybrid Sorting">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CIS211" data-course-title="Data Structures" data-module="Sorting Algorithms" data-topic="specialized_sorts" data-title="03: Non-Comparison and Hybrid Sorting">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CIS211</span><span class="separator">&rsaquo;</span><span id="module-name">Sorting Algorithms</span><span class="separator">&rsaquo;</span><span id="lecture-title">03: Non-Comparison and Hybrid Sorting</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>03: Non-Comparison and Hybrid Sorting</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Explore counting, bucket, and radix sorts</li>
+<li>Identify restrictions on supported data</li>
+<li>Consider hybrid algorithms and library sorting</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Non-comparison Sorting</h1>
+<p>Examples:</p>
+<ul>
+<li>Counting Sort</li>
+<li>Radix Sort</li>
+<li>Bucket Sort</li>
+</ul>
+<p>Only works for restricted data.</p>
+
+</section>
+<section>
+
+
+<h1>Read the Cost Model Carefully</h1>
+<ul>
+<li><strong>n:</strong> number of items being sorted</li>
+<li><strong>Counting sort:</strong> O(n + r), where r is the size of the supported value range</li>
+<li><strong>Radix sort:</strong> O(d(n + b)) with counting-based passes; d is the number of digits and b the digit base</li>
+<li>A linear-looking runtime is useful only when its other parameters stay manageable</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Counting Sort</h1>
+<ul>
+<li>Uses count array</li>
+<li>Count how often each value occurs instead of comparing pairs</li>
+<li>Read the counts in key order to build the sorted output</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Counting Sort: Iterations Update Counts</h1>
+<p>Input: [3, 1, 2, 1]. Columns are <strong>keys</strong>, and cells are counts rather than array positions.</p>
+<table>
+<thead>
+<tr>
+<th>Input iteration</th>
+<th>Count of 1</th>
+<th>Count of 2</th>
+<th>Count of 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Read 3</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Read 1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Read 2</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Read 1</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>After counting, scan the keys in order: two 1s, one 2, one 3 → [1, 1, 2, 3]</li>
+<li>Work includes the input scan <strong>and</strong> the key-range scan; counts are not sorted runs</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Counting Sort Video</h1>
+<p><img src="images/counting-sort-video-preview.jpg" alt="Counting sort preview" /></p>
+<p><a href="https://www.youtube.com/watch?v=OKd534EWcdk" target="_blank" rel="noopener noreferrer">Watch: Counting Sort</a></p>
+
+</section>
+<section>
+
+
+<h1>Counting Sort: Big Ideas</h1>
+<ul>
+<li><strong>Work:</strong> count the items and process the supported value range</li>
+<li><strong>Memory:</strong> a count for every possible key can be wasteful when the range is large</li>
+<li><strong>Requirements:</strong> keys must map to discrete indices; arbitrary decimals do not work directly</li>
+<li><strong>Stability:</strong> sorting records stably requires placing equal-key records in their original order</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>From Counting Values to Grouping Ranges</h1>
+<ul>
+<li>Counting sort gives each possible value its own count</li>
+<li>What if several nearby values share a bucket instead?</li>
+<li>Bucket sort saves the exact ordering work for smaller groups, so their sizes matter</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Bucket Sort</h1>
+<ul>
+<li>Scatter values into ordered ranges, such as scores 0–9, 10–19, and so on</li>
+<li>Sort the values within each bucket</li>
+<li>Gather the buckets in range order</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Bucket Sort: Groups Across, Stages Down</h1>
+<p>Input: [23, 8, 17, 4, 21, 12]. Each column holds a value range.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Bucket 0–9</th>
+<th>Bucket 10–19</th>
+<th>Bucket 20–29</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Before distribution</td>
+<td>[]</td>
+<td>[]</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>After distributing all 6 items</td>
+<td>[8 4]</td>
+<td>[17 12]</td>
+<td>[23 21]</td>
+</tr>
+<tr>
+<td>After sorting within each bucket</td>
+<td>[4 8]</td>
+<td>[12 17]</td>
+<td>[21 23]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Gather left to right: [4, 8, 12, 17, 21, 23]</li>
+<li>Each stage contains iterations; the bucket-sorting row hides each inner sort's work</li>
+<li>If all values land in one bucket, the inner sorting job is still large</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Bucket Sort Video</h1>
+<p><img src="images/bucket-sort-video-preview.jpg" alt="Bucket sort preview" /></p>
+
+</section>
+<section>
+
+
+<h1>Bucket Sort: Big Ideas</h1>
+<ul>
+<li><strong>Work:</strong> distribute items, sort each bucket, then gather buckets in range order</li>
+<li><strong>Input:</strong> evenly distributed values keep buckets small; crowded buckets lose that advantage</li>
+<li><strong>Memory:</strong> buckets and their contents require additional storage</li>
+<li><strong>Tradeoff:</strong> performance depends on bucket choices and the inner sort; it can degrade to O(n²)</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>From Buckets to Digit Passes</h1>
+<ul>
+<li>Bucket sort groups by value range, then sorts within each group</li>
+<li>Radix sort instead groups repeatedly using one digit at a time</li>
+<li>For least-significant-digit radix sort, each pass must preserve the order established by earlier passes</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Radix Sort</h1>
+<ul>
+<li>Processes digits individually</li>
+<li>For least-significant-digit radix sort, work from the ones digit leftward</li>
+<li>Each pass must preserve earlier digit ordering among equal current digits</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Radix Sort: One Digit Pass per Row</h1>
+<p>Read array positions across each row. Treat missing leading digits as zero.</p>
+<table>
+<thead>
+<tr>
+<th>After pass</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>170</td>
+<td>45</td>
+<td>75</td>
+<td>90</td>
+<td>802</td>
+<td>24</td>
+<td>2</td>
+<td>66</td>
+</tr>
+<tr>
+<td>Ones</td>
+<td>170</td>
+<td>90</td>
+<td>802</td>
+<td>2</td>
+<td>24</td>
+<td>45</td>
+<td>75</td>
+<td>66</td>
+</tr>
+<tr>
+<td>Tens</td>
+<td>802</td>
+<td>2</td>
+<td>24</td>
+<td>45</td>
+<td>66</td>
+<td>170</td>
+<td>75</td>
+<td>90</td>
+</tr>
+<tr>
+<td>Hundreds</td>
+<td>2</td>
+<td>24</td>
+<td>45</td>
+<td>66</td>
+<td>75</td>
+<td>90</td>
+<td>170</td>
+<td>802</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>After the tens pass, values are ordered by their last two digits, not their whole values</li>
+<li>Stable digit passes preserve earlier ordering; each row still processes all eight items</li>
+<li>More digits mean more rows; a short table helps only if each pass is affordable</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Radix Sort Video</h1>
+<p><img src="images/sorting-animation-pink-robot.jpg" alt="Sorting animation preview" /></p>
+<p><a href="https://www.youtube.com/watch?v=Uey0-GOMtT8" target="_blank" rel="noopener noreferrer">Watch: Radix Sort</a></p>
+<p><a href="https://www.youtube.com/watch?v=mVRHvZF8xtg" target="_blank" rel="noopener noreferrer">Watch: Radix Sort — Additional Video</a></p>
+
+</section>
+<section>
+
+
+<h1>Radix Sort: Big Ideas</h1>
+<ul>
+<li><strong>Work:</strong> every digit adds another pass over the items</li>
+<li><strong>Input:</strong> short, consistently represented keys keep the number of passes small</li>
+<li><strong>Stability:</strong> each least-significant-digit pass must keep equal current digits in order</li>
+<li><strong>Tradeoff:</strong> fewer comparisons, but repeated passes and extra storage still have a cost</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Non-Comparison Sorts: What Replaces Comparisons?</h1>
+<table>
+<thead>
+<tr>
+<th>Algorithm</th>
+<th>What drives the work?</th>
+<th>What can go wrong?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Counting</td>
+<td>Number of items and size of the value range</td>
+<td>A huge range wastes time and memory</td>
+</tr>
+<tr>
+<td>Bucket</td>
+<td>Distribution of items among buckets</td>
+<td>Crowded buckets leave large sorting jobs</td>
+</tr>
+<tr>
+<td>Radix</td>
+<td>Number of digit passes and work per pass</td>
+<td>Long keys require more passes</td>
+</tr>
+</tbody>
+</table>
+<p>Avoiding comparisons does not mean avoiding work or extra storage.</p>
+
+</section>
+<section>
+
+
+<h1>When Is a Specialized Sort Worth It?</h1>
+<ul>
+<li><strong>Check the keys first:</strong> can values be mapped to counts, ranges, or digits?</li>
+<li><strong>Check the input's shape:</strong> a small range or short keys can make specialization useful</li>
+<li><strong>Count all the costs:</strong> allocating buckets, initializing counts, moving records, and repeated passes</li>
+<li><strong>Check correctness requirements:</strong> stability may require extra storage or a stable inner sort</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Comparing the Two Families</h1>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Comparison Sorting</th>
+<th>Non-Comparison Sorting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main cost driver</td>
+<td>Comparisons and data movement</td>
+<td>Key range, digits, or bucket distribution</td>
+</tr>
+<tr>
+<td>Typical goal</td>
+<td>O(n log n) for efficient general sorts</td>
+<td>Near-linear time when assumptions hold</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>Quick, Merge</td>
+<td>Counting, Radix</td>
+</tr>
+<tr>
+<td>Best Use Cases</td>
+<td>General data</td>
+<td>Integers and fixed ranges</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>From Choosing One Sort to Combining Sorts</h1>
+<ul>
+<li>Different inputs expose different strengths: small pieces, existing order, or predictable splits</li>
+<li>One algorithm does not have to handle every stage of the job</li>
+<li>A hybrid chooses strategies for parts of the problem while preserving the required guarantees</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Hybrid Sort</h1>
+<ul>
+<li>Combines multiple sorting algorithms</li>
+<li>Use different strategies for different input sizes or patterns</li>
+<li>Often switches to insertion sort for small pieces to reduce overhead</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Arrays.sort in Java</h1>
+<ul>
+<li>Primitives: Quicksort</li>
+<li>Objects: TimSort</li>
+<li>TimSort combines Merge Sort and Insertion Sort</li>
+<li>TimSort finds already-sorted runs rather than always starting from single items</li>
+<li>It extends short runs with insertion sort, then merges the runs</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Hybrid Sorting: Small Runs, Then Merges</h1>
+<p>One possible hybrid uses insertion sort for small blocks, then merges the resulting runs.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Groups or sorted runs across the row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small unsorted blocks</td>
+<td>[7 1 4] [8 3 2] [6 0 5]</td>
+</tr>
+<tr>
+<td>After insertion-sorting each block</td>
+<td>[1 4 7] [2 3 8] [0 5 6]</td>
+</tr>
+<tr>
+<td>After merging the first two runs</td>
+<td>[1 2 3 4 7 8] [0 5 6]</td>
+</tr>
+<tr>
+<td>After the final merge</td>
+<td>[0 1 2 3 4 5 6 7 8]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>These rows are phases, not individual comparisons; each phase contains its own iterations</li>
+<li>A run is internally sorted, but its values can move when merged with another run</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Hybrid Sorting: Big Ideas</h1>
+<ul>
+<li><strong>Different scales favor different strategies:</strong> insertion sort can handle small pieces with little overhead</li>
+<li><strong>Existing order is useful:</strong> recognizing sorted runs can avoid rebuilding work already done</li>
+<li><strong>Requirements still matter:</strong> combining algorithms must preserve any promised stability or memory limits</li>
+<li><strong>Measure the whole job:</strong> a better growth rate does not guarantee a faster result for every input size</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Non-comparison sorts exploit properties of keys</li>
+<li>Counting sort depends on the value range</li>
+<li>Bucket sort groups values before sorting within buckets</li>
+<li>Radix sort processes keys one digit at a time</li>
+<li>Hybrid sorts combine strategies to balance tradeoffs</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Many More Sorts, the Same Big Questions</h1>
+<ul>
+<li><strong>We studied only a sample:</strong> many other algorithms and variations target different needs</li>
+<li><strong>What work grows?</strong> Count comparisons, swaps, shifts, copies, and passes as input grows</li>
+<li><strong>What does the input offer?</strong> Consider size, existing order, duplicate keys, range, and distribution</li>
+<li><strong>What must we preserve?</strong> Balance runtime, extra memory, stability, and worst-case guarantees</li>
+</ul>
+<p>The goal is to explain why a sorting strategy fits a problem, not just memorize its steps.</p>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>01: Tree Fundamentals and Representations</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CIS211">
+  <meta name="jinbot-lecture-source" content="trees/tree_fundamentals/lecture.md">
+  <meta name="jinbot-lecture-title" content="01: Tree Fundamentals and Representations">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CIS211" data-course-title="Data Structures" data-module="Tree ADT" data-topic="tree_fundamentals" data-title="01: Tree Fundamentals and Representations">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CIS211</span><span class="separator">&rsaquo;</span><span id="module-name">Tree ADT</span><span class="separator">&rsaquo;</span><span id="lecture-title">01: Tree Fundamentals and Representations</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>01: Tree Fundamentals and Representations</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Define roots, nodes, edges, and leaves</li>
+<li>Describe hierarchy and recursive subtrees</li>
+<li>Explore general tree representations</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>A Tree Example</h1>
+<p><span class="image-options image-sized" style="width: 600px; margin-left: auto; margin-right: auto;"><img src="images/tree-definition-example.svg" alt="Six circular nodes with black labels and straight parent-child connections" /></span></p>
+<p>We will reuse these six labeled nodes to describe relationships, paths, depth, and height. The labels do not imply a sorting rule.</p>
+
+</section>
+<section>
+
+
+<h1>Data Structure Tree vs. Natural Tree</h1>
+<ul>
+<li>We usually draw the root at the top and its descendants below it</li>
+<li>A connection downward represents a parent-child relationship</li>
+<li>The root has no parent; the drawing's orientation is only a convention</li>
+<li>Folder structures and organizational charts are familiar examples of hierarchies</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Nodes: The Items in the Tree</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-definition-node.svg" alt="E highlighted as one of six nodes" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A <strong>node</strong>, also called a <strong>vertex</strong>, represents one item in the structure</li>
+<li>It can store a key or payload, such as a number, folder name, or record</li>
+<li>It also participates in relationships with other nodes</li>
+<li>Our example has six nodes: A, B, C, D, E, and F</li>
+</ul>
+<p>Two different nodes can store equal values; node identity and stored value are different ideas.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Edges: The Connections Between Nodes</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-definition-edge.svg" alt="The edge connecting parent A to child B" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>An <strong>edge</strong> connects a parent to one of its immediate children</li>
+<li>A → B is one edge; A → B → E uses two edges</li>
+<li>In linked storage, an edge can be represented by a child reference</li>
+<li>In array storage, an edge can be implied by indices rather than stored as a separate object</li>
+</ul>
+<p>Our example has five edges connecting its six nodes.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Root: Where the Hierarchy Starts</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-definition-root.svg" alt="Root A above all other nodes" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>The <strong>root</strong> is the one node with no parent: A in our example</li>
+<li>Every other node can be reached by following child links from the root</li>
+<li>A nonempty rooted tree has exactly one root; an empty tree has none</li>
+<li>A one-node tree's only node is both its root and a leaf</li>
+</ul>
+<p>Root describes a structural role, not the smallest or largest key. Updates can change which node is the root.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Parents, Children, and Siblings</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-definition-family.svg" alt="B as parent of sibling nodes D and E" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parent</td>
+<td>Node immediately above another</td>
+<td>B is E's parent</td>
+</tr>
+<tr>
+<td>Child</td>
+<td>Node immediately below another</td>
+<td>E is B's child</td>
+</tr>
+<tr>
+<td>Siblings</td>
+<td>Different nodes with the same parent</td>
+<td>D and E are siblings</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A node can have multiple children, but only one parent in a rooted tree</li>
+<li>F is B's descendant, but not B's immediate child</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Ancestors and Descendants</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-definition-ancestors.svg" alt="Ancestors A, B and E on the path to F" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li><strong>Ancestors:</strong> the parent, grandparent, and other nodes toward the root</li>
+<li><strong>Descendants:</strong> children, grandchildren, and other nodes below a node</li>
+<li>F's ancestors are E, B, and A; B's descendants are D, E, and F</li>
+<li>C and F are not ancestors or descendants of each other</li>
+</ul>
+<p>Here, ancestors and descendants exclude the node itself. A subtree rooted at a node includes that node.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Tree defined</h1>
+<ul>
+<li>A rooted tree has one root and no cycles</li>
+<li>Every other node has exactly one parent</li>
+<li>Every node is reachable from the root by one unique path</li>
+<li>A nonempty tree with n nodes has n − 1 edges</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Leaves and Internal Nodes</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-definition-leaves.svg" alt="Leaves C, D and F distinguished from internal nodes A, B and E" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A <strong>leaf</strong> has no children: C, D, and F in our example</li>
+<li>An <strong>internal node</strong> has at least one child: A, B, and E</li>
+<li>The root can be an internal node or, in a one-node tree, a leaf</li>
+<li>Adding or removing children can change whether a node is a leaf</li>
+</ul>
+<p>A node with only one child is still an internal node.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Degree: How Many Children?</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-definition-degree.svg" alt="Number of children labeled below every node" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>In this rooted-tree context, a node's <strong>degree</strong> is its number of children</li>
+<li>B has degree 2; E has degree 1; every leaf has degree 0</li>
+<li>The tree's degree is the largest child count of any node: 2 in our example</li>
+<li>A general tree can have more than two children per node; later, binary trees will restrict that number to two</li>
+</ul>
+<p>In graph terminology, degree instead counts incident edges, including the parent edge. Check the context.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Recursive Definition</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-definition-subtree.svg" alt="Subtree rooted at B enclosed with all its descendants" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A tree consists of a root and zero or more child subtrees</li>
+<li>Each child subtree is itself a tree, with that child as its root</li>
+<li>B's subtree contains B, D, E, and F, with the connections among them</li>
+<li>A subtree includes all descendants of its root, not just one selected path</li>
+</ul>
+<p>This lets us solve a tree problem by applying the same operation to smaller trees.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Paths and Path Length</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-definition-path.svg" alt="Three highlighted edges connecting A to F" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A <strong>path</strong> is a sequence of nodes connected by edges</li>
+<li>A → B → E → F is a downward path from the root to F</li>
+<li>Its length is 3 edges, even though it contains 4 nodes</li>
+<li>There is exactly one root-to-node path for each node in a rooted tree</li>
+</ul>
+<p>Counting edges instead of nodes keeps depth and height consistent.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Depth and Levels: Measure from the Root</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-definition-depth.svg" alt="Tree aligned with labeled levels zero through three" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A node's <strong>depth</strong> is the number of edges from the root to that node</li>
+<li>The root A has depth 0; B and C have depth 1</li>
+<li>D and E have depth 2; F has depth 3</li>
+<li>Nodes at the same depth form a <strong>level</strong>; we label levels starting at 0</li>
+</ul>
+<p>Some resources number the root as level 1. We will use level = depth throughout these lectures.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Height: Measure Down to the Farthest Leaf</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-definition-height.svg" alt="Longest downward path from B to F, with heights labeled" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A node's <strong>height</strong> is the longest downward path from it to a leaf, in edges</li>
+<li>Leaves C, D, and F have height 0; E has height 1</li>
+<li>B has height 2; A has height 3</li>
+<li>The tree's height is the height of its root, also the maximum node depth</li>
+</ul>
+<p>Count edges, not nodes: B → E → F contains three nodes but gives B a height of two.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Depth vs Height in the Same Tree</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-definition-depth.svg" alt="Reference tree showing depth levels" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Depth: root to node</th>
+<th>Height: node to farthest leaf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>B</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>C</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>D</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>E</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>F</td>
+<td>3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Depth measures a node's position in the whole tree; height measures the size of its longest downward path.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Size, Height, and Width Are Different</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-definition-depth.svg" alt="Six nodes on four levels; at most two nodes per level" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li><strong>Size:</strong> number of nodes; our example's size is 6</li>
+<li><strong>Height:</strong> longest root-to-leaf path; our example's height is 3 edges</li>
+<li><strong>Width:</strong> maximum number of nodes at any one level; our example's width is 2</li>
+<li>A long chain can have large height but width 1</li>
+</ul>
+<p>The same number of nodes can form trees with very different shapes and path lengths.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Why trees?</h1>
+<ul>
+<li>Need to organize hierarchical data</li>
+<li>Organize things in such a way that the longest path to a specific item is short (from the root)</li>
+<li>In other words, keep nodes as close to the root as possible</li>
+<li>In other words, the longest path in a tree is the height of the tree</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Implementation…</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-storage-layout.svg" alt="Child references and indexed positions represent the same small tree" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A tree is a logical parent-child structure, not one required storage layout</li>
+<li><strong>Linked nodes:</strong> references explicitly identify children</li>
+<li><strong>Arrays:</strong> indices or formulas identify relationships</li>
+<li>Choose storage based on tree shape and the operations you need</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Arrays Can Store Relationships</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/tree-definition-example.svg" alt="The A-to-F example tree whose relationships can be stored using child indices" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>Node</th>
+<th>Child indices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>A</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>C</td>
+<td>None</td>
+</tr>
+<tr>
+<td>3</td>
+<td>D</td>
+<td>None</td>
+</tr>
+<tr>
+<td>4</td>
+<td>E</td>
+<td>5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>F</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Store each node's data and the indices identifying its children</li>
+<li>This is one general representation; later tree types allow other layouts</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Implementation of general tree...</h1>
+<pre><code class="language-java">class Tree {
+  Node root;
+  class Node {
+    int value;
+    java.util.ArrayList&lt;Node&gt; children =
+        new java.util.ArrayList&lt;&gt;();
+  }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>General trees are … too general</h1>
+<ul>
+<li>A general tree allows any number of children</li>
+<li>Its structure alone does not say where a new value belongs</li>
+<li>A file-system tree adds by folder; an ordered search tree adds by key</li>
+<li>Specialized trees define rules that make particular operations predictable</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Linked Nodes vs Arrays</h1>
+<table>
+<thead>
+<tr>
+<th>Consideration</th>
+<th>Linked nodes</th>
+<th>Array storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relationships</td>
+<td>Child references</td>
+<td>Positions or stored child indices</td>
+</tr>
+<tr>
+<td>Known location</td>
+<td>Follow references to reach it</td>
+<td>O(1) access to a known index</td>
+</tr>
+<tr>
+<td>Structural changes</td>
+<td>Relink nodes</td>
+<td>May move values or update indices</td>
+</tr>
+<tr>
+<td>Overhead</td>
+<td>Node objects and references</td>
+<td>Capacity and possible unused slots</td>
+</tr>
+</tbody>
+</table>
+<p>An array of Java object references is contiguous reference storage; the objects themselves need not be contiguous.</p>
+
+</section>
+<section>
+
+
+<h1>Random Access Is Not the Same as Search</h1>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>12</td>
+<td>7</td>
+<td>42</td>
+<td>19</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Known location:</strong> <code>array[2]</code> retrieves 42 directly in O(1)</li>
+<li><strong>Unknown location:</strong> searching for 42 means first finding which index holds it</li>
+<li>Without an ordering rule, searching an array or tree may require checking every item: O(n)</li>
+<li>Knowing how to reach a location is different from knowing where the desired value is</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Where We Go Next</h1>
+<ul>
+<li><strong>Next: binary trees and BSTs</strong> — restrict branching and organize keys for search</li>
+<li><strong>Then: AVL trees</strong> — maintain short search paths as data changes</li>
+<li><strong>Finally: heaps</strong> — organize data for priority-based access</li>
+</ul>
+<p>These are previews, not prerequisites. For now, focus on tree vocabulary, relationships, and storage choices; each later lecture introduces its own rules.</p>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Trees represent hierarchies: nodes hold items and edges connect parents to children</li>
+<li>Every non-root node has one parent; a subtree is itself a tree</li>
+<li>Depth counts edges from the root; height counts the longest downward path</li>
+<li>Arrays and linked nodes can represent the same relationships</li>
+<li>Later lectures add constraints to support specific operations.</li>
+</ul>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>

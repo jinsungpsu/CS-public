@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>04: JavaFX Layouts and Visual Design</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="event_driven_programming/layouts/lecture.md">
+  <meta name="jinbot-lecture-title" content="04: JavaFX Layouts and Visual Design">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Event Driven Programming" data-topic="layouts" data-title="04: JavaFX Layouts and Visual Design">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Event Driven Programming</span><span class="separator">&rsaquo;</span><span id="lecture-title">04: JavaFX Layouts and Visual Design</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>04: JavaFX Layouts and Visual Design</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Organize an interface with BorderPane, HBox, and VBox</li>
+<li>Nest layout containers to build complex interfaces</li>
+<li>Create shapes and reposition them with setters and AnchorPane</li>
+<li>Apply visual design principles: alignment, spacing, color, and sizing</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>BorderPane</h1>
+<ul>
+<li>Usually a good starting point for applications.</li>
+<li>Divides the window into five regions: top, bottom, left, right, center.</li>
+</ul>
+<p><img src="images/borderpane-layout.png" alt="BorderPane layout" /></p>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/javafx/api/javafx/scene/layout/BorderPane.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/javafx/api/javafx/scene/layout/BorderPane.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>BorderPane Architecture</h1>
+<table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Purpose</th>
+<th>Common Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Top</strong></td>
+<td>Menu bar, toolbar, title area</td>
+<td>Navigation</td>
+</tr>
+<tr>
+<td><strong>Bottom</strong></td>
+<td>Status bar, controls</td>
+<td>Footer/Actions</td>
+</tr>
+<tr>
+<td><strong>Left</strong></td>
+<td>Sidebar, navigation</td>
+<td>Quick access</td>
+</tr>
+<tr>
+<td><strong>Right</strong></td>
+<td>Additional panels, filters</td>
+<td>Secondary info</td>
+</tr>
+<tr>
+<td><strong>Center</strong></td>
+<td>Main content</td>
+<td>Primary display</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Combining Layouts: BorderPane + HBox/VBox</h1>
+<ul>
+<li><strong>Top/Bottom</strong> often use <code>HBox</code> (horizontal, left-to-right)</li>
+<li><strong>Left/Right</strong> often use <code>VBox</code> (vertical, top-to-bottom)</li>
+<li><strong>Center</strong> can be any layout or a single control</li>
+<li><strong>Any region can be left empty</strong></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>HBox: Horizontal Layout</h1>
+<pre><code>┌─────────────────────────────────┐
+│ [Item1] [Item2] [Item3]         │
+└─────────────────────────────────┘</code></pre>
+<ul>
+<li>Items flow left to right</li>
+<li>Useful for toolbars, button rows, input rows</li>
+<li>Control spacing with <code>setSpacing()</code>, <code>setPadding()</code></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>VBox: Vertical Layout</h1>
+<pre><code>┌──────────────┐
+│   [Item1]    │
+├──────────────┤
+│   [Item2]    │
+├──────────────┤
+│   [Item3]    │
+└──────────────┘</code></pre>
+<ul>
+<li>Items flow top to bottom</li>
+<li>Useful for sidebars, form fields, menus</li>
+<li>Control spacing with <code>setSpacing()</code>, <code>setPadding()</code></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Nesting Layouts: The Recipe</h1>
+<p>To build complex interfaces, nest layout managers:</p>
+<pre><code>BorderPane (main)
+├─ Top: HBox (toolbar)
+│  ├─ Label
+│  ├─ TextField
+│  └─ Button
+├─ Left: VBox (sidebar)
+│  ├─ Label
+│  ├─ Button
+│  └─ Button
+├─ Center: ListView (content)
+└─ Bottom: HBox (status)
+   └─ Label</code></pre>
+
+</section>
+<section>
+
+
+<h1>Shapes</h1>
+
+</section>
+<section>
+
+
+<h1>Basic Shapes in JavaFX</h1>
+<ul>
+<li><strong>Rectangle</strong> – rectangles and squares</li>
+<li><strong>Circle</strong> – circular shapes</li>
+<li><strong>Ellipse</strong> – oval shapes</li>
+<li><strong>Polygon</strong> – custom multi-sided shapes</li>
+<li><strong>Line</strong> – straight lines</li>
+<li><strong>Path</strong> – complex curves and paths</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Creating a Rectangle</h1>
+<pre><code class="language-java">Rectangle rect = new Rectangle(x, y, width, height);
+rect.setFill(Color.BLUE);
+rect.setStroke(Color.BLACK);
+rect.setStrokeWidth(2);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Creating a Circle</h1>
+<pre><code class="language-java">Circle circle = new Circle(centerX, centerY, radius);
+circle.setFill(Color.RED);
+circle.setStroke(Color.BLACK);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Animating Shapes: Position Changes</h1>
+<p>Shapes can be repositioned using setters:</p>
+<pre><code class="language-java">Rectangle rect = new Rectangle(50, 50, 100, 100);
+
+// Move the rectangle
+rect.setX(200);
+rect.setY(300);
+
+// Change size
+rect.setWidth(150);
+rect.setHeight(75);
+
+// Change appearance
+rect.setFill(Color.GREEN);
+rect.setOpacity(0.5);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Layout Containers Affect Shape Positioning</h1>
+<p><strong>Important:</strong> When shapes are added to layout containers:</p>
+<ul>
+<li><code>BorderPane</code>, <code>HBox</code>, <code>VBox</code> position and resize them automatically</li>
+<li>Individual X/Y coordinates may be ignored</li>
+<li>For precise positioning, use <code>AnchorPane</code> or <code>Canvas</code></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>AnchorPane: Precise Positioning</h1>
+<p>Use <code>AnchorPane</code> when you need exact, independent control:</p>
+<pre><code class="language-java">AnchorPane pane = new AnchorPane();
+
+Rectangle rect = new Rectangle(100, 100);
+AnchorPane.setTopAnchor(rect, 50.0);      // 50px from top
+AnchorPane.setLeftAnchor(rect, 50.0);     // 50px from left
+
+pane.getChildren().add(rect);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Visual Design Principles</h1>
+
+</section>
+<section>
+
+
+<h1>Alignment &amp; Spacing</h1>
+<ul>
+<li>Use consistent margins and padding</li>
+<li>Align related controls</li>
+<li>Group related elements together</li>
+</ul>
+<pre><code class="language-java">VBox form = new VBox();
+form.setSpacing(10);           // 10px between items
+form.setPadding(new Insets(15, 20, 15, 20));  // Margins</code></pre>
+
+</section>
+<section>
+
+
+<h1>Color Consistency</h1>
+<ul>
+<li>Choose a primary color palette</li>
+<li>Use contrasting colors for emphasis</li>
+<li>Maintain consistency across the interface</li>
+</ul>
+<pre><code class="language-java">Color primary = Color.web(&quot;#2E86AB&quot;);
+Color accent = Color.web(&quot;#A23B72&quot;);
+
+button.setStyle(&quot;-fx-base: &quot; + primary + &quot;;&quot;);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Sizing Strategies</h1>
+<ul>
+<li>Use <code>setPrefWidth()</code> / <code>setPrefHeight()</code> for preferred sizes</li>
+<li>Use <code>setMinWidth()</code> / <code>setMaxWidth()</code> for constraints</li>
+<li>Allow containers to resize responsively</li>
+</ul>
+<pre><code class="language-java">listView.setPrefWidth(300);
+textField.setMaxWidth(Double.MAX_VALUE);  // Grow with parent</code></pre>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li><strong>Layout containers</strong> (BorderPane, HBox, VBox) organize controls and influence positioning</li>
+<li><strong>Nesting layouts</strong> creates complex, organized interfaces</li>
+<li><strong>Shapes</strong> are objects with properties that can be changed (color, position, size)</li>
+<li><strong>AnchorPane</strong> provides precise control when exact positioning is needed</li>
+<li><strong>Visual design principles</strong> (alignment, spacing, color, sizing) create professional interfaces</li>
+</ul>
+
+</section>
+<section>
+
+
+
+
+<ul>
+<li><a href="https://docs.oracle.com/javase/8/javafx/api/javafx/scene/layout/BorderPane.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/javafx/api/javafx/scene/layout/BorderPane.html</a></li>
+<li><a href="https://docs.oracle.com/javase/8/javafx/api/javafx/scene/layout/HBox.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/javafx/api/javafx/scene/layout/HBox.html</a></li>
+<li><a href="https://docs.oracle.com/javase/8/javafx/api/javafx/scene/layout/VBox.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/javafx/api/javafx/scene/layout/VBox.html</a></li>
+<li><a href="https://docs.oracle.com/javase/8/javafx/api/javafx/scene/shape/Rectangle.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/javafx/api/javafx/scene/shape/Rectangle.html</a></li>
+<li><a href="https://docs.oracle.com/javase/8/javafx/api/javafx/scene/shape/Circle.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/javafx/api/javafx/scene/shape/Circle.html</a></li>
+</ul>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>

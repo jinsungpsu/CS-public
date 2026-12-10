@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>03: Debugging II</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="methods/stepin_out_callstack/lecture.md">
+  <meta name="jinbot-lecture-title" content="03: Debugging II">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Methods" data-topic="stepin_out_callstack" data-title="03: Debugging II">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Methods</span><span class="separator">&rsaquo;</span><span id="lecture-title">03: Debugging II</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>03: Debugging II</h1>
+<p>Step In/Out, Stack Frames</p>
+
+</section>
+<section>
+
+
+<h1>Methods</h1>
+<ul>
+<li>Stepping in and out in debug mode has everything to do with the call stack</li>
+<li>The call stack organizes each method running in the program</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Step Over</h1>
+
+</section>
+<section>
+
+
+<h1>The Call Stack</h1>
+<blockquote>
+<p><a href="https://youtu.be/aCPkszeKRa4?si=OXhrzydC9RdxnSy5" target="_blank" rel="noopener noreferrer">Call Stacks - CS50 Shorts</a></p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Example</h1>
+<p><img src="images/intellij-debug-void-m2.png" alt="Example showing a method calling a method in intellij" /></p>
+<p><img src="images/intellij-debug-callstack-m2-num.png" alt="Example showing the call stack for a method calling a method" /></p>
+
+</section>
+<section>
+
+
+<h1>Stack Frames</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="images/intellij-debug-callstack-m2-num.png" alt="Example of call stack m2" /></p>
+<p><img src="images/intellij-debug-m1.png" alt="Example of call stack m2" /></p>
+<p><img src="images/intellij-debug-main.png" alt="Example of call stack m2" /></p>
+</div>
+<div class="col">
+
+<h2>3 Active Stack Frames</h2>
+<ul>
+<li>main calls m1</li>
+<li>m1 calls m2</li>
+</ul>
+<blockquote>
+<p>Each stack frame has its own version of variable num</p>
+</blockquote>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Debug Mode Controls</h1>
+<p><img src="images/intellij-debug-controls.png" alt="debug-controls" /></p>
+<ul>
+<li>Step into
+<ul>
+<li>Will go into any methods in the next instruction</li>
+<li>If there are multiple methods, debugger will prompt and ask which method to go into</li>
+<li>Behaves the same as step over if there are no methods</li>
+</ul></li>
+<li>Step out
+<ul>
+<li>Will finish running current method and step out of current method</li>
+</ul></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Step Over/Into/Out</h1>
+<p><a href="https://www.youtube.com/watch?v=UPm5GsuhJgU" target="_blank" rel="noopener noreferrer"><span>https://www.youtube.com/embed/wo9vZccmqwc</span></a></p>
+<p><img src="images/mario-pipe.png" alt="Super mario on top of a green pipe representing a function/method" /></p>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>

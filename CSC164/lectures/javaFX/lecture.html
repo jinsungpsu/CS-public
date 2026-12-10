@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>01: JavaFX Basics</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="graphical_user_interfaces/javaFX/lecture.md">
+  <meta name="jinbot-lecture-title" content="01: JavaFX Basics">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Graphical User Interfaces (GUIs)" data-topic="javaFX" data-title="01: JavaFX Basics">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Graphical User Interfaces (GUIs)</span><span class="separator">&rsaquo;</span><span id="lecture-title">01: JavaFX Basics</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>01: JavaFX Basics</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Connect JavaFX components to classes, objects, inheritance, and polymorphism</li>
+<li>Explore a JavaFX project and its generated files</li>
+<li>Distinguish the model, view, and controller</li>
+<li>Build an interface using a stage, scene, and layout container</li>
+<li>Trace application startup and a complete Java-only example</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>JavaFX Introduction</h1>
+<ul>
+<li>JavaFX is a GUI (graphical user interface) library.</li>
+<li>It is a collection of classes used to build graphical programs.</li>
+<li>IntelliJ can automatically configure JavaFX projects.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>OOP at work</h1>
+<ul>
+<li><strong>Classes</strong>: JavaFX components such as <code>Text</code>, <code>Pane</code>, <code>Button</code>, and <code>Scene</code> are classes.</li>
+<li><strong>Objects</strong>: Every piece of the interface is an object.</li>
+<li><strong>Inheritance</strong>: Most visual components inherit from <code>Node</code>.</li>
+<li><strong>Polymorphism</strong>: <code>getChildren().add()</code> can add different subclasses of <code>Node</code>.</li>
+</ul>
+<pre><code class="language-java">Text text = new Text(&quot;Hello World&quot;);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Inheritance</h1>
+<ul>
+<li>Many classes share common features.</li>
+<li>JavaFX classes inherit from Node, Parent, etc.</li>
+<li>Shared functionality is inherited.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why It Matters</h1>
+<ul>
+<li>OOP is how real applications are structured.</li>
+<li>Helps build modular, maintainable code.</li>
+<li>Essential for JavaFX, Android, and Java Collections.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Follow the Project Files</h1>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Application class</td>
+<td>Starts the app and attaches content to a window</td>
+</tr>
+<tr>
+<td>FXML file</td>
+<td>Describes UI objects and their properties</td>
+</tr>
+<tr>
+<td>Controller class</td>
+<td>Initializes the view and responds to interaction</td>
+</tr>
+<tr>
+<td>Build configuration</td>
+<td>Declares dependencies and build settings</td>
+</tr>
+</tbody>
+</table>
+<p>Generated names vary. Find each file's role instead of memorizing its name.</p>
+
+</section>
+<section>
+
+
+<h1>How Does the Window Open?</h1>
+<ol type="1">
+<li>The JavaFX runtime creates the application object</li>
+<li>It calls <code>start(Stage primaryStage)</code></li>
+<li>Your code creates or loads the UI and attaches a scene</li>
+<li><code>show()</code> displays the window</li>
+<li>The application waits for events such as user input</li>
+</ol>
+<p><code>start()</code> is different from a controller's <code>initialize()</code> method.</p>
+<div class="slide-footer">
+
+<p><a href="https://openjfx.io/javadoc/25/javafx.graphics/javafx/application/Application.html" target="_blank" rel="noopener noreferrer">https://openjfx.io/javadoc/25/javafx.graphics/javafx/application/Application.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Creating a new project</h1>
+<p><img src="images/javafx-project-setup.png" alt="JavaFX project setup" /></p>
+
+</section>
+<section>
+
+
+<h1>Be patient…</h1>
+<p><img src="images/javafx-background-processes.png" alt="Background processes" /></p>
+
+</section>
+<section>
+
+
+<h1>Project structure details</h1>
+<p><img src="images/project-structure-details.png" alt="Project structure" /></p>
+
+</section>
+<section>
+
+
+<h1>The code… but not really</h1>
+<p><img src="images/project-code-view.png" alt="Project code view" /></p>
+
+</section>
+<section>
+
+
+<h1>FXML</h1>
+<p><img src="images/fxml-overview.png" alt="FXML overview" /></p>
+
+</section>
+<section>
+
+
+<h1>FXML</h1>
+<ul>
+<li>FXML is a language used to describe the View (UI).</li>
+<li>UI components can also be created directly in Java.</li>
+</ul>
+<pre><code class="language-java">Text text = new Text();
+text.setText(&quot;Hello World&quot;);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Controller</h1>
+<p><img src="images/controller-overview.png" alt="Controller overview" /></p>
+
+</section>
+<section>
+
+
+<h1>FXML, Controllers</h1>
+<ul>
+<li>Controllers provide the logic behind GUIs represented in FXML.</li>
+<li>Multiple GUI instances can each have their own data and behavior.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>MVC (Model View Controller) Architecture</h1>
+<ul>
+<li>Model</li>
+<li>View</li>
+<li>Controller</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Model</h1>
+<ul>
+<li>Manages data, logic, and rules.</li>
+<li>Think of it as: "What the app does."</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Model in JavaFX</h1>
+<ul>
+<li>A model can be an ordinary Java object holding application data and rules.</li>
+<li>A database is optional; data can live in memory or files.</li>
+<li>Keep business rules separate from code that arranges or updates controls.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>View</h1>
+<ul>
+<li>Responsible for what the user sees and interacts with.</li>
+<li>Think of it as: "What the app looks like."</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>View in JavaFX</h1>
+<ul>
+<li>UI can be created using Java or FXML.</li>
+<li>CSS can also be used.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Controller</h1>
+<ul>
+<li>Handles user input.</li>
+<li>Interacts with the model.</li>
+<li>Updates the view.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Controller in JavaFX</h1>
+<ul>
+<li>Just another class.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>MVC Example: A Course Grade Tool</h1>
+<ul>
+<li><strong>Model:</strong> Stores scores and calculates the average</li>
+<li><strong>View:</strong> Displays score inputs and the result</li>
+<li><strong>Controller:</strong> Reads inputs, asks the model to calculate, and updates the result</li>
+</ul>
+<p>Changing the window layout should not require rewriting the average calculation.</p>
+
+</section>
+<section>
+
+
+<h1>Why?</h1>
+<ul>
+<li>Organized codebase</li>
+<li>Separation of concerns</li>
+<li>Reusability</li>
+<li>Team collaboration</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>The program</h1>
+<p><img src="images/javafx-program.png" alt="Program screenshot" /></p>
+
+</section>
+<section>
+
+
+<h1>Stage, Scene, and Layout Containers</h1>
+<p><img src="images/stage-scene-layout.png" alt="Stage scene layout diagram" /></p>
+<div class="slide-footer">
+
+<p><a href="https://www.tutorialspoint.com/javafx/javafx_application.htm" target="_blank" rel="noopener noreferrer">https://www.tutorialspoint.com/javafx/javafx_application.htm</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Stage</h1>
+<p>A stage is a top-level window. Its scene holds the UI content displayed in that window.</p>
+<div class="slide-footer">
+
+<p><a href="https://www.tutorialspoint.com/javafx/javafx_application.htm" target="_blank" rel="noopener noreferrer">https://www.tutorialspoint.com/javafx/javafx_application.htm</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Scene</h1>
+<p>A scene holds a tree of UI nodes, starting with a root node such as a layout container.</p>
+<div class="slide-footer">
+
+<p><a href="https://www.tutorialspoint.com/javafx/javafx_application.htm" target="_blank" rel="noopener noreferrer">https://www.tutorialspoint.com/javafx/javafx_application.htm</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Layout Containers</h1>
+<ul>
+<li>HBox</li>
+<li>VBox</li>
+<li>BorderPane</li>
+<li>StackPane</li>
+<li>TextFlow</li>
+<li>AnchorPane</li>
+<li>TilePane</li>
+<li>GridPane</li>
+<li>FlowPane</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://www.tutorialspoint.com/javafx/javafx_layout_panes.htm" target="_blank" rel="noopener noreferrer">https://www.tutorialspoint.com/javafx/javafx_layout_panes.htm</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>So, finally…</h1>
+<pre><code class="language-java">primaryStage.setTitle(&quot;My First JavaFX App&quot;);
+Text text = new Text();
+text.setText(&quot;Hello World&quot;);
+Pane pane = new Pane();
+pane.getChildren().add(text);
+Scene scene = new Scene(pane, 400, 200);
+primaryStage.setScene(scene);
+primaryStage.show();</code></pre>
+<div class="slide-footer">
+
+<p><a href="https://www.javaguides.net/2019/07/javafx-hello-world-example-tutorial.html" target="_blank" rel="noopener noreferrer">https://www.javaguides.net/2019/07/javafx-hello-world-example-tutorial.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>A Complete Java-Only Example</h1>
+<p>In a configured JavaFX project, create <code>HelloApp.java</code>:</p>
+<pre><code class="language-java">import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
+import javafx.scene.text.Text;
+import javafx.stage.Stage;
+
+public class HelloApp extends Application {
+    @Override
+    public void start(Stage stage) {
+        Text message = new Text(&quot;Hello World&quot;);
+        StackPane root = new StackPane(message);
+        stage.setScene(new Scene(root, 400, 200));
+        stage.setTitle(&quot;My First JavaFX App&quot;);
+        stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}</code></pre>
+<p>If the project uses packages, add its package declaration first.</p>
+
+</section>
+<section>
+
+
+<h1>Read the Object Structure</h1>
+<p>For the example, trace the containment:</p>
+<pre><code class="language-text">Stage -&gt; Scene -&gt; StackPane -&gt; Text</code></pre>
+<ul>
+<li><code>Stage</code> and <code>Scene</code> are not subclasses of <code>Node</code></li>
+<li>The <code>StackPane</code> and <code>Text</code> belong to the scene graph</li>
+<li>The layout container manages where its child appears</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>OOP</h1>
+<ul>
+<li>JavaFX is Object-Oriented Programming applied to user interfaces.</li>
+<li>Text, Pane, Scene, and Stage are objects.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>OOP Components</h1>
+<ul>
+<li>Text, Pane, and Scene are classes.</li>
+<li>Objects expose methods like <code>setText()</code> and <code>getChildren().add()</code>.</li>
+<li>Objects can contain other objects.</li>
+<li><code>primaryStage</code> is provided by the framework.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>JavaFX interfaces are built from interacting objects</li>
+<li>FXML describes the view; controller classes provide behavior</li>
+<li>MVC separates data and rules, presentation, and user interaction</li>
+<li>A stage contains a scene, and layout containers organize its nodes</li>
+<li>Java code can create and configure UI components directly</li>
+</ul>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>

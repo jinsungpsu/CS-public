@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>10: Constructor Chaining</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="object_oriented_programming/oop_constructor_chaining/lecture.md">
+  <meta name="jinbot-lecture-title" content="10: Constructor Chaining">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Object Oriented Programming" data-topic="oop_constructor_chaining" data-title="10: Constructor Chaining">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Object Oriented Programming</span><span class="separator">&rsaquo;</span><span id="lecture-title">10: Constructor Chaining</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>10: Constructor Chaining</h1>
+<h2>Overview</h2>
+<ul>
+<li>What constructor chaining is</li>
+<li>Using <code>this(...)</code> to call another constructor</li>
+<li>Why constructor chaining is useful</li>
+<li>Rules for constructor chaining</li>
+<li>Constructor chaining examples</li>
+</ul>
+<p>Goal:</p>
+<p>Understand how multiple constructors can work together to initialize objects while avoiding duplicate code.</p>
+
+</section>
+<section>
+
+
+<h1>Constructor Chaining</h1>
+<p>One constructor can call another constructor from the same class.</p>
+<p>Example:</p>
+<pre><code class="language-java">public Car() {
+    this(&quot;Unknown&quot;);
+}
+
+public Car(String model) {
+    this.model = model;
+}</code></pre>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>When this code runs:</p>
+<pre><code class="language-java">Car car = new Car();</code></pre>
+</div>
+<div class="col">
+
+<p>Java first calls:</p>
+<pre><code class="language-java">this(&quot;Unknown&quot;);</code></pre>
+<p>which then executes the second constructor.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Why Constructor Chaining?</h1>
+<p>Without constructor chaining:</p>
+<pre><code class="language-java">public Car() {
+    model = &quot;Unknown&quot;;
+}
+
+public Car(String model) {
+    this.model = model;
+}</code></pre>
+<p>If we later change the initialization logic, we must update multiple constructors.</p>
+
+</section>
+<section>
+
+
+<p>With chaining:</p>
+<pre><code class="language-java">public Car() {
+    this(&quot;Unknown&quot;);
+}</code></pre>
+<p>Initialization code exists in one place.</p>
+<p>Benefits:</p>
+<ul>
+<li>Less duplicate code</li>
+<li>Easier maintenance</li>
+<li>Fewer bugs</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Constructor Chaining Example</h1>
+<p>Suppose a Car stores both a model and year.</p>
+<pre><code class="language-java">public Car() {
+    this(&quot;Unknown&quot;, 2026);
+}</code></pre>
+<pre><code class="language-java">public Car(String model,
+           int year) {
+    this.model = model;
+    this.year = year;
+}</code></pre>
+
+</section>
+<section>
+
+
+<p>Creating:</p>
+<pre><code class="language-java">Car car = new Car();</code></pre>
+<p>Automatically produces:</p>
+<pre><code class="language-java">model = &quot;Unknown&quot;
+year = 2026</code></pre>
+
+</section>
+<section>
+
+
+<h1>Chaining Multiple Constructors</h1>
+<p>A class can have several constructors.</p>
+<pre><code class="language-java">public Car() {
+    this(&quot;Unknown&quot;);
+}</code></pre>
+<pre><code class="language-java">public Car(String model) {
+    this(model, 2026);
+}</code></pre>
+<pre><code class="language-java">public Car(String model,
+           int year) {
+    this.model = model;
+    this.year = year;
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Visual flow</h1>
+<pre><code class="language-text">Car()
+  ↓
+Car(String)
+  ↓
+Car(String, int)</code></pre>
+<p>Each constructor adds more information.</p>
+
+</section>
+<section>
+
+
+<h1>Rules for Constructor Chaining</h1>
+<p>When using:</p>
+<pre><code class="language-java">this(...)</code></pre>
+<p>it must be the first statement.</p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Valid:</p>
+<pre><code class="language-java">public Car() {
+    this(&quot;Unknown&quot;);
+}</code></pre>
+</div>
+<div class="col">
+
+<p>Invalid:</p>
+<pre><code class="language-java">public Car() {
+    model = &quot;Unknown&quot;;
+    this(&quot;Unknown&quot;);
+}</code></pre>
+</div>
+</div>
+
+<p>Java requires constructor chaining to happen before other statements.</p>
+
+</section>
+<section>
+
+
+<h1>Constructor Chaining vs this</h1>
+<p>Notice these two uses of <code>this</code>:</p>
+<pre><code class="language-java">this(&quot;Unknown&quot;);</code></pre>
+<pre><code class="language-java">this.model = model;</code></pre>
+<p>They mean different things.</p>
+<pre><code class="language-java">this(...)</code></pre>
+<p>calls another constructor.</p>
+<pre><code class="language-java">this.variable</code></pre>
+<p>refers to the current object's instance variable.</p>
+<p>The meaning depends on how <code>this</code> is used.</p>
+
+</section>
+<section>
+
+
+<h1>Quick Example</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Given:</p>
+<pre><code class="language-java">public class Student {
+    private String name;
+
+    public Student() {
+        this(&quot;Unknown&quot;);
+    }
+
+    public Student(String name) {
+        this.name = name;
+    }
+}</code></pre>
+</div>
+<div class="col">
+
+<p>What happens?</p>
+<pre><code class="language-java">Student s = new Student();</code></pre>
+<p>Steps:</p>
+<ol type="1">
+<li><code>Student()</code> executes</li>
+<li><code>this("Unknown")</code> is called</li>
+<li><code>Student(String name)</code> executes</li>
+<li><code>name</code> becomes <code>"Unknown"</code></li>
+</ol>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Key Takeaways</h1>
+<ul>
+<li>Constructors initialize objects.</li>
+<li>Constructor chaining uses:</li>
+</ul>
+<pre><code class="language-java">this(...)</code></pre>
+<ul>
+<li>Chaining reduces duplicate code.</li>
+<li><code>this(...)</code> calls another constructor.</li>
+<li><code>this.variable</code> refers to the current object's instance variable.</li>
+<li>Every object has its own instance variables.</li>
+<li>Static methods belong to the class, not individual objects.</li>
+</ul>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>

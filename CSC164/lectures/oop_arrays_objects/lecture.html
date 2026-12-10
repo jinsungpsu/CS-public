@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>05: Arrays of Objects</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="object_oriented_programming/oop_arrays_objects/lecture.md">
+  <meta name="jinbot-lecture-title" content="05: Arrays of Objects">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Object Oriented Programming" data-topic="oop_arrays_objects" data-title="05: Arrays of Objects">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Object Oriented Programming</span><span class="separator">&rsaquo;</span><span id="lecture-title">05: Arrays of Objects</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>05: Arrays of Objects</h1>
+<p><strong>Definition:</strong> An array of objects is a collection of references to objects of the same class.</p>
+<ul>
+<li>Stores many related objects in one structure</li>
+<li>Each element holds a reference to an object</li>
+<li>All objects must be the same type</li>
+<li>Similar to arrays of primitives, but stores references instead of values</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why Use Arrays of Objects?</h1>
+<p>Imagine storing information for multiple cars:</p>
+<pre><code class="language-java">String car1 = &quot;Ford&quot;;
+String car2 = &quot;BMW&quot;;
+String car3 = &quot;Audi&quot;;</code></pre>
+<p>Problems:</p>
+<ul>
+<li>Hard to manage many variables</li>
+<li>Difficult to loop through data</li>
+<li>Does not take advantage of OOP</li>
+</ul>
+<p>Arrays of objects solve these problems.</p>
+
+</section>
+<section>
+
+
+<h1>Declaring an Array of Objects</h1>
+<pre><code class="language-java">Car[] cars = new Car[5];</code></pre>
+<ul>
+<li>Creates an array with 5 elements</li>
+<li>Each element can reference a <code>Car</code> object</li>
+<li>No <code>Car</code> objects exist yet</li>
+<li>All elements currently contain <code>null</code></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Visualizing the Array</h1>
+<pre><code class="language-java">Car[] cars = new Car[3];</code></pre>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>null</td>
+</tr>
+<tr>
+<td>1</td>
+<td>null</td>
+</tr>
+<tr>
+<td>2</td>
+<td>null</td>
+</tr>
+</tbody>
+</table>
+<p>The array exists, but the objects have not been created yet.</p>
+
+</section>
+<section>
+
+
+<h1>Instantiating Objects in an Array</h1>
+<p>Two steps are required:</p>
+<ol type="1">
+<li>Create the array</li>
+<li>Create each object</li>
+</ol>
+<pre><code class="language-java">Car[] cars = new Car[3];
+
+cars[0] = new Car(&quot;Ford&quot;);
+cars[1] = new Car(&quot;BMW&quot;);
+cars[2] = new Car(&quot;Audi&quot;);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Initializing an Array of Objects</h1>
+<p>Java allows initialization in one statement:</p>
+<pre><code class="language-java">Car[] cars = {
+    new Car(&quot;Tesla&quot;),
+    new Car(&quot;BMW&quot;),
+    new Car(&quot;Audi&quot;)
+};</code></pre>
+<ul>
+<li>Compact syntax</li>
+<li>Useful when values are known ahead of time</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Processing Arrays of Objects</h1>
+<p>Loop through each object just like any other array.</p>
+<pre><code class="language-java">for (Car car : cars) {
+    System.out.println(car.getModel());
+}</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">Tesla
+BMW
+Audi</code></pre>
+
+</section>
+<section>
+
+
+<h1>Passing Arrays of Objects to Methods</h1>
+<pre><code class="language-java">printCarModels(cars);</code></pre>
+<p>Method:</p>
+<pre><code class="language-java">public static void printCarModels(Car[] cars) {
+    for (Car car : cars) {
+        System.out.println(car.getModel());
+    }
+}</code></pre>
+<ul>
+<li>Arrays can be passed as parameters</li>
+<li>The method can access every object in the array</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Predict the Output</h1>
+<pre><code class="language-java">Car[] cars = {
+    new Car(&quot;Tesla&quot;),
+    new Car(&quot;BMW&quot;)
+};
+
+System.out.println(cars[1].getModel());</code></pre>
+<p>What is printed?</p>
+<ul>
+<li>A. Tesla</li>
+<li>B. BMW</li>
+<li>C. null</li>
+<li>D. Compilation Error</li>
+</ul>
+<blockquote>
+<p class="fragment"><strong>Answer:</strong> B. BMW</p>
+
+</blockquote>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>

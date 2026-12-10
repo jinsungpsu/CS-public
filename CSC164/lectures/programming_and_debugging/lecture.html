@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>01: Programming and Debugging in Review</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="intro_to_java/programming_and_debugging/lecture.md">
+  <meta name="jinbot-lecture-title" content="01: Programming and Debugging in Review">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Introduction to Java" data-topic="programming_and_debugging" data-title="01: Programming and Debugging in Review">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Introduction to Java</span><span class="separator">&rsaquo;</span><span id="lecture-title">01: Programming and Debugging in Review</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>01: Programming and Debugging in Review</h1>
+<div class="slide-footer">
+
+<p>Delaware Technical Community College</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Pseudocode and Stepwise Refinement</h1>
+<h2>Textbook Section 3.2.1</h2>
+<div class="slide-footer">
+
+<p><a href="https://math.hws.edu/javanotes/c3/s2.html" target="_blank" rel="noopener noreferrer">https://math.hws.edu/javanotes/c3/s2.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Programming in the Small</h1>
+<ul>
+<li>Basic elements: variables, assignment, input/output</li>
+<li>Use of subroutines and objects</li>
+<li>Control structures: while loops, if statements</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Stepwise Refinement</h1>
+<ul>
+<li>Start with a general task description</li>
+<li>Gradually add steps and details</li>
+<li>Refine into a complete algorithm</li>
+<li>Supports top-down design</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Using Pseudocode</h1>
+<ul>
+<li>Informal instructions resembling programming syntax</li>
+<li>Helps outline logic before coding</li>
+<li>Not strict on syntax, but must be clear</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Loop Design and Generalization</h1>
+<ul>
+<li>Identify repetitive tasks</li>
+<li>Use loops to reduce repetition</li>
+<li>Counting loops for fixed iterations</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Translating Algorithms into Code</h1>
+<ul>
+<li>Choose variable names and syntax</li>
+<li>Ensure complete specification of inputs and outputs</li>
+<li>Use braces and parentheses correctly in Java</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Complete Problem Specification</h1>
+<ul>
+<li>Define what the program should do</li>
+<li>Specify inputs, outputs, and computations</li>
+<li>Avoid ambiguity before coding</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Coding, Testing, Debugging</h1>
+<h2>Textbook Section 3.2.3</h2>
+<div class="slide-footer">
+
+<p><a href="https://math.hws.edu/javanotes/c3/s2.html" target="_blank" rel="noopener noreferrer">https://math.hws.edu/javanotes/c3/s2.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>From Algorithm to Code</h1>
+<ul>
+<li>Coding translates design into Java or another language</li>
+<li>Syntax errors are common and must be fixed</li>
+<li>Compiler messages may be misleading</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Basic Coding Guidelines</h1>
+<ul>
+<li>Understand syntax rules thoroughly</li>
+<li>Always match braces and indent code properly</li>
+<li>Use consistent naming conventions</li>
+<li>Fix errors in order of appearance</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Importance of Testing</h1>
+<ul>
+<li>Ensure program works for all reasonable inputs</li>
+<li>Test each stage of development</li>
+<li>Write extra code for testing if needed</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Debugging Techniques</h1>
+<ul>
+<li>Debugging finds semantic errors in behavior</li>
+<li>Read code step-by-step like a computer</li>
+<li>Use breakpoints and debuggers</li>
+<li>Insert print statements to trace execution</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Golden Rule of Debugging</h1>
+<ul>
+<li>If you're sure everything is right and it still doesn't work...</li>
+<li>Then something you're sure of is actually wrong</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>More on Java Programming and Review</h1>
+
+</section>
+<section>
+
+
+<h1>Blocks</h1>
+<ul>
+<li>What is a Code Block?
+<ul>
+<li>A code block is a group of statements that are treated as a single unit.</li>
+<li>In Java and many other languages, code blocks are enclosed in curly braces {}.</li>
+</ul></li>
+<li>Purpose of Code Blocks
+<ul>
+<li>Define the body of control structures like if, while, for, and methods.</li>
+<li>Help organize code logically and visually.</li>
+<li>Ensure that multiple statements are executed together.</li>
+</ul></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Indentation</h1>
+<ul>
+<li>Indentation refers to the spaces or tabs used at the beginning of lines of code.</li>
+<li>It helps organize code visually and logically.</li>
+<li>Most programming languages ignore indentation, but it is essential for readability.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>When to use comments</h1>
+<ul>
+<li>Comments are for humans (including yourself)</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Naming conventions</h1>
+<ul>
+<li>Descriptive/meaningful variable names</li>
+<li>start with lower case for variable names</li>
+<li>start with upper case for class names</li>
+<li>use camelCase for multiple words
+<ul>
+<li>For class names, variable names, function/method names</li>
+</ul></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Naming Conventions</h1>
+<h2>Specific identifier name rules in java</h2>
+<ul>
+<li>Consists of letters, digits, underscores, and dollar signs</li>
+<li>Must start with a letter, underscore, or dollar sign (cannot start with number)</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Constants</h1>
+<ul>
+<li>use keyword final</li>
+<li>use all upper case</li>
+<li>can’t use camelCase, since it’s all upper case, use under_score between words</li>
+<li>must be initialized with a value</li>
+</ul>
+<pre><code class="language-java">final int NUM_STUDENTS = 5;</code></pre>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>

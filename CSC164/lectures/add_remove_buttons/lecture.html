@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>03: Building a Functional Add/Remove Button System</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="event_driven_programming/add_remove_buttons/lecture.md">
+  <meta name="jinbot-lecture-title" content="03: Building a Functional Add/Remove Button System">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Event Driven Programming" data-topic="add_remove_buttons" data-title="03: Building a Functional Add/Remove Button System">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Event Driven Programming</span><span class="separator">&rsaquo;</span><span id="lecture-title">03: Building a Functional Add/Remove Button System</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>03: Building a Functional Add/Remove Button System</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Lay out a TextField, ListView, and buttons in Scene Builder</li>
+<li>Write event handlers that add, remove, and clear items in an ObservableList</li>
+<li>Validate input: empty text, missing selection, and duplicates</li>
+<li>Test the app and avoid common mistakes</li>
+<li>Extend the pattern with edit, move, and mark-complete features</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>The Real-World Pattern: A Simple Task Manager</h1>
+<p>This lesson puts together everything you've learned:</p>
+<ul>
+<li><strong>ListView</strong> + <strong>ObservableList</strong> (automatic UI sync)</li>
+<li><strong>TextField</strong> (capture user input)</li>
+<li><strong>Buttons</strong> (trigger events)</li>
+<li><strong>Event handlers</strong> (react to clicks)</li>
+</ul>
+<p>Result: A fully functional add/remove system.</p>
+
+</section>
+<section>
+
+
+<h1>Scene Builder Setup: The Visual Foundation</h1>
+<h3>Step 1: Create Your Layout</h3>
+<ol type="1">
+<li>Start with a <code>BorderPane</code></li>
+<li>In the <strong>top</strong> region, add an <code>HBox</code></li>
+<li>In the <strong>center</strong> region, add your <code>ListView</code></li>
+<li>In the <strong>bottom</strong> region, add another <code>HBox</code> for remove/clear buttons</li>
+</ol>
+<h3>Step 2: Add the Controls</h3>
+<p><strong>Top HBox:</strong></p>
+<ul>
+<li><code>TextField</code> (for user input) → <code>fx:id="inputField"</code></li>
+<li><code>Button</code> labeled "Add" → <code>fx:id="addButton"</code> → <code>On Action="onAddClick"</code></li>
+</ul>
+<p><strong>Center:</strong></p>
+<ul>
+<li><code>ListView&lt;String&gt;</code> → <code>fx:id="myListView"</code></li>
+</ul>
+<p><strong>Bottom HBox:</strong></p>
+<ul>
+<li><code>Button</code> labeled "Remove Selected" → <code>fx:id="removeButton"</code> → <code>On Action="onRemoveClick"</code></li>
+<li><code>Button</code> labeled "Clear All" → <code>fx:id="clearButton"</code> → <code>On Action="onClearClick"</code></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>The Complete Controller Code</h1>
+<pre><code class="language-java">import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class TaskManagerController implements Initializable {
+    private ObservableList&lt;String&gt; taskList;
+    
+    @FXML
+    private ListView&lt;String&gt; myListView;
+    
+    @FXML
+    private TextField inputField;
+    
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        // Step 1: Create the ObservableList
+        taskList = FXCollections.observableArrayList();
+        
+        // Step 2: Connect it to the ListView
+        myListView.setItems(taskList);
+    }
+    
+    @FXML
+    private void onAddClick() {
+        String task = inputField.getText().trim();
+        
+        // Validate: Don&#39;t add empty strings
+        if (!task.isEmpty()) {
+            taskList.add(task);        // ← Change the DATA
+            inputField.clear();        // Clear the input field
+        }
+    }
+    
+    @FXML
+    private void onRemoveClick() {
+        String selected = myListView.getSelectionModel().getSelectedItem();
+        
+        // Validate: Make sure something is selected
+        if (selected != null) {
+            taskList.remove(selected);  // ← Change the DATA
+        }
+    }
+    
+    @FXML
+    private void onClearClick() {
+        taskList.clear();  // ← Empty the entire list
+    }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Code Walkthrough: onAddClick()</h1>
+<pre><code class="language-java">@FXML
+private void onAddClick() {
+    String task = inputField.getText().trim();
+    
+    if (!task.isEmpty()) {
+        taskList.add(task);
+        inputField.clear();
+    }
+}</code></pre>
+<p><strong>Line 2:</strong> <code>getText()</code> pulls the string from the TextField<br />
+<strong>Line 2:</strong> <code>.trim()</code> removes leading/trailing whitespace</p>
+<p><strong>Line 4:</strong> Check if the string is empty (prevent adding blank items)</p>
+<p><strong>Line 5:</strong> <code>taskList.add()</code> — Add to the data list, NOT <code>myListView.getItems().add()</code><br />
+<strong>Line 6:</strong> Clear the TextField so users can type the next item</p>
+
+</section>
+<section>
+
+
+<h1>Code Walkthrough: onRemoveClick()</h1>
+<pre><code class="language-java">@FXML
+private void onRemoveClick() {
+    String selected = myListView.getSelectionModel().getSelectedItem();
+    
+    if (selected != null) {
+        taskList.remove(selected);
+    }
+}</code></pre>
+<p><strong>Line 2:</strong> Get the currently selected item<br />
+→ Returns <code>null</code> if nothing is selected</p>
+<p><strong>Line 4:</strong> Always check for <code>null</code> before removing<br />
+<strong>Line 5:</strong> Remove from the data list</p>
+
+</section>
+<section>
+
+
+<h1>Code Walkthrough: onClearClick()</h1>
+<pre><code class="language-java">@FXML
+private void onClearClick() {
+    taskList.clear();
+}</code></pre>
+<p><strong>One line:</strong> Removes everything from the list and the ListView simultaneously.</p>
+
+</section>
+<section>
+
+
+<h1>Edge Cases: What Could Go Wrong?</h1>
+<h2>Empty Input</h2>
+<p><strong>Problem:</strong> User clicks "Add" without typing anything.<br />
+<strong>Solution:</strong> Use <code>.trim()</code> and check <code>.isEmpty()</code> before adding.</p>
+<pre><code class="language-java">if (!task.isEmpty()) {
+    taskList.add(task);
+}</code></pre>
+
+</section>
+<section>
+
+
+<h2>No Selection on Remove</h2>
+<p><strong>Problem:</strong> User clicks "Remove" without selecting an item.<br />
+<strong>Solution:</strong> Check for <code>null</code> before removing.</p>
+<pre><code class="language-java">String selected = myListView.getSelectionModel().getSelectedItem();
+if (selected != null) {
+    taskList.remove(selected);
+}</code></pre>
+
+</section>
+<section>
+
+
+<h2>Duplicate Entries</h2>
+<p><strong>Problem:</strong> User adds the same task twice.<br />
+<strong>Decision:</strong> Do you allow duplicates?</p>
+<p><strong>Option A: Allow duplicates</strong> (current code)</p>
+<pre><code class="language-java">taskList.add(task);  // User can add &quot;Homework&quot; twice</code></pre>
+<p><strong>Option B: Prevent duplicates</strong></p>
+<pre><code class="language-java">if (!taskList.contains(task)) {
+    taskList.add(task);
+} else {
+    // Show an error message or just do nothing
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Testing Your System</h1>
+<h3>Basic Flow</h3>
+<ol type="1">
+<li>Type "Buy groceries" → Click "Add" → Should appear in ListView</li>
+<li>Type "Call Mom" → Click "Add" → Should appear below first item</li>
+<li>Click "Buy groceries" → Click "Remove" → Should disappear</li>
+<li>Click "Clear All" → Entire list should empty</li>
+</ol>
+<h3>Edge Case Testing</h3>
+<ol type="1">
+<li>Click "Add" without typing anything → Nothing should happen</li>
+<li>Click "Remove" without selecting → Nothing should happen (no crash!)</li>
+<li>Add the same item twice → Check if your design allows it</li>
+</ol>
+
+</section>
+<section>
+
+
+<h1>Common Mistakes to Avoid</h1>
+<h2>Mistake #1: Using <code>myListView.getItems().add()</code></h2>
+<pre><code class="language-java">// WRONG
+@FXML
+private void onAddClick() {
+    myListView.getItems().add(inputField.getText());
+}</code></pre>
+<p><strong>Why?</strong> The data list (<code>taskList</code>) is out of sync. If you refresh or reload, items disappear.</p>
+<pre><code class="language-java">// RIGHT
+@FXML
+private void onAddClick() {
+    taskList.add(inputField.getText()); 
+}</code></pre>
+
+</section>
+<section>
+
+
+<h2>Mistake #2: Forgetting to Check for Empty/Null</h2>
+<pre><code class="language-java">// WRONG
+@FXML
+private void onRemoveClick() {
+    taskList.remove(myListView.getSelectionModel().getSelectedItem());  // Crash if null!
+}</code></pre>
+<p><strong>Why?</strong> Null pointer exception if nothing is selected.</p>
+<pre><code class="language-java">// RIGHT
+@FXML
+private void onRemoveClick() {
+    String selected = myListView.getSelectionModel().getSelectedItem();
+    if (selected != null) {
+        taskList.remove(selected); 
+    }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h2>Mistake #3: Forgetting to Clear the Input Field</h2>
+<pre><code class="language-java">// WRONG
+@FXML
+private void onAddClick() {
+    taskList.add(inputField.getText());
+    // User has to manually delete their text!
+}</code></pre>
+<p><strong>Why?</strong> Poor UX. The user expects the field to clear after they submit.</p>
+<pre><code class="language-java">// RIGHT
+@FXML
+private void onAddClick() {
+    taskList.add(inputField.getText());
+    inputField.clear(); 
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Extending the Pattern</h1>
+<p>Once you master add/remove, you can extend this:</p>
+<h3>Edit Functionality</h3>
+<pre><code class="language-java">@FXML
+private void onEditClick() {
+    String selected = myListView.getSelectionModel().getSelectedItem();
+    if (selected != null) {
+        int index = taskList.indexOf(selected);
+        taskList.set(index, inputField.getText());  // Replace item
+        inputField.clear();
+    }
+}</code></pre>
+<h3>Move Up/Down</h3>
+<pre><code class="language-java">@FXML
+private void onMoveUp() {
+    int selectedIndex = myListView.getSelectionModel().getSelectedIndex();
+    if (selectedIndex &gt; 0) {
+        String item = taskList.get(selectedIndex);
+        taskList.remove(selectedIndex);
+        taskList.add(selectedIndex - 1, item);
+    }
+}</code></pre>
+<h3>Mark Complete</h3>
+<pre><code class="language-java">@FXML
+private void onMarkComplete() {
+    String selected = myListView.getSelectionModel().getSelectedItem();
+    if (selected != null) {
+        taskList.set(taskList.indexOf(selected), selected + &quot; ✓&quot;);
+    }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ol type="1">
+<li><strong>Scene Builder wires the UI</strong> → TextField, ListView, Buttons</li>
+<li><strong>Controller creates the data list</strong> → <code>initialize()</code> sets up the ObservableList</li>
+<li><strong>Event handlers modify the data</strong> → Always change <code>taskList</code>, not <code>myListView</code></li>
+<li><strong>Validation prevents crashes</strong> → Check for empty strings and null selections</li>
+<li><strong>The UI stays in sync</strong> → Because ObservableList broadcasts changes</li>
+</ol>
+<p>This pattern is the <strong>foundation for any data-entry application</strong> you'll build.</p>
+
+</section>
+<section>
+
+
+
+
+<ul>
+<li><a href="https://docs.oracle.com/javase/8/javafx/api/javafx/collections/FXCollections.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/javafx/api/javafx/collections/FXCollections.html</a></li>
+<li><a href="https://docs.oracle.com/javase/8/javafx/api/javafx/scene/control/ListView.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/javafx/api/javafx/scene/control/ListView.html</a></li>
+<li><a href="https://docs.oracle.com/javase/8/javafx/api/javafx/scene/control/TextField.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/javafx/api/javafx/scene/control/TextField.html</a></li>
+</ul>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>

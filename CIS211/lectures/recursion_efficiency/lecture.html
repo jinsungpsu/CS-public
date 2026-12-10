@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>02: Recursion Efficiency and Applications</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CIS211">
+  <meta name="jinbot-lecture-source" content="recursion/recursion_efficiency/lecture.md">
+  <meta name="jinbot-lecture-title" content="02: Recursion Efficiency and Applications">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CIS211" data-course-title="Data Structures" data-module="Recursion" data-topic="recursion_efficiency" data-title="02: Recursion Efficiency and Applications">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CIS211</span><span class="separator">&rsaquo;</span><span id="module-name">Recursion</span><span class="separator">&rsaquo;</span><span id="lecture-title">02: Recursion Efficiency and Applications</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>02: Recursion Efficiency and Applications</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Analyze time and stack space</li>
+<li>Compare recursion with iteration</li>
+<li>Explore recursive searches and data structure processing</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Efficiency Implications</h1>
+<ul>
+<li>Time Complexity</li>
+<li>Space Complexity</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Time Complexity</h1>
+<ul>
+<li>O(n)</li>
+<li>Same as iterative version</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>The “Problem”</h1>
+<p><img src="images/recursive-call-stack.png" alt="Recursive countdown calls in the debugger" /></p>
+
+</section>
+<section>
+
+
+<h1>Space complexity</h1>
+<ul>
+<li>O(n)</li>
+<li>Requires extra stack space</li>
+<li>Iterative version is O(1)</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Recursion VS Iteration</h1>
+<table>
+<thead>
+<tr>
+<th>Recursion</th>
+<th>Iteration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ends with base case</td>
+<td>Ends when condition fails</td>
+</tr>
+<tr>
+<td>Uses functions</td>
+<td>Uses loops</td>
+</tr>
+<tr>
+<td>Extra stack memory</td>
+<td>No extra stack memory</td>
+</tr>
+<tr>
+<td>Smaller code size</td>
+<td>Larger code size</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Some more simple problems</h1>
+<ul>
+<li>Count up</li>
+<li>Binary Search</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>In our context: data structures</h1>
+<ul>
+<li>Iterate through an array</li>
+<li>Iterate through a linked list</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Challenge</h1>
+<p>Head vs tail recursion</p>
+<div class="slide-footer">
+
+<p><a href="https://dev.to/soorya54/head-recursion-vs-tail-recursion-22o3" target="_blank" rel="noopener noreferrer">https://dev.to/soorya54/head-recursion-vs-tail-recursion-22o3</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Time and space costs depend on the calls made and maximum call depth</li>
+<li>The countdown and factorial examples use linear time and stack space</li>
+<li>Iteration can avoid the extra recursive call stack in these examples</li>
+<li>Recursive structure is useful when processing naturally recursive data</li>
+</ul>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>

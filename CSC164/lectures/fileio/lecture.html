@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>01: File Input and Exceptions</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="file_io_and_exceptions/fileio/lecture.md">
+  <meta name="jinbot-lecture-title" content="01: File Input and Exceptions">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Input/Output and Exceptions" data-topic="fileio" data-title="01: File Input and Exceptions">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Input/Output and Exceptions</span><span class="separator">&rsaquo;</span><span id="lecture-title">01: File Input and Exceptions</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>01: File Input and Exceptions</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Use Scanner to read data from a file</li>
+<li>Distinguish relative and absolute file paths</li>
+<li>Recognize checked and unchecked exceptions</li>
+<li>Handle failures with throws or try-catch</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>This is ALL OOP</h1>
+<ul>
+<li>Without understanding OOP, all we can hope for is to memorize/google things every time.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Scanner class</h1>
+<ul>
+<li><code>Scanner input = new Scanner(System.in);</code></li>
+<li>Scanner → class</li>
+<li>input → reference variable</li>
+<li>Scanner() → constructor</li>
+<li>System.in → argument for overloaded constructor</li>
+<li>Standard input</li>
+<li>Instance methods:
+<ul>
+<li><code>nextInt()</code></li>
+<li><code>next()</code></li>
+<li><code>nextLine()</code></li>
+<li><code>nextBoolean()</code></li>
+<li><code>nextFloat()</code></li>
+<li><code>nextDouble()</code></li>
+<li><code>next().charAt(0)</code></li>
+</ul></li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/System.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/lang/System.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Different constructor</h1>
+<pre><code class="language-java">Scanner fileInput = new Scanner(new File(&quot;myfile.txt&quot;));
+
+File myFile = new File(&quot;myfile.txt&quot;);
+Scanner fileInput = new Scanner(myFile);</code></pre>
+<pre><code class="language-java">import java.io.File;
+import java.util.Scanner;</code></pre>
+
+</section>
+<section>
+
+
+<h1>Understanding Relative vs Absolute Paths</h1>
+<h2>Absolute Path</h2>
+<pre><code class="language-java">File file = new File(&quot;C:\\Users\\John\\Documents\\data.txt&quot;);
+Scanner sc = new Scanner(file);</code></pre>
+<h2>Relative Path</h2>
+<pre><code class="language-java">File file = new File(&quot;resources/data.txt&quot;);
+Scanner sc = new Scanner(file);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Absolute vs Relative Path</h1>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Absolute Path</th>
+<th>Relative Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Portability</td>
+<td>❌ Hard to move across systems</td>
+<td>✅ Works across environments</td>
+</tr>
+<tr>
+<td>Readability</td>
+<td>❌ Long and cluttered</td>
+<td>✅ Clean and concise</td>
+</tr>
+<tr>
+<td>Usage Example</td>
+<td>Requires full OS-based path</td>
+<td>Relative to project folder</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Best Practice</h1>
+<p>Use relative paths in projects to avoid hardcoding system-specific locations.</p>
+<p>Java IDEs like IntelliJ usually treat the root folder as the working directory.</p>
+
+</section>
+<section>
+
+
+<h1>Example Using Scanner</h1>
+<pre><code class="language-java">File myFile = new File(&quot;sample.txt&quot;);
+Scanner fileInput = new Scanner(myFile);
+String name = fileInput.nextLine();
+int age = fileInput.nextInt();
+double gpa = fileInput.nextDouble();
+System.out.println(name + &quot;\n&quot; + age + &quot;\n&quot; + gpa);</code></pre>
+<p><img src="images/sample-input-file.png" alt="Sample input file" /></p>
+
+</section>
+<section>
+
+
+<h1>That won't work, though…</h1>
+<p><img src="images/file-not-found-error.png" alt="Compilation error" /></p>
+
+</section>
+<section>
+
+
+<h1>The fix</h1>
+<p><img src="images/file-exception-fix.png" alt="Exception handling fix" /></p>
+
+</section>
+<section>
+
+
+<h1>Exceptions</h1>
+
+</section>
+<section>
+
+
+<h1>What is an exception?</h1>
+<p>An exception is an event that occurs during the execution of a program that disrupts the normal flow of instructions.</p>
+
+</section>
+<section>
+
+
+<h1>We've already seen exceptions</h1>
+<pre><code class="language-java">int ar[] = {1,2,3,4,5};
+for (int i = 0; i &lt;= ar.length; i++)
+    System.out.println(ar[i]);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Checked vs Unchecked Exceptions</h1>
+<p><img src="images/checked-unchecked-exception-hierarchy.png" alt="Checked and unchecked exception hierarchy" /></p>
+
+</section>
+<section>
+
+
+<h1>Checked exceptions</h1>
+<ul>
+<li>Use <code>throws</code></li>
+<li>Or use a <code>try-catch</code> block</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Option 1</h1>
+<pre><code class="language-java">public static void main(String[] args) throws IOException</code></pre>
+<ul>
+<li>Whoever calls this method must handle the exception.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Option 2</h1>
+<pre><code class="language-java">try {
+    Scanner fileInput = new Scanner(myFile);
+} catch (FileNotFoundException e) {
+    // do something
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Try and catch</h1>
+<ul>
+<li><code>try</code> defines code to test for errors.</li>
+<li><code>catch</code> defines code to execute if an error occurs.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>In practice</h1>
+<ul>
+<li>The catch block should allow the program to continue safely or exit gracefully.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Multiple Catch Blocks</h1>
+<pre><code class="language-java">try {
+    // risky code
+} catch (IOException e) {
+    // handles IOException
+} catch (ArithmeticException e) {
+    // handles ArithmeticException
+} catch (Exception e) {
+    // handles any other exceptions
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Throwable superclass</h1>
+<ul>
+<li>The <code>Throwable</code> class is the superclass of all errors and exceptions in Java.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Throwable.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/lang/Throwable.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Best Practice</h1>
+<ul>
+<li>Place the most general exception (<code>Exception</code>) at the end.</li>
+<li>General catches can hide useful information.</li>
+</ul>
+<p><img src="images/generic-error-dialog.png" alt="Generic error dialog" /></p>
+
+</section>
+<section>
+
+
+<h1>Other Exceptions</h1>
+<ul>
+<li>NumberFormatException</li>
+<li>InputMismatchException</li>
+<li>Many more</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://www.w3schools.com/java/java_try_catch.asp" target="_blank" rel="noopener noreferrer">https://www.w3schools.com/java/java_try_catch.asp</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Scanner can read a File through an overloaded constructor</li>
+<li>Relative paths are resolved from the working directory</li>
+<li>Checked exceptions must be caught or declared</li>
+<li>Try-catch blocks provide a place to respond to failures</li>
+<li>Place specific catch clauses before more general ones</li>
+</ul>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>

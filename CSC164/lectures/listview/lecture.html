@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>02: ListView and Observable Lists: The Complete Guide</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="event_driven_programming/listview/lecture.md">
+  <meta name="jinbot-lecture-title" content="02: ListView and Observable Lists: The Complete Guide">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../assets/lecture/deck.css?v=79307145a6">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Event Driven Programming" data-topic="listview" data-title="02: ListView and Observable Lists: The Complete Guide">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Event Driven Programming</span><span class="separator">&rsaquo;</span><span id="lecture-title">02: ListView and Observable Lists: The Complete Guide</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <button id="printBtn" type="button" title="Print slides" aria-label="Print slides"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></button>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<section>
+<h1>02: ListView and Observable Lists: The Complete Guide</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Explain why a standard <code>ArrayList</code> can't update a <code>ListView</code> (the "Megaphone" analogy)</li>
+<li>Connect an <code>ObservableList</code> to a <code>ListView</code> with the 3-step formula: declare, instantiate, bind</li>
+<li>Add, remove, clear, and select items by changing the data list, not the UI control</li>
+<li>Recognize and fix common mistakes: the Ghost List, the Broken Chain, and bypassing the data list</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>The Big Picture: What Are We Solving?</h1>
+<pre><code>Console App (Comfortable):        JavaFX App (New Way):
+Scanner waits for input    →      Button waits to be clicked
+Your code &quot;pulls&quot; data     →      Event-driven code &quot;reacts&quot;</code></pre>
+<p><strong>Today's Challenge:</strong> When data changes in your program, how does the ListView know to redraw itself?</p>
+
+</section>
+<section>
+
+
+<h1>The Core Analogy: "The Megaphone"</h1>
+<h2>The Problem</h2>
+<p>A standard <code>ArrayList</code> is <strong>silent</strong>:</p>
+<ul>
+<li>You add an item to your ArrayList</li>
+<li>The ListView has NO IDEA anything happened</li>
+<li>The screen stays frozen</li>
+</ul>
+<pre><code class="language-java">ArrayList&lt;String&gt; myList = new ArrayList&lt;&gt;();
+myList.add(&quot;Hello&quot;);  // ← ListView never heard this!</code></pre>
+<h2>The Solution</h2>
+<p>An <code>ObservableList</code> is just an <code>ArrayList</code> with a <strong>built-in megaphone</strong>:</p>
+<ul>
+<li>You add an item: <code>dataList.add("Hello")</code></li>
+<li>The ObservableList broadcasts: <em>"HEY LISTVIEW, I CHANGED! REDRAW YOURSELF!"</em></li>
+<li>The ListView immediately updates on screen</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>The 3-Step Code Formula</h1>
+<h3>Golden Rule: "Change the Data List, NOT the UI Control"</h3>
+<p><strong>You will NEVER do:</strong> <code>myListView.getItems().add(...)</code></p>
+<p><strong>You will ALWAYS do:</strong> <code>dataList.add(...)</code></p>
+
+</section>
+<section>
+
+
+<h2>Step 1: Declare at the Class Level</h2>
+<pre><code class="language-java">public class MyController implements Initializable {
+    private ObservableList&lt;String&gt; dataList;
+    
+    @FXML
+    private ListView&lt;String&gt; myListView;
+    
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        // Steps 2 &amp; 3 go here
+    }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h2>Step 2: Instantiate in initialize()</h2>
+<pre><code class="language-java">@Override
+public void initialize(URL url, ResourceBundle rb) {
+    // Create the ObservableList (give it the megaphone!)
+    dataList = FXCollections.observableArrayList();
+    
+    // Steps 3 goes here
+}</code></pre>
+<blockquote>
+<p><strong>Why inside <code>initialize()</code>?</strong> The JavaFX Controller needs time to wire up all the <code>@FXML</code> fields. Do this setup here.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h2>Step 3: Bind to the ListView</h2>
+<pre><code class="language-java">@Override
+public void initialize(URL url, ResourceBundle rb) {
+    dataList = FXCollections.observableArrayList();
+    
+    // Connect the megaphone to the ListView
+    myListView.setItems(dataList);
+}</code></pre>
+<p><strong>That's it.</strong> Now every time you change <code>dataList</code>, the ListView automatically updates.</p>
+
+</section>
+<section>
+
+
+<h1>Working with ObservableList: Core Operations</h1>
+<h2>Adding Items</h2>
+<pre><code class="language-java">dataList.add(&quot;Item 1&quot;);
+dataList.add(&quot;Item 2&quot;);
+dataList.addAll(&quot;Item 3&quot;, &quot;Item 4&quot;);</code></pre>
+<p>→ ListView updates instantly. No extra code needed.</p>
+
+</section>
+<section>
+
+
+<h2>Removing Items</h2>
+<p><strong>Remove by index:</strong></p>
+<pre><code class="language-java">dataList.remove(0);        // Remove first item
+dataList.remove(2);        // Remove item at position 2</code></pre>
+<p><strong>Remove a specific object:</strong></p>
+<pre><code class="language-java">dataList.remove(&quot;Item 1&quot;); // Remove the string &quot;Item 1&quot;</code></pre>
+<p><strong>Remove a range:</strong></p>
+<pre><code class="language-java">dataList.remove(0, 2);     // Remove positions 0–1 (2 items)</code></pre>
+<p><strong>Clear everything:</strong></p>
+<pre><code class="language-java">dataList.clear();          // Wipe the list clean</code></pre>
+
+</section>
+<section>
+
+
+<h2>Getting the Selected Item</h2>
+<pre><code class="language-java">String selectedItem = myListView.getSelectionModel().getSelectedItem();
+if (selectedItem != null) {
+    System.out.println(&quot;User clicked: &quot; + selectedItem);
+}</code></pre>
+<blockquote>
+<p>Always check for <code>null</code>—the user might not have selected anything.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>The "Gotcha" Troubleshooting Guide</h1>
+<h2>Gotcha #1: The Ghost List (NullPointerException)</h2>
+<h3>What Goes Wrong</h3>
+<pre><code class="language-java">@Override
+public void initialize(URL url, ResourceBundle rb) {
+    // FORGOT THIS LINE:
+    // dataList = FXCollections.observableArrayList();
+    
+    myListView.setItems(dataList);  // dataList is null!
+}
+
+@FXML
+private void onAddClick() {
+    dataList.add(&quot;Item&quot;);  // ← CRASH! NullPointerException
+}</code></pre>
+<h3>The Fix</h3>
+<p>Never forget to instantiate:</p>
+<pre><code class="language-java">@Override
+public void initialize(URL url, ResourceBundle rb) {
+    dataList = FXCollections.observableArrayList();  // CREATE IT
+    myListView.setItems(dataList);
+}</code></pre>
+
+</section>
+<section>
+
+
+<h2>Gotcha #2: Breaking the Chain</h2>
+<h3>What Goes Wrong</h3>
+<pre><code class="language-java">@Override
+public void initialize(URL url, ResourceBundle rb) {
+    myListView.setItems(dataList);  // Set dataList
+}
+
+@FXML
+private void onAddClick() {
+    dataList = FXCollections.observableArrayList();  // RE-CREATE IT
+    dataList.add(&quot;Item&quot;);  // UI never updates!
+}</code></pre>
+<p><strong>Why?</strong> You're creating a NEW ObservableList that the ListView is NOT connected to. The old connection is broken.</p>
+<h3>The Fix</h3>
+<p>Create the ObservableList ONCE in <code>initialize()</code>. Never re-instantiate it:</p>
+<pre><code class="language-java">@Override
+public void initialize(URL url, ResourceBundle rb) {
+    dataList = FXCollections.observableArrayList();  // CREATE ONCE
+    myListView.setItems(dataList);                   // CONNECT ONCE
+}
+
+@FXML
+private void onAddClick() {
+    dataList.add(&quot;Item&quot;);  // Just modify it
+}</code></pre>
+
+</section>
+<section>
+
+
+<h2>Gotcha #3: Forgetting to Change the Data (Not the UI)</h2>
+<h3>What Goes Wrong</h3>
+<pre><code class="language-java">@FXML
+private void onAddClick() {
+    // RONG! You&#39;re bypassing the ObservableList
+    myListView.getItems().add(inputField.getText());
+}</code></pre>
+<h3>Why It's Wrong</h3>
+<ul>
+<li>The UI updates, but <code>dataList</code> is out of sync</li>
+<li>If you later refresh or reload, the item disappears</li>
+<li>You're not using the "megaphone" at all</li>
+</ul>
+<h3>The Fix</h3>
+<p>ALWAYS change the ObservableList:</p>
+<pre><code class="language-java">@FXML
+private void onAddClick() {
+    // CORRECT! Change the data, not the UI
+    dataList.add(inputField.getText());
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Quick Reference: ObservableList vs ArrayList</h1>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>ArrayList</th>
+<th>ObservableList</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stores data</strong></td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Notifies UI</strong></td>
+<td>No</td>
+<td>YES (Megaphone!)</td>
+</tr>
+<tr>
+<td><strong>Generic types</strong></td>
+<td><code>&lt;String&gt;</code></td>
+<td><code>&lt;String&gt;</code></td>
+</tr>
+<tr>
+<td><strong>add/remove/clear</strong></td>
+<td>Same methods</td>
+<td>Same methods</td>
+</tr>
+<tr>
+<td><strong>Created with</strong></td>
+<td><code>new ArrayList&lt;&gt;()</code></td>
+<td><code>FXCollections.observableArrayList()</code></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ol type="1">
+<li><strong>ObservableList</strong> = ArrayList + Megaphone (notifies UI of changes)</li>
+<li><strong>The 3-Step Formula:</strong>
+<ul>
+<li>Declare at class level</li>
+<li>Instantiate in <code>initialize()</code></li>
+<li>Bind to ListView with <code>setItems()</code></li>
+</ul></li>
+<li><strong>The Golden Rule:</strong> Change the data list, not the UI control</li>
+<li><strong>Common Mistakes:</strong>
+<ul>
+<li>Forgetting to instantiate → NullPointerException</li>
+<li>Re-instantiating in methods → Breaking the connection</li>
+<li>Using <code>myListView.getItems().add()</code> → UI gets out of sync</li>
+</ul></li>
+</ol>
+<p><strong>Result:</strong> Your ListView stays synchronized with your data automatically. The megaphone handles it.</p>
+
+</section>
+<section>
+
+
+
+
+<ul>
+<li><a href="https://jenkov.com/tutorials/javafx/listview.html" target="_blank" rel="noopener noreferrer">https://jenkov.com/tutorials/javafx/listview.html</a></li>
+<li><a href="https://docs.oracle.com/javase/8/javafx/api/javafx/collections/FXCollections.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/javafx/api/javafx/collections/FXCollections.html</a></li>
+<li><a href="https://docs.oracle.com/javase/8/javafx/api/javafx/collections/ObservableList.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/javafx/api/javafx/collections/ObservableList.html</a></li>
+</ul>
+
+</section>
+<section class="center lecture-ending" data-lecture-ending>
+<h2>Return to lectures</h2>
+<p><a href="../../index.html">All lectures</a></p>
+</section>
+    </div>
+  </div>
+  <script src="../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../assets/lecture/deck.js?v=79307145a6"></script>
+</body>
+</html>
