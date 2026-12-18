@@ -1,0 +1,2144 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>Hash Table Implementation of the Dictionary/Map ADT</title>
+<link rel="stylesheet" href="../../assets/lecture/reading.css">
+<body class="module-reader">
+<header class="reader-header">
+<nav aria-label="Module navigation"><a href="../index.html">All lectures</a>
+<a href="06_doubly_linked_deque.html">Previous module</a>
+<a href="08_recursion.html">Next module</a></nav>
+<h1>Hash Table Implementation of the Dictionary/Map ADT</h1><p>CIS211</p>
+<details><summary>Jump to lecture</summary><ul>
+<li><a href="#07_01_module_overview">Hash Table Implementation of the Dictionary/Map ADT</a></li>
+<li><a href="#07_02_dictionary_map_adt">01: Dictionary and Map ADTs</a></li>
+<li><a href="#07_03_hash_tables_functions">02: Hash Tables and Hash Functions</a></li>
+<li><a href="#07_04_closed_hashing">03: Closed Hashing and Probing</a></li>
+<li><a href="#07_05_open_hashing">04: Open Hashing and Separate Chaining</a></li>
+<li><a href="#07_06_hashing_implementation_review">05: Hash Table Implementation and ADT Review</a></li>
+<li><a href="#07_07_java_maps_sets">06: Java Maps and Sets</a></li>
+</ul></details></header>
+<main><article id="07_01_module_overview">
+<header><h2>Hash Table Implementation of the Dictionary/Map ADT</h2><a href="../lectures/07_01_module_overview/lecture.html">View slides</a> · <a href="../lectures/07_01_module_overview/print.html">Print handout</a></header>
+<section>
+<h1>Hash Table Implementation of the Dictionary/Map ADT</h1>
+
+</section>
+<section>
+
+
+<h1>Module Overview</h1>
+<ol type="1">
+<li>Dictionary and Map ADTs: keys, values, operations, and storage options.</li>
+<li>Hash Tables and Hash Functions: mapping keys to array locations.</li>
+<li>Closed Hashing and Probing: collisions and storage within a table.</li>
+<li>Open Hashing and Separate Chaining: linked entries, load factor, and rehashing.</li>
+<li>Hash Table Implementation and ADT Review: implementation sketches and iteration.</li>
+<li>Java Maps and Sets: applying the ADTs with java.util library classes.</li>
+</ol>
+
+</section>
+<section>
+
+
+<h1>Module Summary</h1>
+<ul>
+<li>Describe dictionary behavior independently of its implementation.</li>
+<li>Explain hashing and compare collision-resolution strategies.</li>
+<li>Relate load factor and resizing to operation costs.</li>
+<li>Apply Java Map and Set interfaces to key-value data.</li>
+</ul>
+
+</section>
+</article>
+<article id="07_02_dictionary_map_adt">
+<header><h2>01: Dictionary and Map ADTs</h2><a href="../lectures/07_02_dictionary_map_adt/lecture.html">View slides</a> · <a href="../lectures/07_02_dictionary_map_adt/print.html">Print handout</a></header>
+<section>
+<h1>01: Dictionary and Map ADTs</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Identify keys, values, and entries.</li>
+<li>Describe dictionary operations and unique-key behavior.</li>
+<li>Compare array and linked-node implementation options.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Dictionary/Map ADT</h1>
+<ul>
+<li>A dictionary associates a <strong>key</strong> with a <strong>value</strong>.</li>
+<li>A key lets us look up its associated value.</li>
+<li>One key-value pair is called an <strong>entry</strong>.</li>
+<li>In this lecture, dictionary and map describe the same ADT.</li>
+</ul>
+<p>Example: student ID -&gt; student record</p>
+
+</section>
+<section>
+
+
+<h1>What is it?</h1>
+<p><span class="image-options" style="background-color: #ffffff; margin-left: auto; margin-right: auto;"><img src="../lectures/07_02_dictionary_map_adt/images/dictionary-phone-book-key-value-pairs.png" alt="Dictionary mapping names to phone numbers" /></span></p>
+<ul>
+<li>Key: a person's name; value: a phone number.</li>
+<li>A printed dictionary uses words as keys and definitions as values.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>A Familiar Dictionary</h1>
+<p><span class="image-options image-sized" style="width: 30%; margin-left: auto; margin-right: auto;"><img src="../lectures/07_02_dictionary_map_adt/images/dictionary-definition-photo.jpg" alt="Printed dictionary definitions" /></span></p>
+<p>Look up a word to retrieve its definition.</p>
+<p>The key tells us <strong>what to find</strong>; the implementation determines <strong>how to find it</strong>.</p>
+
+</section>
+<section>
+
+
+<h1>Access by Key, Rather Than Position</h1>
+<ul>
+<li>A list uses a position: "Give me the item at index 3."</li>
+<li>A dictionary uses a key: "Give me the student with ID 700000001."</li>
+<li>Keys do not need to be consecutive integers.</li>
+<li>The dictionary ADT does not require a particular iteration order.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>ADT vs. Storage Structure</h1>
+<ul>
+<li>Linear structures organize elements in a sequence.</li>
+<li>A dictionary describes associations between keys and values.</li>
+<li>Its implementation may still store entries in an array or linked list.</li>
+<li>Calling dictionaries "non-linear" does not tell us how entries are physically stored.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Dictionary ADT Overview</h1>
+<p>Data:</p>
+<ul>
+<li>Entries containing a key and a value</li>
+<li>Unique keys; values may repeat</li>
+</ul>
+<p>Core operations:</p>
+<ul>
+<li>Insert or update an association</li>
+<li>Remove an association by key</li>
+<li>Search for a value by key</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Operations + Parameters</h1>
+<table>
+<thead>
+<tr>
+<th>Abstract operation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>insert(key, value)</td>
+<td>Associate a value with a key</td>
+</tr>
+<tr>
+<td>remove(key)</td>
+<td>Remove the entry for that key</td>
+</tr>
+<tr>
+<td>search(key)</td>
+<td>Retrieve the value for that key</td>
+</tr>
+</tbody>
+</table>
+<p>The ADT contract must define what happens for an existing key or a missing key.</p>
+<p>We will define insert as adding a new key or updating the value for an existing key.</p>
+
+</section>
+<section>
+
+
+<h1>How Could This Be Implemented?</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<ul>
+<li class="fragment" data-fragment-index="0">Arrays</li>
+<li class="fragment" data-fragment-index="1">Linked Nodes</li>
+</ul>
+</div>
+<div class="col">
+
+<div class="fragment" data-fragment-index="2" data-markdown>
+
+<ul>
+<li>An array of key-value entries</li>
+<li>A linked list whose nodes each contain a key and a value</li>
+</ul>
+</div>
+
+</div>
+</div>
+
+<div class="fragment" data-fragment-index="3" data-markdown>
+Or... variations using circular arrays, singly linked lists, or doubly linked lists
+Starting point: search through entries and compare their keys.
+
+<blockquote>
+<p>Question: Does using an array automatically make lookup by key O(1)?</p>
+</blockquote>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Discussion/Demo of Array Implementation</h1>
+<p>Assume an unsorted array of entries with unique keys.</p>
+<ul>
+<li>Search: scan keys until a match is found ? O(n) worst case.</li>
+<li>Insert/update: check for an existing key before appending ? O(n).</li>
+<li>Remove: find the key, then fill the gap or shift entries ? O(n).</li>
+<li>Space: allocated capacity may exceed the number of entries.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Discussion/Demo of Linked List Implementation</h1>
+<p>Assume an unsorted singly linked list of entries with unique keys.</p>
+<ul>
+<li>Search: traverse nodes and compare keys ? O(n) worst case.</li>
+<li>Insert/update: finding an existing key takes O(n); adding at the head takes O(1).</li>
+<li>Remove: locating the node and its predecessor takes O(n); unlinking takes O(1).</li>
+<li>Space: each node stores an entry and a link; no unused array slots.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Let's Try to Improve It!</h1>
+<h2>Use an Associative Array</h2>
+<ul>
+<li>As we have done before, let's try to improve the common operations' efficiencies</li>
+<li>Is it possible to move from O(n) to O(1)?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Associative Array</h1>
+<ul>
+<li>In a regular array, an integer index identifies a position.</li>
+<li>An associative array uses a key to identify a value.</li>
+<li>"Associative array" is another name for a dictionary/map.</li>
+<li>The name does not require an array-based implementation.</li>
+</ul>
+<p>Arrays use integer positions; dictionaries expose operations that accept keys.</p>
+
+</section>
+<section>
+
+
+<h1>DTCC Student Information System</h1>
+<p>A direct-address array could use student IDs as indices:</p>
+<pre><code class="language-java">// Conceptual example: studentNames is a String[].
+studentNames[700000000] = &quot;John Smith&quot;;
+studentNames[700000001] = &quot;Jane Doe&quot;;</code></pre>
+<ul>
+<li>These indices require at least 700,000,002 array slots.</li>
+<li>A map lets us store entries for the IDs that are present.</li>
+</ul>
+<blockquote>
+<p><em><strong>Indexed access is O(1)</strong></em>, but most slots might be unused.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Dictionary Implementations</h1>
+<p>The same operations can be supported by different storage structures.</p>
+<table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th>Finding a key</th>
+<th>Storage consideration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsorted array</td>
+<td>Scan entries</td>
+<td>Capacity and resizing</td>
+</tr>
+<tr>
+<td>Unsorted linked list</td>
+<td>Traverse nodes</td>
+<td>Links stored with each node</td>
+</tr>
+<tr>
+<td>Hash table</td>
+<td>Use a hash function</td>
+<td>Collisions and unused capacity</td>
+</tr>
+</tbody>
+</table>
+<p>Next lecture: what is a hash table and how can a hash table improve average lookup time?</p>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>A dictionary associates unique keys with values; values may repeat.</li>
+<li>Core operations insert/update, remove, and search by key.</li>
+<li>Arrays and linked lists can implement dictionaries, but key lookup may require a scan.</li>
+</ul>
+
+</section>
+</article>
+<article id="07_03_hash_tables_functions">
+<header><h2>02: Hash Tables and Hash Functions</h2><a href="../lectures/07_03_hash_tables_functions/lecture.html">View slides</a> · <a href="../lectures/07_03_hash_tables_functions/print.html">Print handout</a></header>
+<section>
+<h1>02: Hash Tables and Hash Functions</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Explain how a hash table stores dictionary entries.</li>
+<li>Distinguish a key, a hash code, and an array index.</li>
+<li>Apply Java's equals() and hashCode() contract.</li>
+<li>Evaluate simple hash functions and calculate example indices.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>From Dictionary ADT to Hash Table</h1>
+<ul>
+<li>A dictionary defines operations on key-value pairs.</li>
+<li>A hash table is one implementation of that ADT.</li>
+</ul>
+<blockquote>
+<p>Goal: find an entry without scanning every stored key.</p>
+</blockquote>
+<p>Recall: lookup in an unsorted array or linked list takes O(n) in the worst case.</p>
+
+</section>
+<section>
+
+
+<h1>Hash Tables</h1>
+<ul>
+<li>Use an array as the underlying storage.</li>
+<li>Compute a starting location from the key.</li>
+<li>Store both the key and value so we can check for a matching key.</li>
+</ul>
+<blockquote>
+<p>Use a hash function and an index calculation to select that location.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Hash Function as a Black Box</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><span class="image-options image-sized" style="width: 50%; margin-left: auto; margin-right: auto;"><img src="../lectures/07_03_hash_tables_functions/images/hash-function-black-box-apple-integer.png" alt="Key: Apple enters a black box labeled Hash Function and produces Integer: 10" /></span></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A hash function takes a <strong>key</strong> as input and produces an <strong>integer</strong>.</li>
+<li>That integer helps us choose where to store the key-value entry in an array.</li>
+<li>To find the entry later, start with the key and repeat the calculation.</li>
+<li>The black box hides the steps for now; this example maps Apple to 10.</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>From a Key to an Array Location</h1>
+<p><span class="image-options image-sized" style="width: 50%; margin-left: auto; margin-right: auto;"><img src="../lectures/07_03_hash_tables_functions/images/hash-function-key-to-index-mapping.png" alt="Hash function mapping name keys to storage indices" /></span></p>
+<ul>
+<li>The key determines a starting location for its entry.</li>
+<li>A table with 11 slots has valid indices from 0 through 10.</li>
+<li>Our simplified black box includes the calculation needed to produce a valid index.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Hash Functions</h1>
+<p>A good hash function combines two goals:</p>
+<ul>
+<li>The same key must lead us back to the same starting location.</li>
+<li>Different keys should spread across the available locations.</li>
+</ul>
+<p>The first goal supports correctness; the second supports efficiency.</p>
+
+</section>
+<section>
+
+
+<h1>Guidelines for Hash Functions</h1>
+<ul>
+<li><strong>Consistent:</strong> the same unchanged key produces the same result.</li>
+<li><strong>Fast:</strong> the calculation should be inexpensive to repeat.</li>
+<li><strong>Well distributed:</strong> expected keys should spread across the table.</li>
+<li><strong>Based on key equality:</strong> equal keys must produce equal hash codes.</li>
+</ul>
+<p>Use stable key information so we can repeat the calculation during lookup.</p>
+
+</section>
+<section>
+
+
+<h1>This Is Still an Array!</h1>
+<p>One option is to use parallel arrays:</p>
+<pre><code class="language-java">int tableSize = 11;
+String[] keys = new String[tableSize];
+String[] values = new String[tableSize];</code></pre>
+<ul>
+<li>keys[i] and values[i] describe the same entry.</li>
+<li>Valid indices are 0 through tableSize - 1.</li>
+<li>Another option: store entry objects in a single array.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Entry Example</h1>
+<pre><code class="language-java">class Entry {
+    String key;
+    String value;
+}
+
+Entry[] table = new Entry[11];</code></pre>
+<ul>
+<li>Concrete types keep this storage example simple.</li>
+<li>Each occupied slot refers to an Entry containing a key and a value.</li>
+<li>Creating the array creates null slots; it does not create Entry objects.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Hash Code vs. Array Index</h1>
+<p>In Java, we usually separate the process into two steps:</p>
+<ol type="1">
+<li><strong>Hash the key:</strong> produce an integer called a hash code.</li>
+<li><strong>Calculate the index:</strong> fit that integer into the array's valid range.</li>
+</ol>
+<p><strong>Key</strong> → <strong>Hash code</strong> → <strong>Array index</strong></p>
+<p>Example: Apple → 65 → 65 % 11 = 10</p>
+<p>The first-character teaching example produces 65; Java String.hashCode() uses a different calculation.</p>
+
+</section>
+<section>
+
+
+<h1>Java hashCode() Contract</h1>
+<ul>
+<li>Equal objects according to equals() must have equal hash codes.</li>
+<li>Repeated calls during one execution must agree while the information used by equals() is unchanged.</li>
+<li>Hash codes do not have to stay the same between program runs.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#hashCode--" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#hashCode--</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Exploring Hash Functions with toString()</h1>
+<ul>
+<li>Every Java object has toString() through inheritance from Object; classes may override it.</li>
+<li>This gives us a common starting point: obtain a string and turn its characters into an integer.</li>
+<li>We can experiment with using one character, several characters, or every character.</li>
+<li>For the following examples, we will use non-empty String keys; their toString() returns the string itself.</li>
+</ul>
+<p>Goal: try simple approaches, identify weaknesses, and improve the function.</p>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#toString--" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#toString--</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Basic Hash Function</h1>
+<pre><code class="language-java">String key = &quot;Apple&quot;; // Assume a non-empty string.
+int tableSize = 11;
+int hash = key.charAt(0);
+int index = hash % tableSize; // 65 % 11 = 10</code></pre>
+<table>
+<thead>
+<tr>
+<th>Character</th>
+<th>Numeric value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>65</td>
+</tr>
+<tr>
+<td>B</td>
+<td>66</td>
+</tr>
+<tr>
+<td>C</td>
+<td>67</td>
+</tr>
+<tr>
+<td>D</td>
+<td>68</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Associative Array</h1>
+<pre><code class="language-java">String key = &quot;Apple&quot;; // Assume a non-empty string.
+int tableSize = 11;
+int hash = key.charAt(0);
+int index = hash % tableSize; // 65 % 11 = 10</code></pre>
+<p><span class="image-options image-sized" style="width: 60%; margin-left: auto; margin-right: auto;"><img src="../lectures/07_03_hash_tables_functions/images/hash-function-modulo-array-index.png" alt="Apple passes through a first-character hash function to produce 65, then modulo 11 produces index 10 in an 11-slot array" /></span></p>
+
+</section>
+<section>
+
+
+<h1>Using More Characters</h1>
+<pre><code class="language-java">String key = &quot;Apple&quot;; // Assume at least two characters.
+int tableSize = 11;
+int hash = key.charAt(0) + key.charAt(1);
+int index = hash % tableSize; // (65 + 112) % 11 = 1</code></pre>
+<ul>
+<li>Uses more of the key than the first-character method.</li>
+<li>Still ignores every character after the second.</li>
+<li>Addition ignores character order.</li>
+</ul>
+<p>More characters do not automatically guarantee good distribution.</p>
+
+</section>
+<section>
+
+
+<h1>Brainstorm Improvements</h1>
+<ul>
+<li>How could we use every character?</li>
+<li>How could character position affect the result?</li>
+<li>Which test keys would expose a weak function?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Studying Established Hashing Methods</h1>
+<ul>
+<li>Our experiments show some ways to turn a key into an integer.</li>
+<li>Next, we will study several established approaches: multiplication, mid-square, and bit mixing.</li>
+<li>For each approach, consider how it works, how quickly it can be calculated, and how well it distributes keys.</li>
+</ul>
+<p>These examples give us ideas to compare and adapt when designing a hash function.</p>
+
+</section>
+<section>
+
+
+<h1>Multiplication Method</h1>
+<p>For a nonnegative integer key k and table size m:</p>
+<ol type="1">
+<li>Choose a constant A between 0 and 1.</li>
+<li>Compute k * A.</li>
+<li>Keep only its fractional part.</li>
+<li>Multiply that fraction by m and round down.</li>
+</ol>
+<pre><code class="language-text">index = floor(m * fractionalPart(k * A))</code></pre>
+<p>The fractional part keeps the scaled result within the table's range.</p>
+
+</section>
+<section>
+
+
+<h1>Multiplication Method Example</h1>
+<pre><code class="language-java">int key = 177;
+int tableSize = 100;
+double A = 0.6180339887;
+
+double product = key * A;                  // About 109.392016
+double fraction = product - Math.floor(product); // About 0.392016
+int index = (int) (fraction * tableSize);  // 39</code></pre>
+<p>Scale the fractional part, rather than the full product.</p>
+<p>This example uses a nonnegative integer key; floating-point precision limits apply for large inputs.</p>
+
+</section>
+<section>
+
+
+<h1>Mid-Square Method</h1>
+<ul>
+<li>Start with a nonnegative integer key.</li>
+<li>Square the key.</li>
+<li>Extract a chosen group of middle digits.</li>
+<li>Reduce the extracted number to the table's index range if needed.</li>
+</ul>
+<p>Define a consistent digit width and extraction rule before using this method for many keys.</p>
+
+</section>
+<section>
+
+
+<h1>Mid-Square Method Example</h1>
+<pre><code class="language-java">int key = 177;
+int tableSize = 100;
+long squared = (long) key * key; // 31329
+String digits = String.valueOf(squared);
+String middle = digits.substring(1, 4); // &quot;132&quot;
+int index = Integer.parseInt(middle) % tableSize; // 32</code></pre>
+<ul>
+<li>substring(1, 4) includes positions 1, 2, and 3.</li>
+<li>These extraction positions are specific to this five-digit example.</li>
+<li>A general implementation needs rules for shorter or longer squares.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Bit Shift Methods</h1>
+<pre><code class="language-java">int num = 10;      // 00001010 (showing the lowest 8 bits)
+num = num &lt;&lt; 1;   // 20
+num = num &lt;&lt; 2;   // 80
+num = num &gt;&gt;&gt; 2;  // 20
+num = num &gt;&gt; 2;   // 5</code></pre>
+<ul>
+<li>&lt;&lt; shifts left; overflow can discard high bits.</li>
+<li><blockquote>
+<blockquote>
+<p>shifts right and preserves the sign; &gt;&gt;&gt; fills with zeros.</p>
+</blockquote>
+</blockquote></li>
+<li>For example, -8 &gt;&gt; 1 is -4, but -8 &gt;&gt;&gt; 1 is 2147483644.</li>
+<li>Hash functions may combine shifts with XOR to mix bits; shifting alone does not ensure good distribution.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Prime Numbers and Table Size</h1>
+<p>For the division method:</p>
+<pre><code class="language-java">int index = Math.floorMod(hash, tableSize);</code></pre>
+<ul>
+<li>Patterns in hash values can interact with the table size.</li>
+<li>A prime table size can help avoid some shared-factor patterns.</li>
+<li>A prime size does not make an otherwise poor hash function effective.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why Primes Can Help</h1>
+<p>Suppose hash values are multiples of 10:</p>
+<table>
+<thead>
+<tr>
+<th>Hash</th>
+<th>Index with size 10</th>
+<th>Index with size 11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>0</td>
+<td>10</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0</td>
+<td>9</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0</td>
+<td>8</td>
+</tr>
+<tr>
+<td>40</td>
+<td>0</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Sizes 10 and 11 behave differently for this input pattern.</li>
+<li>Prime sizes are useful in some designs; other designs use powers of two with additional bit mixing.</li>
+<li>Table size and hash-function design must work together.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>A hash table uses keys to compute starting locations in an array.</li>
+<li>Hash codes must be reduced to valid array indices.</li>
+<li>Equal keys must have equal hash codes.</li>
+<li>Good hash functions are consistent, fast, and distribute keys across the table.</li>
+<li>Index calculations and table size work together to determine storage locations.</li>
+</ul>
+
+</section>
+</article>
+<article id="07_04_closed_hashing">
+<header><h2>03: Closed Hashing and Probing</h2><a href="../lectures/07_04_closed_hashing/lecture.html">View slides</a> · <a href="../lectures/07_04_closed_hashing/print.html">Print handout</a></header>
+<section>
+<h1>03: Closed Hashing and Probing</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Recognize collisions and distinguish keys using equals().</li>
+<li>Trace linear probing, including wraparound.</li>
+<li>Search, update, and delete without breaking a probe sequence.</li>
+<li>Explain clustering and table capacity.</li>
+<li>Compare quadratic probing and double hashing.</li>
+<li>Connect probing to expected and amortized operation costs.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Equal Hash Codes Do Not Prove Equality</h1>
+<pre><code class="language-java">String a = &quot;FB&quot;;
+String b = &quot;Ea&quot;;
+// a.equals(b) is false.
+// Both strings have hashCode() == 2236.</code></pre>
+<ul>
+<li>Unequal keys are allowed to share a hash code.</li>
+<li>Compare keys using equals() after locating a candidate entry.</li>
+<li>Avoid modifying fields used by equals()/hashCode() while a key is stored.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#hashCode--" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#hashCode--</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Collisions</h1>
+<p>A table collision occurs when different keys map to the same array index.</p>
+<ul>
+<li>Equal hash codes produce the same index in our example.</li>
+<li>Different hash codes can also produce the same index.</li>
+<li>With table size 10: 15 % 10 = 5 and 25 % 10 = 5.</li>
+<li>More possible keys than slots means collisions cannot always be avoided.</li>
+</ul>
+<p>Good distribution reduces collisions; it does not eliminate them.</p>
+
+</section>
+<section>
+
+
+<h1>First-Letter Hash: A Concrete Example</h1>
+<p>Use a table of size 10 and insert these keys in the order shown.</p>
+<pre><code class="language-java">int index = key.charAt(0) % 10;</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>First-character value</th>
+<th>index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple</td>
+<td>A = 65</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Apricot</td>
+<td>A = 65</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Avocado</td>
+<td>A = 65</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td>B = 66</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Blueberry</td>
+<td>B = 66</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Blackberry</td>
+<td>B = 66</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Using the First Two Letters</h1>
+<p>Add the character values, then reduce to the table's range.</p>
+<pre><code class="language-java">int index = (key.charAt(0) + key.charAt(1)) % 10;</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Character-value sum</th>
+<th>index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple</td>
+<td>65 + 112 = 177</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Apricot</td>
+<td>65 + 112 = 177</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Avocado</td>
+<td>65 + 118 = 183</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td>66 + 97 = 163</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Blueberry</td>
+<td>66 + 108 = 174</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Blackberry</td>
+<td>66 + 108 = 174</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>What Are We Counting as a Collision?</h1>
+<p>For this comparison, count one collision whenever a key's starting index has already been produced by an earlier key.</p>
+<ul>
+<li>First letter: Apricot, Avocado, Blueberry, and Blackberry repeat an index: <strong>4 collisions</strong>.</li>
+<li>First two letters: Apricot, Banana, and Blackberry repeat an index: <strong>3 collisions</strong>.</li>
+<li>Avocado and Banana have different sums, but both map to index 3 after % 10.</li>
+<li>Using more characters improved this example, but did not eliminate collisions.</li>
+</ul>
+<p>These counts describe repeated starting indices, before resolving collisions. They do not count every occupied slot examined during probing.</p>
+<p>Next question: where should we store a key when its starting slot is occupied?</p>
+
+</section>
+<section>
+
+
+<h1>Closed Hashing: Entries Stay in the Table</h1>
+<ul>
+<li>Store entries directly in the table's array slots.</li>
+<li>Each slot holds at most one active entry.</li>
+<li>If the starting slot is occupied by another key, follow a <strong>probe sequence</strong> to examine other slots.</li>
+<li>The stored key lets us distinguish an existing mapping from a different key.</li>
+</ul>
+<p>Also called <strong>open addressing</strong>. Despite that name, it is the strategy we call closed hashing here.</p>
+
+</section>
+<section>
+
+
+<h1>Closed Hashing: Probing Within the Array</h1>
+<p><span class="image-options" style="background-color: #ffffff; margin-left: auto; margin-right: auto;"><img src="../lectures/07_04_closed_hashing/images/closed-hashing-linear-probing.png" alt="Closed hashing resolving collisions with linear probing" /></span></p>
+<p>The hash selects the starting slot; probing determines where a displaced entry goes.</p>
+
+</section>
+<section>
+
+
+<h1>Linear Probing</h1>
+<p>Examine consecutive slots, wrapping around at the array's end.</p>
+<pre><code class="language-java">int index = start;
+// After examining a slot:
+index = (index + 1) % tableSize;</code></pre>
+<ul>
+<li>For table size 10 and start 9: <strong>9, 0, 1, 2, ... , 8</strong>.</li>
+<li>A <strong>probe</strong> is one slot examination, including the starting slot.</li>
+<li>Stop after at most tableSize probes; never loop indefinitely.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Insert the Fruit Keys with Linear Probing</h1>
+<p>Use the first-letter hash and the same insertion order as before. Begin with an empty table of size 10.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Start</th>
+<th>Slots examined</th>
+<th>Stored at</th>
+<th>Probes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Apricot</td>
+<td>5</td>
+<td>5, 6</td>
+<td>6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Avocado</td>
+<td>5</td>
+<td>5, 6, 7</td>
+<td>7</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td>6</td>
+<td>6, 7, 8</td>
+<td>8</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Blueberry</td>
+<td>6</td>
+<td>6, 7, 8, 9</td>
+<td>9</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Blackberry</td>
+<td>6</td>
+<td>6, 7, 8, 9, 0</td>
+<td>0</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Searching Follows the Same Path</h1>
+<p>To find Blueberry, recompute its starting index: 66 % 10 = 6.</p>
+<table>
+<thead>
+<tr>
+<th>Probe</th>
+<th>Index</th>
+<th>Stored key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6</td>
+<td>Apricot</td>
+<td>Different key; continue</td>
+</tr>
+<tr>
+<td>2</td>
+<td>7</td>
+<td>Avocado</td>
+<td>Different key; continue</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8</td>
+<td>Banana</td>
+<td>Different key; continue</td>
+</tr>
+<tr>
+<td>4</td>
+<td>9</td>
+<td>Blueberry</td>
+<td>Match; return its value</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Use equals() to compare keys, not just hash codes.</li>
+<li>An entry's actual location may differ from its starting index.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>When Does a Search Stop?</h1>
+<ul>
+<li><strong>Matching key:</strong> return the associated value.</li>
+<li><strong>Never-used empty slot:</strong> the key is absent; stop.</li>
+<li><strong>Deleted slot:</strong> keep searching; the key may be farther along.</li>
+<li><strong>Probe limit reached:</strong> report that the key is absent.</li>
+</ul>
+<p>Example: search for Bilberry, starting at 6. Examine indices 6, 7, 8, 9, and 0, then find the never-used slot at 1: absent after <strong>6 probes</strong>.</p>
+<blockquote>
+<p>These rules assume deletion uses <strong>tombstones</strong>, as explained below. The stopping rule must agree with how remove() handles a vacated slot. More on this later!</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Inserting or Updating a Key</h1>
+<ul>
+<li>Follow the same probe sequence used for searches.</li>
+<li>If the key already exists, replace its value rather than adding a duplicate.</li>
+<li>If no matching key exists, insert into an available slot.</li>
+<li>If the sequence has no available slot, grow and rehash or report insertion failure.</li>
+</ul>
+<p>After deletions, remember the first deleted slot, but continue checking for an existing key before reusing it.</p>
+
+</section>
+<section>
+
+
+<h1>Why Deletion Needs Care</h1>
+<p>Suppose we remove Apricot from index 6 in our fruit table.</p>
+<ul>
+<li>Blueberry is still stored at index 9, but its search starts at 6.</li>
+<li>If index 6 becomes an ordinary empty slot, the search stops too early.</li>
+<li>The entry exists, yet the search incorrectly reports it missing.</li>
+</ul>
+<p>We must preserve the path that later searches follow. Simply setting a slot to null is unsafe if searches stop at null and displaced entries remain beyond that slot.</p>
+
+</section>
+<section>
+
+
+<h1>Search and Remove Must Agree</h1>
+<p>There is more than one valid deletion strategy:</p>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>What remove() does</th>
+<th>What search() must do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tombstones</td>
+<td>Mark the slot deleted; leave other entries in place</td>
+<td>Continue past deleted slots; stop at never-used slots</td>
+</tr>
+<tr>
+<td>Repair the cluster (linear probing)</td>
+<td>Clear the slot, then reinsert the following run of entries</td>
+<td>Stop at an empty slot because removal restored valid search paths</td>
+</tr>
+<tr>
+<td>Clear without repair</td>
+<td>Leave a hole and keep displaced entries where they are</td>
+<td>Cannot safely stop at that hole; may need to examine the full probe sequence</td>
+</tr>
+</tbody>
+</table>
+<p>We will use <strong>tombstones</strong> for the remaining examples. Clearing without repair sacrifices the early-stop benefit of an empty slot.</p>
+
+</section>
+<section>
+
+
+<h1>Tombstones: Deleted Is Not Never Used</h1>
+<p>A <strong>tombstone</strong> marks a slot that previously held an entry.</p>
+<table>
+<thead>
+<tr>
+<th>Slot state</th>
+<th>During search</th>
+<th>During insert/update</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Occupied</td>
+<td>Compare keys</td>
+<td>Update if the key matches</td>
+</tr>
+<tr>
+<td>Never used</td>
+<td>Stop: absent</td>
+<td>Insert if no reusable deleted slot was found</td>
+</tr>
+<tr>
+<td>Deleted</td>
+<td>Continue probing</td>
+<td>Remember as a reusable slot; keep checking for the key</td>
+</tr>
+</tbody>
+</table>
+<p>Deleting Apricot leaves a tombstone at 6, so a search can still reach Blueberry at 9.</p>
+<p>If the complete probe sequence is exhausted with no match, reuse a remembered tombstone if one exists. Periodic rebuilding clears accumulated tombstones.</p>
+
+</section>
+<section>
+
+
+<h1>Alternative: Repair After Removal</h1>
+<p>For <strong>linear probing</strong>, one straightforward alternative is to reinsert the entries after the removed slot.</p>
+<ol type="1">
+<li>Remove Apricot from index 6.</li>
+<li>Walk forward through the occupied run: 7, 8, 9, 0; stop at empty index 1.</li>
+<li>Remove and reinsert each encountered entry using its original hash and normal linear probing.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Before removal</th>
+<th>After repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avocado</td>
+<td>7</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td>8</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Blueberry</td>
+<td>9</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Blackberry</td>
+<td>0</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>Index 0 is now empty, and no remaining key needs to search beyond it. No tombstone is needed. Removal may do more work immediately; this consecutive-run repair does not directly generalize to quadratic probing or double hashing.</p>
+
+</section>
+<section>
+
+
+<h1>Clustering</h1>
+<p>Linear probing can create long runs of occupied slots: <strong>primary clustering</strong>.</p>
+<ul>
+<li>Our fruit entries occupy 5, 6, 7, 8, 9, and 0: one cluster crossing the array boundary.</li>
+<li>A new key starting anywhere in that run must probe beyond it.</li>
+<li>Entries with different starting indices can join the same cluster.</li>
+<li>Larger clusters increase the number of probes for searches and insertions.</li>
+</ul>
+<p>Question: Why did Banana need 3 probes even though it was the first key whose starting index was 6?</p>
+
+</section>
+<section>
+
+
+<h1>Capacity and Load Factor</h1>
+<p>Let n be active entries and m be array capacity. <strong>Load factor = n / m</strong>.</p>
+<ul>
+<li>Our example: 6 / 10 = 0.60 (60%).</li>
+<li>At most m active entries fit in m slots.</li>
+<li>As the table fills, finding an available slot generally takes more probes.</li>
+<li>Tombstones also extend searches even though they are not active entries.</li>
+</ul>
+<p>Capacity is fixed for one array allocation; a resizable implementation can allocate a larger array and rehash the entries.</p>
+
+</section>
+<section>
+
+
+<h1>Other Probing Strategies</h1>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Candidate index for probe number i, starting at i = 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear</td>
+<td>(start + i) % m</td>
+</tr>
+<tr>
+<td>Quadratic example</td>
+<td>(start + i * i) % m</td>
+</tr>
+<tr>
+<td>Double hashing</td>
+<td>(start + i * step) % m</td>
+</tr>
+</tbody>
+</table>
+<p>Use the same strategy for insertion, lookup, and deletion.</p>
+<p>These formulas describe the probe sequences; Java implementations must also handle integer overflow safely.</p>
+
+</section>
+<section>
+
+
+<h1>Quadratic Probing</h1>
+<p>Use square offsets from the original starting index.</p>
+<p>For start 9 and m = 10:</p>
+<table>
+<thead>
+<tr>
+<th>i</th>
+<th>Offset i squared</th>
+<th>Candidate index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>9</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+<td>8</td>
+</tr>
+<tr>
+<td>4</td>
+<td>16</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Avoids the consecutive runs produced by linear probing.</li>
+<li>Keys with the same start still follow the same sequence.</li>
+<li>This sequence does not visit every slot; table size and load restrictions matter.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Double Hashing</h1>
+<p>A second hash function determines a step size for each key.</p>
+<p>Example: start 9, step 3, and m = 10:</p>
+<p><strong>9, 2, 5, 8, 1, 4, 7, 0, 3, 6</strong></p>
+<ul>
+<li>Compute each candidate from (start + i * step) % m.</li>
+<li>Different keys sharing a start may have different steps.</li>
+<li>The step must be nonzero and relatively prime to m to visit every slot.</li>
+<li>With m = 10, use a step of 1, 3, 7, or 9. A step of 2 would visit only five slots.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://opendsa-server.cs.vt.edu/ODSA/Books/park-u/cs352-8c4e86db-183b-4e83-9e36-4b5e63f13d4a/spring-2024/Spring_1_DL/html/HashCImproved.html" target="_blank" rel="noopener noreferrer">https://opendsa-server.cs.vt.edu/ODSA/Books/park-u/cs352-8c4e86db-183b-4e83-9e36-4b5e63f13d4a/spring-2024/Spring_1_DL/html/HashCImproved.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Repeatable Hashing Recreates the Search Path</h1>
+<ul>
+<li>With the same key information, table size, and hash-function rules, we must get the same starting index and step size every time.</li>
+<li>Double hashing computes two values from the key: the starting index and the step. It does not mean hashing an unknown result again and hoping to find the entry.</li>
+<li>Insertion, search, and removal repeat those calculations to follow the same probe sequence.</li>
+</ul>
+<p>For start 9, step 3, and table size 10, every operation follows:</p>
+<p><strong>9, 2, 5, 8, 1, 4, 7, 0, 3, 6</strong></p>
+<p>We <strong>recompute the path from the key</strong>; we do not reverse the hash to recover the key. If the table size changes, rehash the stored entries so their locations match the new calculations.</p>
+
+</section>
+<section>
+
+
+<h1>Efficiency</h1>
+<p>Let n be the number of stored entries.</p>
+<table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th>Lookup</th>
+<th>Insert/update</th>
+<th>Remove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hash table, expected</td>
+<td>O(1)</td>
+<td>O(1) amortized</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Hash table, worst case</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Self-balancing search tree, worst case</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>Unsorted key-value list, worst case</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table>
+<p>Hash-table estimates assume good distribution and controlled load; hashing and key comparisons are treated as constant cost.</p>
+<p>List insertion/update includes checking whether the key already exists.</p>
+
+</section>
+<section>
+
+
+<h1>What Does O(1) Mean Here?</h1>
+<ul>
+<li>Expected O(1): the expected number of entries examined stays bounded as n grows, under suitable hashing and load assumptions.</li>
+<li>Amortized O(1) insertion: occasional resizing is spread across many insertions.</li>
+<li>Neither claim guarantees that every operation takes the same time.</li>
+<li>Hashing a string may itself take O(L), where L is its length.</li>
+</ul>
+<p>Question: How can one insertion cost O(n) while a sequence of insertions averages O(1) each?</p>
+
+</section>
+<section>
+
+
+<h1>Check Your Understanding</h1>
+<p>Use the fruit table after deleting Apricot with a tombstone at index 6.</p>
+<ul>
+<li>Which slots does a search for Blackberry examine?</li>
+<li>Why must a search continue past index 6?</li>
+<li>When inserting Blueberry again, why should we not immediately use that tombstone?</li>
+<li>If a new key starts at 5, which available slot can it reuse after confirming that its key is absent?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Closed hashing stores entries in the array and resolves collisions by probing.</li>
+<li>Linear probing checks consecutive slots and wraps around.</li>
+<li>Searches must follow the insertion sequence and compare keys.</li>
+<li>Search stopping rules depend on the deletion strategy.</li>
+<li>Tombstones preserve search paths; linear probing can instead repair the cluster.</li>
+<li>Clustering and high load increase probe counts.</li>
+<li>Quadratic probing and double hashing change the probe sequence.</li>
+<li>Expected and amortized costs describe different aspects of performance.</li>
+</ul>
+<p>Next lecture: separate chaining stores colliding entries outside the array slots.</p>
+
+</section>
+</article>
+<article id="07_05_open_hashing">
+<header><h2>04: Open Hashing and Separate Chaining</h2><a href="../lectures/07_05_open_hashing/lecture.html">View slides</a> · <a href="../lectures/07_05_open_hashing/print.html">Print handout</a></header>
+<section>
+<h1>04: Open Hashing and Separate Chaining</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Explain buckets and separate chaining.</li>
+<li>Trace insertion, search, updates, and deletion.</li>
+<li>Interpret load factor and uneven bucket sizes.</li>
+<li>Explain resizing and rehashing with a worked example.</li>
+<li>Compare chaining with closed hashing.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Dealing with Collisions</h1>
+<p>Open hashing stores colliding entries in a chain associated with their array index.</p>
+<p><span class="image-options" style="background-color: #ffffff; margin-left: auto; margin-right: auto;"><img src="../lectures/07_05_open_hashing/images/open-hashing-separate-chaining.png" alt="Open hashing resolving collisions with separate chaining" /></span></p>
+<p>The array identifies a bucket; the bucket leads to its entries.</p>
+
+</section>
+<section>
+
+
+<h1>Open Hashing: Separate Chaining</h1>
+<ul>
+<li>The table is an array of <strong>buckets</strong>.</li>
+<li>Each bucket can hold several entries, commonly in a linked list.</li>
+<li>Keys mapping to the same index go into the same bucket.</li>
+<li>Each entry stores both its key and its associated value.</li>
+<li>Empty buckets may be represented by null or an empty list.</li>
+</ul>
+<p>Here, <strong>open hashing</strong> means separate chaining; <strong>open addressing</strong> means the closed-hashing strategy from the previous lecture.</p>
+
+</section>
+<section>
+
+
+<h1>Same Keys, Different Collision Strategy</h1>
+<p>Use the same first-letter hash and table size 10:</p>
+<pre><code class="language-java">int index = key.charAt(0) % 10;</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Starting index</th>
+<th>Bucket</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple</td>
+<td>65 % 10 = 5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Apricot</td>
+<td>65 % 10 = 5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Avocado</td>
+<td>65 % 10 = 5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td>66 % 10 = 6</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Blueberry</td>
+<td>66 % 10 = 6</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Blackberry</td>
+<td>66 % 10 = 6</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<p>There is no need to probe neighboring array slots.</p>
+
+</section>
+<section>
+
+
+<h1>What Does the Table Look Like?</h1>
+<p>Assume we append entries in insertion order for this example.</p>
+<pre><code class="language-text">Index   Chain of entries (keys shown)
+0       empty
+1       empty
+2       empty
+3       empty
+4       empty
+5       Apple -&gt; Apricot -&gt; Avocado
+6       Banana -&gt; Blueberry -&gt; Blackberry
+7       empty
+8       empty
+9       empty</code></pre>
+<p>The arrows are linked-list references. Each named entry also contains its value.</p>
+
+</section>
+<section>
+
+
+<h1>Inserting or Updating an Entry</h1>
+<ol type="1">
+<li>Hash the key and calculate its bucket index.</li>
+<li>Search that bucket for an equal key.</li>
+<li>If found, replace its value.</li>
+<li>Otherwise, add a new entry to that bucket and increment the entry count.</li>
+</ol>
+<ul>
+<li>Updating Apricot changes the entry already in bucket 5.</li>
+<li>Adding Almond creates another entry in bucket 5.</li>
+<li>A head insertion is O(1), but checking for an existing key still requires a bucket search.</li>
+</ul>
+<p>Appending is only our illustration convention; other implementations may insert at the head.</p>
+
+</section>
+<section>
+
+
+<h1>Searching Within a Bucket</h1>
+<p>Find Blueberry using 66 % 10 = 6.</p>
+<table>
+<thead>
+<tr>
+<th>Entry examined in bucket 6</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Banana</td>
+<td>Different key; continue</td>
+</tr>
+<tr>
+<td>Blueberry</td>
+<td>Equal key; return its value</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Compare keys using equals(), not just hash codes.</li>
+<li>Only bucket 6 needs to be searched.</li>
+<li>A good hash function keeps expected bucket searches short.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Searching for a Missing Key</h1>
+<p>Find Bilberry, which also maps to bucket 6.</p>
+<ol type="1">
+<li>Compare with Banana.</li>
+<li>Compare with Blueberry.</li>
+<li>Compare with Blackberry.</li>
+<li>Reach the end of the chain: the key is absent.</li>
+</ol>
+<p>If the selected bucket is empty, report absence immediately.</p>
+<p>Unlike probing, the stopping point is the end of the bucket's chain, rather than an empty slot elsewhere in the array.</p>
+
+</section>
+<section>
+
+
+<h1>Deletion in a Chain</h1>
+<p>Remove Blueberry from bucket 6:</p>
+<pre><code class="language-text">Before: Banana -&gt; Blueberry -&gt; Blackberry
+After:  Banana -&gt; Blackberry</code></pre>
+<ul>
+<li>Hash the key, locate its node, and unlink it.</li>
+<li>Removing a head node requires updating the bucket's head reference.</li>
+<li>Decrement the entry count only if an entry was removed.</li>
+<li>Other entries remain reachable through the chain; no tombstone is needed.</li>
+</ul>
+<p>Finding the node takes O(b) for a chain of length b. Once its predecessor is known, unlinking a singly linked node takes O(1).</p>
+
+</section>
+<section>
+
+
+<h1>Why No Tombstones?</h1>
+<ul>
+<li>A chained search follows node references within one bucket.</li>
+<li>Unlinking a node reconnects the remaining chain.</li>
+<li>An empty array bucket does not interrupt a search for another bucket's entries.</li>
+</ul>
+<p>With probing, removal must preserve a path through array slots using tombstones or a repair strategy. With chaining, ordinary linked-list removal preserves reachability.</p>
+
+</section>
+<section>
+
+
+<h1>Load Factor</h1>
+<p>Let n be the number of active entries and m be the number of buckets.</p>
+<p><img src="../lectures/07_05_open_hashing/images/hash-table-load-factor-formula.png" alt="Load factor equals the number of elements divided by hash table capacity" /></p>
+<p>For our example: <strong>6 / 10 = 0.60</strong>.</p>
+<p>In a chained table, load factor is the average number of entries per bucket, including empty buckets.</p>
+
+</section>
+<section>
+
+
+<h1>Average Does Not Mean Evenly Distributed</h1>
+<p>Our table has load factor 0.60, but:</p>
+<ul>
+<li>Bucket 5 contains 3 entries.</li>
+<li>Bucket 6 contains 3 entries.</li>
+<li>The other 8 buckets are empty.</li>
+</ul>
+<p>The nonempty chains are longer than the average suggests. Load factor alone does not tell us whether a hash function distributes keys well.</p>
+
+</section>
+<section>
+
+
+<h1>Can Load Factor Exceed 1?</h1>
+<p>Yes: linked entries are not limited to one entry per array slot.</p>
+<ul>
+<li>15 entries in 10 buckets gives <strong>15 / 10 = 1.5</strong>.</li>
+<li>A bucket can grow even when every bucket is already nonempty.</li>
+<li>Longer chains usually mean more key comparisons.</li>
+<li>More entries still require memory for nodes and their links.</li>
+</ul>
+<p>For closed hashing, active entries cannot outnumber array slots. Chaining has no such one-entry-per-slot restriction.</p>
+
+</section>
+<section>
+
+
+<h1>Choosing a Resize Threshold</h1>
+<ul>
+<li>Lower thresholds use more buckets to keep expected chains shorter.</li>
+<li>Higher thresholds save bucket-array space but allow longer expected chains.</li>
+<li>There is no single ideal threshold for every implementation.</li>
+<li>For a teaching example, we could resize when adding an entry would make n / m exceed 0.75.</li>
+</ul>
+<p>With 10 buckets, 7 entries fit below that chosen threshold; the 8th would trigger growth. Chaining can support thresholds above 1 if that tradeoff is acceptable.</p>
+
+</section>
+<section>
+
+
+<h1>Rehashing</h1>
+<p>A resize changes the number of buckets, so existing entries may belong at different indices.</p>
+<ul>
+<li>Allocate a new bucket array.</li>
+<li>Recalculate the bucket index of every entry using the new capacity.</li>
+<li>Rebuild the chains in the new array.</li>
+<li>Switch the table to the new array.</li>
+</ul>
+<p>Copying each old chain to the same array index is generally incorrect.</p>
+
+</section>
+<section>
+
+
+<h1>Rehashing: From 10 to 20 Buckets</h1>
+<p>Keep the same first-character hash codes; change the modulus.</p>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Hash code</th>
+<th>Old index: % 10</th>
+<th>New index: % 20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple, Apricot, Avocado</td>
+<td>65</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Banana, Blueberry, Blackberry</td>
+<td>66</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Kiwi</td>
+<td>75</td>
+<td>5</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Kiwi shares bucket 5 with the A keys before resizing, but moves to 15 afterward.</li>
+<li>The A keys still share a bucket: resizing cannot separate identical hash codes.</li>
+<li>With these 7 entries, load factor falls from 0.70 to 0.35.</li>
+</ul>
+<p>This is a resizing demonstration, independent of the chosen resize trigger.</p>
+
+</section>
+<section>
+
+
+<h1>What Gets Recomputed?</h1>
+<pre><code class="language-java">int hash = key.hashCode();
+int index = Math.floorMod(hash, newCapacity);</code></pre>
+<ul>
+<li>The unchanged key can keep its hash code.</li>
+<li>Its bucket index must be calculated using the new capacity.</li>
+<li>An implementation may recompute hash codes or reuse cached ones.</li>
+<li>Moving entries must preserve keys, values, and the entry count.</li>
+</ul>
+<p>Our fruit example uses character codes instead of Java String.hashCode().</p>
+
+</section>
+<section>
+
+
+<h1>Efficiency of Separate Chaining</h1>
+<p>Let b be the length of the selected chain.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Work in the selected bucket</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Search</td>
+<td>Compare up to b keys</td>
+</tr>
+<tr>
+<td>Insert/update</td>
+<td>Check up to b keys, then update or link an entry</td>
+</tr>
+<tr>
+<td>Remove</td>
+<td>Find the key, then unlink its entry</td>
+</tr>
+</tbody>
+</table>
+<p>With good distribution, expected work is O(1 + n / m), treating hashing and key comparisons as constant cost. Keeping load factor bounded supports expected O(1) operations.</p>
+
+</section>
+<section>
+
+
+<h1>Resizing and Worst Cases</h1>
+<ul>
+<li>Rebuilding a well-distributed table takes expected O(n + m) work for n entries and m new buckets.</li>
+<li>With geometrically growing capacity and bounded load, insertion can be expected amortized O(1).</li>
+<li>A single insertion that triggers rebuilding can still be expensive.</li>
+<li>If all keys land in one linked chain, search, insert/update, and removal can take O(n).</li>
+</ul>
+<p>Increasing capacity helps with load; it does not fix a hash function that gives every key the same hash code.</p>
+
+</section>
+<section>
+
+
+<h1>Chaining vs. Probing</h1>
+<table>
+<thead>
+<tr>
+<th>Consideration</th>
+<th>Separate chaining</th>
+<th>Closed hashing / probing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Collision storage</td>
+<td>Entries in the same bucket's chain</td>
+<td>Another slot in the array</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>Traverse one bucket</td>
+<td>Follow a probe sequence</td>
+</tr>
+<tr>
+<td>Deletion</td>
+<td>Unlink an entry</td>
+<td>Tombstone or repair strategy</td>
+</tr>
+<tr>
+<td>Active load factor</td>
+<td>Can exceed 1</td>
+<td>Cannot exceed 1</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Bucket array plus node/link overhead</td>
+<td>Array slots plus state metadata</td>
+</tr>
+</tbody>
+</table>
+<p>Neither is always best. Distribution, load, memory overhead, and access patterns affect the choice.</p>
+
+</section>
+<section>
+
+
+<h1>Planning Table Size</h1>
+<p>Estimate a bucket count from the expected entry count and target load factor:</p>
+<pre><code class="language-text">buckets = ceil(expectedEntries / targetLoadFactor)</code></pre>
+<p>For 30 expected entries and a target of 0.75: <strong>ceil(30 / 0.75) = 40 buckets</strong>.</p>
+<p>The target is a design choice. There is no universal rule that the array must be approximately 1.3 times the entry count.</p>
+
+</section>
+<section>
+
+
+<h1>Resources</h1>
+<ul>
+<li><a href="https://www.cs.cornell.edu/courses/cs3110/2014fa/lectures/13/lec13.html" target="_blank" rel="noopener noreferrer">https://www.cs.cornell.edu/courses/cs3110/2014fa/lectures/13/lec13.html</a></li>
+<li><a href="https://www.cs.cornell.edu/courses/cs2112/2014fa/lectures/lecture.html?id=hashtables" target="_blank" rel="noopener noreferrer">https://www.cs.cornell.edu/courses/cs2112/2014fa/lectures/lecture.html?id=hashtables</a></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Separate chaining stores entries in buckets, commonly as linked lists.</li>
+<li>Insert, search, update, and remove operate within the key's bucket.</li>
+<li>Unlinking entries preserves search paths without tombstones.</li>
+<li>Load factor measures average bucket length and can exceed 1.</li>
+<li>Rehashing recalculates bucket indices when capacity changes.</li>
+<li>Good distribution and controlled load keep expected chains short.</li>
+</ul>
+<p>Next lecture: connect these ideas to an implementation sketch and collection iteration.</p>
+
+</section>
+</article>
+<article id="07_06_hashing_implementation_review">
+<header><h2>05: Hash Table Implementation and ADT Review</h2><a href="../lectures/07_06_hashing_implementation_review/lecture.html">View slides</a> · <a href="../lectures/07_06_hashing_implementation_review/print.html">Print handout</a></header>
+<section>
+<h1>05: Hash Table Implementation and ADT Review</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>An open-hashing implementation sketch</li>
+<li>Java linked-list iterators</li>
+<li>Review of ADTs and their implementations</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Possible Implementation of Open Hashing</h1>
+<pre><code class="language-java">private LinkedList&lt;Entry&gt;[] table;
+
+class Entry {
+    K key;
+    V value;
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Iterators in Java</h1>
+<pre><code class="language-java">LinkedList&lt;String&gt; cars = new LinkedList&lt;&gt;();
+cars.add(&quot;Volvo&quot;);
+cars.add(&quot;BMW&quot;);
+cars.add(&quot;Ford&quot;);
+cars.add(&quot;Mazda&quot;);
+
+Iterator&lt;String&gt; it = cars.iterator();
+
+while(it.hasNext()) {
+    System.out.println(it.next());
+}</code></pre>
+<div class="slide-footer">
+
+<p><a href="https://www.w3schools.com/java/ref_linkedlist_iterator.asp" target="_blank" rel="noopener noreferrer">https://www.w3schools.com/java/ref_linkedlist_iterator.asp</a></p>
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/util/ListIterator.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/util/ListIterator.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Big picture summary so far…</h1>
+<h2>ADTs</h2>
+<ul>
+<li>List</li>
+<li>Stack</li>
+<li>Queue</li>
+<li>Deque</li>
+<li>Set</li>
+<li>Map</li>
+</ul>
+<h2>Implementations</h2>
+<ul>
+<li>Array</li>
+<li>SLL</li>
+<li>Circular Array</li>
+<li>DLL</li>
+<li>Circular SLL</li>
+<li>Circular DLL</li>
+<li>Hash Table</li>
+<li>Open Hashing</li>
+<li>Closed Hashing</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Linked lists can hold entries for an open-hashing implementation.</li>
+<li>Iterators provide sequential access to collection elements.</li>
+<li>An ADT describes behavior; implementations provide the underlying storage.</li>
+</ul>
+
+</section>
+</article>
+<article id="07_07_java_maps_sets">
+<header><h2>06: Java Maps and Sets</h2><a href="../lectures/07_07_java_maps_sets/lecture.html">View slides</a> · <a href="../lectures/07_07_java_maps_sets/print.html">Print handout</a></header>
+<section>
+<h1>06: Java Maps and Sets</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Use Map and HashMap to store key-value pairs.</li>
+<li>Insert, update, retrieve, and remove entries.</li>
+<li>Explore map views and the Set interface.</li>
+<li>Connect Java library operations to the dictionary ADT.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>From Our Implementations to java.util</h1>
+<ul>
+<li>We have studied the dictionary ADT and hash-table implementation strategies.</li>
+<li>Java's Map interface provides the operations for working with key-value pairs.</li>
+<li>HashMap is a ready-to-use hash-table implementation.</li>
+<li>We will return to the student-ID example and use library classes to manage the entries.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Java Map and HashMap</h1>
+<pre><code class="language-java">import java.util.Map;
+import java.util.HashMap;
+
+Map&lt;Integer, String&gt; students = new HashMap&lt;&gt;();
+students.put(700000000, &quot;John Smith&quot;);
+students.put(700000001, &quot;Jane Doe&quot;);</code></pre>
+<ul>
+<li>Map&lt;K, V&gt; is the interface; HashMap&lt;K, V&gt; is one implementation.</li>
+<li>Integer is the key type; String is the value type.</li>
+<li>Generics use reference types, so we use Integer rather than int.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/util/Map.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/util/Map.html</a></p>
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Operations in Java</h1>
+<pre><code class="language-java">students.put(700000001, &quot;Jane Smith&quot;); // Replace this key&#39;s value.
+String name = students.get(700000001); // &quot;Jane Smith&quot;
+boolean found = students.containsKey(700000001); // true
+String removed = students.remove(700000000); // &quot;John Smith&quot;</code></pre>
+<ul>
+<li>put returns the previous value, or null if there was no mapping.</li>
+<li>get and remove return null for a missing key.</li>
+<li>A stored null value can make get ambiguous; containsKey checks whether the key exists.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Other Helpful Map Operations</h1>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>size(), isEmpty()</td>
+<td>Check the number of entries</td>
+</tr>
+<tr>
+<td>keySet()</td>
+<td>Access the unique keys</td>
+</tr>
+<tr>
+<td>values()</td>
+<td>Access the values, which may repeat</td>
+</tr>
+<tr>
+<td>entrySet()</td>
+<td>Access key-value pairs</td>
+</tr>
+<tr>
+<td>forEach(...)</td>
+<td>Perform an action on each entry</td>
+</tr>
+</tbody>
+</table>
+<p>Also available: putAll(...) copies mappings; replaceAll(...) updates values.</p>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/util/Map.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/util/Map.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Set Interface</h1>
+<p>A map's keys form a set because keys are unique.</p>
+<pre><code class="language-java">java.util.Set&lt;Integer&gt; ids = students.keySet();
+Integer[] idArray = ids.toArray(new Integer[0]);</code></pre>
+<ul>
+<li>keySet() returns a view backed by the map.</li>
+<li>Changes to the map are reflected in the view.</li>
+<li>toArray(...) creates a separate array containing the current keys.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/util/Set.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/util/Set.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>What Is a Set?</h1>
+<ul>
+<li>A collection that contains no duplicate elements.</li>
+<li>The Set interface does not guarantee an iteration order.</li>
+<li>Specific implementations may provide ordering guarantees.</li>
+</ul>
+<p>For a map:</p>
+<ul>
+<li>Two entries cannot have equal keys.</li>
+<li>Different keys may have equal values.</li>
+</ul>
+<p>Example: two different student IDs may both map to "Alex Lee".</p>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Map defines key-value operations; HashMap is one implementation.</li>
+<li>put inserts or updates; get retrieves; remove deletes an entry.</li>
+<li>containsKey distinguishes a missing key from a stored null value.</li>
+<li>Keys are unique, while values may repeat.</li>
+<li>keySet(), values(), and entrySet() provide views of the map's contents.</li>
+<li>A Set contains no duplicate elements; ordering depends on its implementation.</li>
+</ul>
+
+</section>
+</article></main></body>
+
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>04: Setters and Getters</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="05_object_oriented_programming/05_04_oop_setters_getters/lecture.md">
+  <meta name="jinbot-lecture-title" content="04: Setters and Getters">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../../assets/lecture/deck.css">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Object Oriented Programming" data-topic="05_04_oop_setters_getters" data-title="04: Setters and Getters">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+      <a href="../../modules/05_object_oriented_programming.html#05_04_oop_setters_getters">Read Module</a>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Object Oriented Programming</span><span class="separator">&rsaquo;</span><span id="lecture-title">04: Setters and Getters</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <a id="printBtn" href="print.html" title="Print handout" aria-label="Print handout"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></a>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<!-- jinbot-student-slides -->
+<section>
+<h1>04: Setters and Getters</h1>
+<p>Since private fields cannot be accessed directly, we often provide special methods.</p>
+
+</section>
+<section>
+
+
+<h1>Encapsulation</h1>
+<p>Encapsulation means:</p>
+<blockquote>
+<p>Hiding an object's internal data and controlling how that data is accessed.</p>
+</blockquote>
+<p>A common pattern is:</p>
+<pre><code class="language-java">public class Student {
+    private String name;
+}</code></pre>
+<p>Why?</p>
+<p>Because the object's data should not be modified freely by outside code.</p>
+<p>Instead, the class decides how access should occur.</p>
+
+</section>
+<section>
+
+
+<h1>Setter and Getter Syntax</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h3>Getter</h3>
+<p>Returns a value.</p>
+<pre><code class="language-java">public String getName() {
+    return name;
+}</code></pre>
+</div>
+<div class="col">
+
+<h3>Setter</h3>
+<p>Updates a value.</p>
+<pre><code class="language-java">public void setName(String name) {
+    this.name = name;
+}</code></pre>
+</div>
+</div>
+
+<p>Together, these methods provide controlled access to private data.</p>
+
+</section>
+<section>
+
+
+<h1>Creating a Getter</h1>
+<p>Example:</p>
+<pre><code class="language-java">public class Student {
+    private String name;
+
+    public String getName() {
+        return name;
+    }
+}</code></pre>
+<p>Usage:</p>
+<pre><code class="language-java">Student s = new Student();
+
+System.out.println(s.getName());</code></pre>
+<h3>Purpose</h3>
+<p>Allows outside code to read private data safely.</p>
+
+</section>
+<section>
+
+
+<h1>Creating a Setter</h1>
+<p>Example:</p>
+<pre><code class="language-java">public class Student {
+    private String name;
+
+    public void setName(String name) {
+        this.name = name;
+    }
+}</code></pre>
+<p>Usage:</p>
+<pre><code class="language-java">Student s = new Student();
+s.setName(&quot;Alex&quot;);</code></pre>
+<h3>Purpose</h3>
+<p>Allows outside code to modify private data safely.</p>
+
+</section>
+<section>
+
+
+<h1>Why Not Make Everything Public?</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Consider this class:</p>
+<pre><code class="language-java">public class Student {
+    public double gpa;
+}</code></pre>
+</div>
+<div class="col">
+
+<p>Outside code can do anything:</p>
+<pre><code class="language-java">student.gpa = 100.0;
+student.gpa = -15.0;</code></pre>
+</div>
+</div>
+
+<p>Both values are invalid.</p>
+<p>Using a setter allows validation:</p>
+<pre><code class="language-java">public void setGpa(double gpa) {
+    if(gpa &gt;= 0.0 &amp;&amp; gpa &lt;= 4.0) {
+        this.gpa = gpa;
+    }
+}</code></pre>
+<h3>Benefit</h3>
+<blockquote>
+<p>The class protects its own data.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Example: Getter and Setter Together</h1>
+<pre><code class="language-java">public class Student {
+
+    private String name;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+}</code></pre>
+<p>Usage:</p>
+<pre><code class="language-java">Student s = new Student();
+
+s.setName(&quot;Alex&quot;);
+
+System.out.println(s.getName());</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">Alex</code></pre>
+
+</section>
+<section>
+
+
+<h1>Complete Encapsulation Example</h1>
+<pre><code class="language-java">public class BankAccount {
+    private double balance;
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void deposit(double amount) {
+
+        if(amount &gt; 0) {
+            balance += amount;
+        }
+    }
+}</code></pre>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Usage:</p>
+<pre><code class="language-java">BankAccount account = new BankAccount();
+account.deposit(100);
+System.out.println(account.getBalance());</code></pre>
+</div>
+<div class="col">
+
+<p>Output:</p>
+<pre><code class="language-text">100.0</code></pre>
+</div>
+</div>
+
+<h3>Important</h3>
+<p>The account balance cannot be changed directly.</p>
+<p>All changes must go through the class's methods.</p>
+
+</section>
+<section>
+
+
+<h1>Getter Naming Isn't Always get...</h1>
+<p>The usual getter pattern is:</p>
+<pre><code class="language-java">private String name;
+
+public String getName()
+{
+    return name;
+}</code></pre>
+<p>However, boolean values often use different names.</p>
+
+</section>
+<section>
+
+
+<h1>Boolean Values</h1>
+<p>Examples:</p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<pre><code class="language-java">private boolean active;
+
+public boolean isActive()
+{
+    return active;
+}</code></pre>
+</div>
+<div class="col">
+
+<pre><code class="language-java">private boolean enrolled;
+
+public boolean isEnrolled()
+{
+    return enrolled;
+}</code></pre>
+</div>
+</div>
+
+<p>When a variable represents a true/false condition, getters often begin with:</p>
+<ul>
+<li><code>is</code></li>
+<li><code>has</code></li>
+<li>Sometimes <code>can</code></li>
+</ul>
+<p>These getter names read more naturally in code.</p>
+
+</section>
+<section>
+
+
+<h1>Boolean Getters</h1>
+<p>Consider this class:</p>
+<pre><code class="language-java">private boolean fullTime;
+
+public boolean isFullTime()
+{
+    return fullTime;
+}</code></pre>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Using the getter:</p>
+<pre><code class="language-java">if (student.isFullTime())
+k{
+    System.out.println(&quot;Full-time student&quot;);
+}</code></pre>
+</div>
+<div class="col">
+
+<p>Or:</p>
+<pre><code class="language-java">private boolean honorsStudent;
+
+public boolean isHonorsStudent()
+{
+    return honorsStudent;
+}</code></pre>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Readability</h1>
+<p>The method call reads almost like an English sentence:</p>
+<pre><code class="language-java">student.isHonorsStudent()</code></pre>
+<p>This is one reason Java programmers often prefer <code>is...</code> getters for boolean values.</p>
+
+</section>
+<section>
+
+
+<h1>Another Common Pattern: has...</h1>
+<p>Sometimes a boolean field represents whether an object possesses something.</p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Example:</p>
+<pre><code class="language-java">private boolean parkingPermit;
+k
+public boolean hasParkingPermit()
+{
+    return parkingPermit;
+}</code></pre>
+</div>
+<div class="col">
+
+<p>Usage:</p>
+<pre><code class="language-java">if (student.hasParkingPermit())
+{
+    System.out.println(&quot;Allowed to park&quot;);
+}</code></pre>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Readability Summary</h1>
+<p>The getter does the same job as any other getter:</p>
+<ul>
+<li>Reads private data</li>
+<li>Returns a value</li>
+<li>Provides controlled access</li>
+</ul>
+<p>The naming is different because it makes the code easier to read.</p>
+
+</section>
+<section>
+
+
+<h1>Setters Still Follow the Normal Pattern</h1>
+<p>Even when getters use <code>is</code> or <code>has</code>, setters usually follow the standard naming convention.</p>
+<p>Example:</p>
+<pre><code class="language-java">private boolean active;
+
+public boolean isActive()
+{
+    return active;
+}
+
+public void setActive(boolean active)
+{
+    this.active = active;
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Set Method Unchanged</h1>
+<p>Notice:</p>
+<pre><code class="language-java">isActive()</code></pre>
+<p>and</p>
+<pre><code class="language-java">setActive(boolean active)</code></pre>
+<p>The getter changes, but the setter typically remains a <code>set...</code> method.</p>
+
+</section>
+<section>
+
+
+<h1>Setters/Getters Summary</h1>
+<p>Setters and getters are essential for <strong>encapsulation</strong> and <strong>controlled access to private data</strong>.</p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h3>Getter</h3>
+<pre><code class="language-java">public String getName()</code></pre>
+<ul>
+<li>Reads data</li>
+<li>Returns a value</li>
+<li>Provides controlled access</li>
+</ul>
+</div>
+<div class="col">
+
+<h3>Setter</h3>
+<pre><code class="language-java">public void setName(String name)</code></pre>
+<ul>
+<li>Updates data</li>
+<li>Can validate input</li>
+<li>Protects object integrity</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Setters/Getters Summary</h1>
+<h3>Common Java Pattern</h3>
+<pre><code class="language-java">private String name;
+
+public String getName() {
+    return name;
+}
+
+public void setName(String name) {
+    this.name = name;
+}</code></pre>
+<h3>Key Takeaway</h3>
+<p>Keep data <code>private</code> and expose it through well-designed methods whenever access is needed.</p>
+
+</section>
+<!-- /jinbot-student-slides -->
+      <section class="center lecture-ending" data-lecture-ending>
+        <h2>Return to lectures</h2>
+        <p><a href="../../index.html">All lectures</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="../../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../../assets/lecture/deck.js"></script>
+</body>
+</html>

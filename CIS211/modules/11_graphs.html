@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>Graph ADT</title>
+<link rel="stylesheet" href="../../assets/lecture/reading.css">
+<body class="module-reader">
+<header class="reader-header">
+<nav aria-label="Module navigation"><a href="../index.html">All lectures</a>
+<a href="10_trees.html">Previous module</a>
+<a href="12_exam_review.html">Next module</a></nav>
+<h1>Graph ADT</h1><p>CIS211</p>
+<details><summary>Jump to lecture</summary><ul>
+<li><a href="#11_01_graph_representations">01: Graph Fundamentals and Representations</a></li>
+<li><a href="#11_02_graph_traversal">02: Graph Traversal and Shortest Paths</a></li>
+<li><a href="#11_03_minimum_spanning_trees">03: Minimum Spanning Trees and Course Review</a></li>
+</ul></details></header>
+<main><article id="11_01_graph_representations">
+<header><h2>01: Graph Fundamentals and Representations</h2><a href="../lectures/11_01_graph_representations/lecture.html">View slides</a> · <a href="../lectures/11_01_graph_representations/print.html">Print handout</a></header>
+<section>
+<h1>01: Graph Fundamentals and Representations</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Distinguish directed, undirected, and weighted graphs</li>
+<li>Describe vertices, edges, degree, paths, cycles, and connectivity</li>
+<li>Compare adjacency matrices, adjacency lists, and edge lists</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What is a graph?</h1>
+<p>A graph <code>G = (V, E)</code> consists of a set of vertices and a set of edges.</p>
+<ul>
+<li>A <strong>vertex</strong> (or node) represents an entity.</li>
+<li>An <strong>edge</strong> connects two vertices, such as a road between intersections.</li>
+<li>A <strong>subgraph</strong> uses some or all of the original vertices and edges. Each retained edge has both endpoints in the subgraph.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why use the Graph ADT?</h1>
+<p>A graph models <strong>connections</strong> between entities. The application decides which connections to follow and what to compute from them.</p>
+<table>
+<thead>
+<tr>
+<th>Application</th>
+<th>What the graph represents</th>
+<th>What we can ask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Road navigation</td>
+<td>Intersections connected by roads</td>
+<td>Which route takes the least time?</td>
+</tr>
+<tr>
+<td>Course planning</td>
+<td>Courses connected by prerequisite links</td>
+<td>What must I complete before taking this course?</td>
+</tr>
+<tr>
+<td>Social networks</td>
+<td>People connected by friendships</td>
+<td>Which friends do two people have in common?</td>
+</tr>
+<tr>
+<td>Network design</td>
+<td>Sites connected by possible cable links</td>
+<td>How can we connect every site at the lowest total cost?</td>
+</tr>
+</tbody>
+</table>
+<p>The same graph can support several tasks. On a road map, you can list nearby intersections, check whether a destination is reachable, or find the fastest route.</p>
+
+</section>
+<section>
+
+
+<h1>Contrast with other data structures</h1>
+<p>Many structures we studied are organized around particular operations or access rules.</p>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Operations and access rules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stack</td>
+<td>Push, pop, and peek at the most recently added item (LIFO).</td>
+</tr>
+<tr>
+<td>Queue</td>
+<td>Enqueue at the back and dequeue from the front (FIFO).</td>
+</tr>
+<tr>
+<td>Binary search tree</td>
+<td>Use key ordering to guide search, insertion, and removal.</td>
+</tr>
+<tr>
+<td>Heap</td>
+<td>Peek at or remove the minimum or maximum, and restore heap order after updates.</td>
+</tr>
+</tbody>
+</table>
+<p>The Graph ADT provides operations such as adding an edge or retrieving neighbors. The same connections can then support different algorithms, depending on whether the problem calls for reachability, a shortest route, or a minimum-cost network.</p>
+
+</section>
+<section>
+
+
+<h1>Types of graphs</h1>
+<ul>
+<li><strong>Directed:</strong> <code>A -&gt; B</code> goes from <code>A</code> to <code>B</code>. A reverse edge can be stored separately.</li>
+<li><strong>Undirected:</strong> an edge connects its two endpoints in both directions.</li>
+<li><strong>Weighted:</strong> each edge carries a value such as cost, distance, or time.</li>
+<li><strong>Unweighted:</strong> path length is measured in edges.</li>
+</ul>
+<p>Direction and weights are independent choices.</p>
+
+</section>
+<section>
+
+
+<h1>Graph Examples</h1>
+<p><a href="https://visualgo.net/en/graphds?slide=1" target="_blank" rel="noopener noreferrer"><span>https://visualgo.net/en/graphds?slide=1</span></a></p>
+
+</section>
+<section>
+
+
+<h1>Adjacency, paths, and reachability</h1>
+<ul>
+<li>Two vertices are <strong>adjacent</strong> when a single edge joins them in the requested direction.</li>
+<li>A <strong>simple path</strong> follows edges without repeating vertices. Its length is the number of edges.</li>
+<li>A vertex is <strong>reachable</strong> from a source when a path leads from the source to it.</li>
+</ul>
+<p>With just <code>A -&gt; B</code> and <code>B -&gt; C</code>, <code>C</code> is reachable from <code>A</code> in two edges, and <code>B</code> is the only outgoing neighbor of <code>A</code>.</p>
+
+</section>
+<section>
+
+
+<h1>Cycles</h1>
+<p>A <strong>cycle</strong> follows one or more edges back to the starting vertex. It uses each edge once and repeats only the starting vertex.</p>
+<ul>
+<li><code>A -&gt; B -&gt; C -&gt; A</code> is a directed cycle when all three arrows exist.</li>
+<li>In an undirected graph, going out and back along the same edge does not form a cycle.</li>
+<li>An <strong>acyclic</strong> graph has no cycles. A <strong>DAG</strong> is a directed acyclic graph.</li>
+<li>An undirected <strong>tree</strong> is connected and acyclic. A <strong>forest</strong> is an undirected acyclic graph.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Connectivity</h1>
+<ul>
+<li>An undirected graph is <strong>connected</strong> when every pair of vertices has a path between them.</li>
+<li>A <strong>connected component</strong> is a maximal group of mutually reachable vertices in an undirected graph. An isolated vertex forms its own component.</li>
+<li>A directed graph is <strong>strongly connected</strong> when every vertex can reach every other vertex by following the arrows.</li>
+<li>It is <strong>weakly connected</strong> when it is connected after ignoring arrow directions. For example, <code>A -&gt; B -&gt; C</code> is weakly connected, and <code>C</code> cannot reach <code>A</code>.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Graph Implementation</h1>
+<p><a href="https://www.geeksforgeeks.org/graph-and-its-representations/" target="_blank" rel="noopener noreferrer"><span>https://www.geeksforgeeks.org/graph-and-its-representations/</span></a></p>
+
+</section>
+<section>
+
+
+<h1>Graph Illustration</h1>
+<p><img src="../lectures/11_01_graph_representations/images/directed-unweighted-graph-representations.png" alt="directed unweighted graph representations" /></p>
+
+</section>
+<section>
+
+
+<h1>Graph Illustration</h1>
+<p><img src="../lectures/11_01_graph_representations/images/undirected-unweighted-graph-representations.png" alt="undirected unweighted graph representations" /></p>
+
+</section>
+<section>
+
+
+<h1>Graph Illustration</h1>
+<p><img src="../lectures/11_01_graph_representations/images/undirected-weighted-graph-representations.png" alt="undirected weighted graph representations" /></p>
+
+</section>
+<section>
+
+
+<h1>Graph Illustration</h1>
+<p><img src="../lectures/11_01_graph_representations/images/directed-weighted-graph-representations.png" alt="directed weighted graph representations" /></p>
+
+</section>
+<section>
+
+
+<h1>Implementation Details</h1>
+<p>Let <code>V</code> be the number of vertices and <code>E</code> the number of edges.</p>
+<ul>
+<li>Adjacency Matrix
+<ul>
+<li><code>V × V</code> array with a row for the source and a column for the destination</li>
+</ul></li>
+<li>Adjacency List
+<ul>
+<li>One list per vertex storing its outgoing neighbors</li>
+</ul></li>
+<li>Edge List
+<ul>
+<li>One row per edge storing its endpoints and, for a weighted graph, its weight</li>
+</ul></li>
+</ul>
+<p>We'll focus on <strong>adjacency matrices</strong> and <strong>adjacency lists</strong> because many graph operations start at a vertex and need to find its neighbors or check for a direct edge. An edge list may have to scan all edges for those operations. <strong>Kruskal's algorithm</strong> is an exception. It processes all edges in weight order, so a sorted edge list is a natural fit.</p>
+
+</section>
+<section>
+
+
+<h1>Adjacency Matrix</h1>
+<ul>
+<li><strong>Fixed capacity.</strong> Each vertex needs a row and a column. If the graph outgrows the allocated capacity, create a larger matrix and copy the old entries.</li>
+<li><strong>Space for every pair.</strong> A matrix sized for <code>V</code> vertices uses <strong>O(V^2)</strong> space, even when the graph has few edges.</li>
+<li><strong>Check one neighbor.</strong> With the vertex indices known, read <code>edges[from][to]</code> in <strong>O(1)</strong> time.</li>
+<li><strong>List all neighbors.</strong> Scan all <strong>V</strong> cells in the source's row in <strong>O(V)</strong> time.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Adjacency List with an Array of Linked Lists</h1>
+<p>Use one array slot per vertex. Each slot holds a linked list of that vertex's outgoing neighbors.</p>
+<pre><code class="language-text">0: 1 -&gt; 2
+1: (empty)
+2: 1</code></pre>
+<ul>
+<li><strong>Direct indexing.</strong> With vertices numbered <code>0</code> through <code>V - 1</code>, <code>neighbors[from]</code> finds the source's list in <strong>O(1)</strong> time.</li>
+<li><strong>Flexible edge storage.</strong> Add an edge by inserting a node in the source's list. The lists can grow independently. Adding vertices beyond the array's capacity requires a larger array.</li>
+<li><strong>Space for existing edges.</strong> The array and its lists use <strong>O(V + E)</strong> space.</li>
+<li><strong>Check one neighbor.</strong> Find the source's list by index, then follow links until you find <code>to</code> or reach the end.</li>
+<li><strong>List all neighbors.</strong> Follow the links in the source's list to visit every outgoing neighbor.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Adjacency Matrix with a Map of Maps</h1>
+<p>A <code>Map&lt;Integer, Map&lt;Integer, Integer&gt;&gt;</code> stores a row for each source vertex. Each row maps a destination ID to its edge weight. Give every vertex a row, even if it has no outgoing edges.</p>
+<ul>
+<li><strong>Find the source row.</strong> With a <code>HashMap</code>, <code>edges.get(from)</code> typically takes <strong>O(1)</strong> time.</li>
+<li><strong>Flexible growth.</strong> Vertex IDs can be nonconsecutive. Add a vertex with an empty row and insert new edges into the appropriate rows.</li>
+<li><strong>Space for existing edges.</strong> Storing only existing edges uses <strong>O(V + E)</strong> space. Hash maps add per-entry overhead, so a two-dimensional array is often more compact when most pairs are connected.</li>
+<li><strong>Check one neighbor.</strong> With a <code>HashMap</code> at both levels, <code>edges.get(from).containsKey(to)</code> typically takes <strong>O(1)</strong> time for valid vertices and requires no iteration.</li>
+<li><strong>List all neighbors.</strong> Iterate over the entries in the source's row to visit its outgoing neighbors. A hash map does not guarantee their order.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Adjacency List with a Map of Lists</h1>
+<p>A <code>HashMap&lt;Integer, List&lt;Integer&gt;&gt;</code> uses each vertex ID as the key for its outgoing-neighbor list.</p>
+<ul>
+<li><strong>Direct key lookup.</strong> <code>neighbors.get(from)</code> typically finds the source's list in <strong>O(1)</strong> time. IDs like <code>10</code>, <code>42</code>, and <code>900</code> work as keys without assigning consecutive indices.</li>
+<li><strong>Flexible growth.</strong> Add a vertex by inserting a key with an empty neighbor list. The map grows as needed.</li>
+<li><strong>Space for actual edges.</strong> One list per vertex plus entries for existing neighbors uses <strong>O(V + E)</strong> space, which is useful for sparse graphs.</li>
+<li><strong>Check one neighbor.</strong> Find the source's list by key, then call <code>contains(to)</code>. An unsorted list may require a full scan.</li>
+<li><strong>List all neighbors.</strong> Iterate through the source's list to visit every outgoing neighbor.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Checking for a direct edge</h1>
+<p>For a directed, unweighted graph, assume <code>from</code> and <code>to</code> are valid vertices.</p>
+<p><strong>Adjacency matrix</strong></p>
+<pre><code class="language-java">// boolean[][] edges, indexed by vertex number
+return edges[from][to];</code></pre>
+<p><strong>Adjacency list backed by a map</strong></p>
+<pre><code class="language-java">// Map&lt;Integer, List&lt;Integer&gt;&gt; neighbors,
+// with one outgoing-neighbor list per vertex
+return neighbors.get(from).contains(to);</code></pre>
+<p>Either return statement can implement <code>isConnected(from, to)</code> when it checks for a direct edge.</p>
+
+</section>
+<section>
+
+
+<h1>Storing an undirected edge</h1>
+<ul>
+<li>Matrix: set both <code>edges[a][b]</code> and <code>edges[b][a]</code>.</li>
+<li>Adjacency list: add <code>b</code> to <code>a</code>'s list and <code>a</code> to <code>b</code>'s list.</li>
+<li>Edge list: store the pair once and check for the pair in either order when looking up the edge.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Representation trade-offs</h1>
+<p>A <strong>sparse</strong> graph contains relatively few of the possible edges. A <strong>dense</strong> graph contains many of them.</p>
+<table>
+<thead>
+<tr>
+<th>Representation</th>
+<th>Space</th>
+<th>Check for a direct edge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adjacency matrix</td>
+<td>O(V^2)</td>
+<td>O(1) with vertex indices</td>
+</tr>
+<tr>
+<td>Array of adjacency lists</td>
+<td>O(V + E)</td>
+<td>Scan the source's list</td>
+</tr>
+<tr>
+<td>Unsorted edge list</td>
+<td>O(E) for edge records</td>
+<td>Scan up to E edges</td>
+</tr>
+</tbody>
+</table>
+<p>An adjacency list makes it easy to iterate over actual neighbors. A matrix makes repeated direct-edge checks fast. In a weighted matrix, reserve a distinct value for a missing edge because zero can be a valid weight.</p>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Graphs model relationships using vertices and edges</li>
+<li>Direction and weights add information to connections</li>
+<li>Matrices, adjacency lists, and edge lists store the same relationships differently</li>
+<li>Representation choices affect memory and operation costs</li>
+</ul>
+
+</section>
+</article>
+<article id="11_02_graph_traversal">
+<header><h2>02: Graph Traversal and Shortest Paths</h2><a href="../lectures/11_02_graph_traversal/lecture.html">View slides</a> · <a href="../lectures/11_02_graph_traversal/print.html">Print handout</a></header>
+<section>
+<h1>02: Graph Traversal and Shortest Paths</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Trace breadth-first and depth-first search</li>
+<li>Connect queues and stacks to traversal order</li>
+<li>Distinguish traversal paths from weighted shortest paths</li>
+<li>Explore Dijkstra distance updates</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why mark vertices as visited?</h1>
+<p>A cycle can lead a traversal back to a vertex it has already seen.</p>
+<pre><code class="language-text">A -&gt; B -&gt; C -&gt; A</code></pre>
+<ul>
+<li>Start at <code>A</code>. Following each edge without tracking visits can repeat <code>A, B, C</code> indefinitely.</li>
+<li>Mark <code>A</code> as soon as it is discovered. When the traversal reaches <code>C</code> and sees the edge back to <code>A</code>, it skips <code>A</code>.</li>
+<li>Keep a shared set of discovered vertices for the whole traversal. This also prevents duplicate work when two branches lead to the same vertex.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>DFS and BFS</h1>
+<ul>
+<li>Breadth-first search (BFS) explores vertices in order of distance from the start, measured in edges.</li>
+<li>Depth-first search (DFS) follows one branch as far as it can before backtracking.</li>
+<li>Both track discovered vertices to handle cycles and converging paths.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>BFS explores by layers</h1>
+<ul>
+<li>Start at distance 0. Discover all vertices one edge away before exploring vertices two edges away.</li>
+<li>Each layer groups vertices by their distance from the source, measured in edges.</li>
+<li>On an unweighted subway map, BFS finds a route with the fewest links between stations. The fastest route may depend on travel times.</li>
+</ul>
+<p><img src="../lectures/11_02_graph_traversal/images/bfs-dfs-example.svg" alt="Start at A. A points to B and C, and both B and C point to D." /></p>
+<p>Start at <code>A</code> and consider <code>B</code> before <code>C</code>.</p>
+
+</section>
+<section>
+
+
+<h1>BFS Algorithm</h1>
+<ol type="1">
+<li>Mark the start vertex as discovered and enqueue it.</li>
+<li>Dequeue a vertex and examine its outgoing neighbors.</li>
+<li>For each undiscovered neighbor, mark it as discovered and enqueue it.</li>
+<li>Repeat until the queue is empty. This visits every vertex reachable from the start.</li>
+</ol>
+<p>Marking a vertex when it enters the queue keeps two neighbors from enqueueing it twice.</p>
+
+</section>
+<section>
+
+
+<h1>BFS in Java</h1>
+<p>Here and in DFS, <code>map</code> is a <code>Map&lt;T, List&lt;T&gt;&gt;</code> with an outgoing list for every vertex. The source is a valid vertex.</p>
+<pre><code class="language-java">void breadthFirstSearch(T source) {
+    HashMap&lt;T, Boolean&gt; visited = new HashMap&lt;&gt;();
+    Queue&lt;T&gt; queue = new LinkedList&lt;&gt;();
+    visited.put(source, true);
+    queue.add(source);
+
+    while (!queue.isEmpty()) {
+        T current = queue.remove();
+        System.out.println(current);
+        for (T next : map.get(current)) {
+            if (visited.putIfAbsent(next, true) == null) {
+                queue.add(next);
+            }
+        }
+    }
+}</code></pre>
+<p>Mark each vertex when it enters the queue so it is queued once.</p>
+
+</section>
+<section>
+
+
+<h1>Trace the BFS queue</h1>
+<p>The queue is FIFO, with the front on the left. Mark a vertex visited when it is enqueued.</p>
+<table>
+<thead>
+<tr>
+<th>Vertex processed</th>
+<th>Newly discovered</th>
+<th>Queue after processing</th>
+<th>Visited nodes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>A</td>
+<td>B, C</td>
+<td>B, C</td>
+<td>A, B, C</td>
+</tr>
+<tr>
+<td>B</td>
+<td>D</td>
+<td>C, D</td>
+<td>A, B, C, D</td>
+</tr>
+<tr>
+<td>C</td>
+<td>None. D is already discovered.</td>
+<td>D</td>
+<td>A, B, C, D</td>
+</tr>
+<tr>
+<td>D</td>
+<td>None</td>
+<td>Empty</td>
+<td>A, B, C, D</td>
+</tr>
+</tbody>
+</table>
+<p>BFS processes <strong>A, B, C, D</strong>. Marking <code>D</code> when it enters the queue lets us skip the second discovery through <code>C</code>.</p>
+
+</section>
+<section>
+
+
+<h1>DFS follows a branch</h1>
+<p><img src="../lectures/11_02_graph_traversal/images/bfs-dfs-example.svg" alt="Start at A. A points to B and C, and both B and C point to D." /></p>
+<p>Start at <code>A</code> and consider <code>B</code> before <code>C</code>. DFS follows the branch through <code>B</code> as far as it can, then backtracks to explore <code>C</code>.</p>
+
+</section>
+<section>
+
+
+<h1>DFS uses a stack</h1>
+<p>Recursion uses the call stack to remember where to resume in each neighbor list.</p>
+<pre><code class="language-text">dfs(u):
+    mark u as discovered
+    process u
+    for each outgoing neighbor v of u:
+        if v is undiscovered:
+            dfs(v)</code></pre>
+<p>An iterative DFS can keep the current vertex and its next neighbor on an explicit stack. Popping that frame is equivalent to returning from a recursive call.</p>
+
+</section>
+<section>
+
+
+<h1>Iterative DFS in Java</h1>
+<pre><code class="language-java">void depthFirstSearch(T source) {
+    HashMap&lt;T, Boolean&gt; visited = new HashMap&lt;&gt;();
+    Stack&lt;T&gt; stack = new Stack&lt;&gt;();
+    stack.push(source);
+
+    while (!stack.isEmpty()) {
+        T current = stack.pop();
+        if (visited.putIfAbsent(current, true) != null) {
+            continue;
+        }
+        System.out.println(current);
+        List&lt;T&gt; neighbors = map.get(current);
+        ListIterator&lt;T&gt; it = neighbors.listIterator(neighbors.size());
+        while (it.hasPrevious()) {
+            T next = it.previous();
+            if (!visited.containsKey(next)) {
+                stack.push(next);
+            }
+        }
+    }
+}</code></pre>
+<p>Push neighbors in reverse order so the first listed neighbor is processed first. This version marks a vertex when it is popped. If another branch already processed it, skip the duplicate entry before expanding its neighbors.</p>
+
+</section>
+<section>
+
+
+<h1>Trace the DFS stack</h1>
+<p>Use the same graph as BFS. The stack is LIFO, with the top on the left. Mark a vertex visited when it is first popped. Push neighbors in reverse order.</p>
+<table>
+<thead>
+<tr>
+<th>Vertex processed</th>
+<th>Neighbors pushed</th>
+<th>Stack after processing</th>
+<th>Visited nodes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>A</td>
+<td>A</td>
+<td>Empty</td>
+</tr>
+<tr>
+<td>A</td>
+<td>C, then B</td>
+<td>B, C</td>
+<td>A</td>
+</tr>
+<tr>
+<td>B</td>
+<td>D</td>
+<td>D, C</td>
+<td>A, B</td>
+</tr>
+<tr>
+<td>D</td>
+<td>None</td>
+<td>C</td>
+<td>A, B, D</td>
+</tr>
+<tr>
+<td>C</td>
+<td>None. D is already visited.</td>
+<td>Empty</td>
+<td>A, B, D, C</td>
+</tr>
+</tbody>
+</table>
+<p>DFS processes <strong>A, B, D, C</strong>. The stack puts <code>D</code> ahead of <code>C</code>, so DFS finishes the branch through <code>B</code> first.</p>
+
+</section>
+<section>
+
+
+<h1>Traversing disconnected graphs</h1>
+<ul>
+<li>From one source, BFS and DFS visit only the vertices reachable from it.</li>
+<li>To traverse an entire graph, scan its vertices and start a new search at each undiscovered vertex. Keep the same discovered set across searches.</li>
+<li>In an undirected graph, each new search visits one connected component.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Reconstructing a path</h1>
+<ul>
+<li>When a vertex is first discovered, record the vertex that led to it as its predecessor.</li>
+<li>To recover a path, follow predecessors backward from the destination to the source, then reverse the sequence.</li>
+<li>If the search finishes before discovering the destination, it is unreachable from the source.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>BFS versus DFS</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>BFS</th>
+<th>DFS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Worklist</td>
+<td>Queue (FIFO)</td>
+<td>Stack (LIFO) or recursion</td>
+</tr>
+<tr>
+<td>Next vertex</td>
+<td>Oldest pending vertex</td>
+<td>Most recently pushed vertex</td>
+</tr>
+<tr>
+<td>Search pattern</td>
+<td>Explore one distance layer at a time</td>
+<td>Follow a branch before backtracking</td>
+</tr>
+<tr>
+<td>Path found</td>
+<td>Fewest edges in an unweighted graph</td>
+<td>A path determined by neighbor order</td>
+</tr>
+</tbody>
+</table>
+<p>On the same example, BFS visits <strong>A, B, C, D</strong> and DFS visits <strong>A, B, D, C</strong>. Both use a visited map to avoid processing a vertex twice.</p>
+
+</section>
+<section>
+
+
+<h1>Fewest edges versus lowest cost</h1>
+<ul>
+<li><strong>DFS</strong> can find a route. The first route it finds depends on neighbor order.</li>
+<li><strong>BFS</strong> finds a route with the fewest edges. This also minimizes total cost when all edges have the same positive cost.</li>
+<li>When edge weights differ, compare the <strong>sum</strong> of the weights along each route.</li>
+</ul>
+<p><img src="../lectures/11_02_graph_traversal/images/dijkstra-example.svg" alt="Weighted directed graph with A to B costing 2, B to C costing 3, and A to C costing 9." /></p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Edges</th>
+<th>Total cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A -&gt; C</code></td>
+<td>1</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>A -&gt; B -&gt; C</code></td>
+<td>2</td>
+<td>2 + 3 = 5</td>
+</tr>
+</tbody>
+</table>
+<p>BFS prefers the first route by edge count. The second route has the lower total cost.</p>
+
+</section>
+<section>
+
+
+<h1>What Dijkstra tracks</h1>
+<p><a href="https://www.youtube.com/watch?v=pVfj6mxhdMw" target="_blank" rel="noopener noreferrer">Watch the Dijkstra's algorithm video</a></p>
+<p><a href="https://www.cs.usfca.edu/~galles/visualization/Dijkstra.html" target="_blank" rel="noopener noreferrer">Step through Dijkstra's algorithm interactively</a></p>
+<p>Dijkstra finds minimum-cost paths from one source when every edge weight is nonnegative.</p>
+<ul>
+<li><strong>Tentative distance:</strong> the best cost found so far. Start at 0 for the source and infinity for every other vertex.</li>
+<li><strong>Predecessor:</strong> the vertex that led to the current best route. Update it whenever the tentative distance improves.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Dijkstra vocabulary: Settle and relax</h1>
+<p><strong>Settle a vertex.</strong> Finalize its shortest distance from the source. Dijkstra does this when the vertex has the smallest tentative distance among those still waiting.</p>
+<p><strong>Relax an edge.</strong> Test whether reaching the destination through that edge gives a cheaper route. If so, update the destination's cost and predecessor.</p>
+<p><strong>Example.</strong> Once <code>B</code> is settled at cost 2, relax <code>B -&gt; C</code> (weight 3). The candidate cost is 5, so update <code>C</code> from 9 to 5.</p>
+
+</section>
+<section>
+
+
+<h1>Settle a vertex and relax its edges</h1>
+<ol type="1">
+<li>Remove the vertex <code>u</code> with the smallest tentative distance from the priority queue. Settle it.</li>
+<li>For each outgoing edge <code>u -&gt; v</code>, compute <code>distance[u] + weight(u, v)</code>. If that candidate is smaller than <code>distance[v]</code>, update the distance, predecessor, and queue.</li>
+<li>Repeat while there are reachable unsettled vertices. If searching for one destination, stop when it is settled. Unreachable vertices keep distance infinity.</li>
+</ol>
+<p>A negative edge could create a cheaper route after a vertex has already been settled. Dijkstra relies on nonnegative weights to rule that out.</p>
+
+</section>
+<section>
+
+
+<h1>Trace Dijkstra from A</h1>
+<p>Use the three edges from the route example. Each row shows the distances after relaxing the outgoing edges of the vertex just settled.</p>
+<table>
+<thead>
+<tr>
+<th>Just settled</th>
+<th>Cost to A</th>
+<th>Cost to B</th>
+<th>Cost to C</th>
+<th>Predecessor of C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>0</td>
+<td>Infinity</td>
+<td>Infinity</td>
+<td>None</td>
+</tr>
+<tr>
+<td>A</td>
+<td>0</td>
+<td>2</td>
+<td>9</td>
+<td>A</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0</td>
+<td>2</td>
+<td>5</td>
+<td>B</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0</td>
+<td>2</td>
+<td>5</td>
+<td>B</td>
+</tr>
+</tbody>
+</table>
+<p>The first route found to <code>C</code> costs 9. Relaxing <code>B -&gt; C</code> lowers it to 5. Follow predecessors <code>C, B, A</code> backward and reverse them to get <code>A -&gt; B -&gt; C</code>.</p>
+
+</section>
+<section>
+
+
+<h1>Dijkstra's final results</h1>
+<p>A full run of Dijkstra's algorithm computes the shortest cost from the source to <strong>every vertex</strong>. Unreachable vertices keep a cost of infinity and have no predecessor.</p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Shortest cost from A</th>
+<th>Predecessor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0</td>
+<td>None (source)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2</td>
+<td>A</td>
+</tr>
+<tr>
+<td>C</td>
+<td>5</td>
+<td>B</td>
+</tr>
+</tbody>
+</table>
+<p>To recover the shortest path to any reachable node, follow its predecessors back to the source, then reverse that sequence. For <code>C</code>, follow <code>C -&gt; B -&gt; A</code> backward to get <strong>A -&gt; B -&gt; C</strong>, with total cost <strong>5</strong>.</p>
+
+</section>
+<section>
+
+
+<h1>Time complexity</h1>
+<p>Let <code>V</code> be the number of vertices and <code>E</code> the number of edges.</p>
+<table>
+<thead>
+<tr>
+<th>Algorithm and representation</th>
+<th>Worst-case time</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BFS or DFS, adjacency lists</td>
+<td>O(V + E)</td>
+<td>Visit vertices and examine their stored neighbors.</td>
+</tr>
+<tr>
+<td>BFS or DFS, adjacency matrix</td>
+<td>O(V^2)</td>
+<td>Scan a row of V cells for each processed vertex.</td>
+</tr>
+<tr>
+<td>Dijkstra, adjacency lists and a binary heap</td>
+<td>O((V + E) log V)</td>
+<td>Examine edges and maintain tentative distances in the heap.</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>BFS explores nearby vertices first using a queue</li>
+<li>DFS explores a branch before backtracking using a stack or recursion</li>
+<li>Visited tracking prevents repeatedly processing vertices</li>
+<li>BFS finds shortest paths by edge count in unweighted graphs</li>
+<li>Dijkstra uses distance updates for graphs with nonnegative edge weights</li>
+</ul>
+
+</section>
+</article>
+<article id="11_03_minimum_spanning_trees">
+<header><h2>03: Minimum Spanning Trees and Course Review</h2><a href="../lectures/11_03_minimum_spanning_trees/lecture.html">View slides</a> · <a href="../lectures/11_03_minimum_spanning_trees/print.html">Print handout</a></header>
+<section>
+<h1>03: Minimum Spanning Trees and Course Review</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Distinguish connectivity and cycles</li>
+<li>Compare Kruskal and Prim strategies</li>
+<li>Review ADTs and their underlying implementations</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Minimum spanning trees</h1>
+<ul>
+<li>A <strong>spanning tree</strong> uses all the vertices of a connected, undirected graph and enough of its original edges to connect them without cycles.</li>
+<li>A spanning tree on <code>V</code> vertices has exactly <code>V - 1</code> edges.</li>
+<li>A <strong>minimum spanning tree</strong> (MST) minimizes the sum of the selected edge weights. Ties can produce more than one MST.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why use a minimum spanning tree?</h1>
+<p>Use an MST when <strong>every site needs a connection</strong> and the goal is to minimize the <strong>total cost of the links you build</strong>.</p>
+<ul>
+<li><strong>Campus networking:</strong> connect all buildings while minimizing cable installation cost.</li>
+<li><strong>Utilities:</strong> connect facilities through candidate routes whose costs vary by distance or terrain.</li>
+<li><strong>Network planning:</strong> use the minimum-cost tree as a baseline, then decide where backup links are worth the extra cost.</li>
+</ul>
+<p>A spanning tree gives exactly one route between any two sites. Losing one link splits the tree, so networks that need backup routes require additional links.</p>
+
+</section>
+<section>
+
+
+<h1>A network design example</h1>
+<p>Four sites need to be connected. Each edge weight is the cost of installing one link. Which links connect all four sites at the lowest total cost?</p>
+<p><img src="../lectures/11_03_minimum_spanning_trees/images/mst-example-graph.svg" alt="Weighted undirected graph with A-B costing 2, B-C costing 3, A-C costing 4, C-D costing 5, and B-D costing 7." /></p>
+<p>A spanning tree needs three links for these four sites. There can be several possible sets of three links.</p>
+
+</section>
+<section>
+
+
+<h1>Why avoid cycles?</h1>
+<ul>
+<li>A tree has exactly one simple path between any pair of vertices.</li>
+<li>Adding an edge between two vertices already connected in a tree creates a cycle.</li>
+<li>Removing one edge from a cycle preserves connectivity because the rest of the cycle supplies another route.</li>
+<li>A disconnected graph has no spanning tree covering all its vertices. A <strong>minimum spanning forest</strong> contains an MST for each connected component.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why choose the cheapest crossing edge?</h1>
+<p>Split the vertices into two groups. An edge that joins the groups is a <strong>crossing edge</strong>. A spanning tree needs at least one crossing edge.</p>
+<ul>
+<li>Take a cheapest crossing edge. If an MST already contains it, we can keep it.</li>
+<li>Otherwise, add it to an MST. This creates a cycle with another crossing edge on it.</li>
+<li>Remove that other crossing edge. The result is still a spanning tree, and its cost cannot increase because the edge we added was cheapest.</li>
+</ul>
+<p>This is the <strong>cut property</strong>. In Kruskal, one side can be a current component. In Prim, one side is the growing tree.</p>
+
+</section>
+<section>
+
+
+<h1>Kruskal's algorithm</h1>
+<p><a href="https://www.youtube.com/watch?v=71UQH7Pr9kU" target="_blank" rel="noopener noreferrer">Watch the Kruskal's algorithm video</a></p>
+<ol type="1">
+<li>Start with every vertex in its own component.</li>
+<li>Consider edges in increasing weight order. Accept an edge if it joins two different components, then merge those components.</li>
+<li>Stop after accepting <code>V - 1</code> edges in a connected graph. A disjoint-set structure (union-find) can track the components.</li>
+</ol>
+<p><strong>Why use an edge list?</strong> Kruskal is the first algorithm in this module that benefits from starting with an edge list. Store each undirected edge once as <code>(from, to, weight)</code> and sort the list by weight. Kruskal can then scan it in order and use union-find to decide which edges to accept.</p>
+
+</section>
+<section>
+
+
+<h1>Trace Kruskal</h1>
+<p>Process all edges in increasing order of weight.</p>
+<table>
+<thead>
+<tr>
+<th>Edge</th>
+<th>Cost</th>
+<th>Decision</th>
+<th>Components after the decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A-B</td>
+<td>2</td>
+<td>Accept</td>
+<td>{A, B}, {C}, {D}</td>
+</tr>
+<tr>
+<td>B-C</td>
+<td>3</td>
+<td>Accept</td>
+<td>{A, B, C}, {D}</td>
+</tr>
+<tr>
+<td>A-C</td>
+<td>4</td>
+<td>Skip. A and C are already connected.</td>
+<td>{A, B, C}, {D}</td>
+</tr>
+<tr>
+<td>C-D</td>
+<td>5</td>
+<td>Accept</td>
+<td>{A, B, C, D}</td>
+</tr>
+</tbody>
+</table>
+<p>Stop after three accepted edges. The total cost is <strong>2 + 3 + 5 = 10</strong>.</p>
+
+</section>
+<section>
+
+
+<h1>Prim's algorithm</h1>
+<p><a href="https://www.youtube.com/watch?v=cplfcGZmX7I" target="_blank" rel="noopener noreferrer">Watch the Prim's algorithm video</a></p>
+<ol type="1">
+<li>Start with any vertex.</li>
+<li>Choose the lightest edge from a vertex already in the growing tree to a vertex outside it.</li>
+<li>Add the edge and its outside vertex. Repeat until all vertices are included.</li>
+</ol>
+
+</section>
+<section>
+
+
+<h1>Trace Prim from D</h1>
+<p>At each step, look only at the edges that connect a vertex in the tree to a vertex outside it.</p>
+<table>
+<thead>
+<tr>
+<th>Vertices in the tree</th>
+<th>Eligible edges (cost)</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>{D}</td>
+<td>C-D (5), B-D (7)</td>
+<td>C-D (5)</td>
+</tr>
+<tr>
+<td>{C, D}</td>
+<td>B-C (3), A-C (4), B-D (7)</td>
+<td>B-C (3)</td>
+</tr>
+<tr>
+<td>{B, C, D}</td>
+<td>A-B (2), A-C (4)</td>
+<td>A-B (2)</td>
+</tr>
+</tbody>
+</table>
+<p>Prim finds the same tree as Kruskal here. Its chosen costs are 5, 3, and 2 because eligibility changes as the tree grows.</p>
+
+</section>
+<section>
+
+
+<h1>Compare the results</h1>
+<p><img src="../lectures/11_03_minimum_spanning_trees/images/mst-example-result.svg" alt="Blue edges A-B, B-C, and C-D form the minimum spanning tree. Dashed edges A-C and B-D were excluded." /></p>
+<ul>
+<li><strong>Kruskal</strong> joins separate components using the cheapest eligible edges across the graph.</li>
+<li><strong>Prim</strong> grows one tree using the cheapest edge from that tree to a new vertex.</li>
+<li>Both find a tree with minimum total weight. If weights tie, they can return different trees with the same minimum cost.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>MST versus shortest paths</h1>
+<ul>
+<li>In the example MST, traveling from <code>A</code> to <code>C</code> follows <code>A-B-C</code> and costs <strong>2 + 3 = 5</strong>.</li>
+<li>In the original graph, the direct <code>A-C</code> edge costs <strong>4</strong>. It gives the shortest route from <code>A</code> to <code>C</code>.</li>
+<li>An MST minimizes the total cost of the network. A shortest-path algorithm minimizes the cost of a route from a source.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Interactive MST visualization</h1>
+<p><a href="https://visualgo.net/en/mst?slide=1" target="_blank" rel="noopener noreferrer">Step through Prim's and Kruskal's algorithms on VisuAlgo</a></p>
+
+</section>
+<section>
+
+
+<h1>Semester Summary</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h2>ADTs</h2>
+<ul>
+<li>List</li>
+<li>Stack</li>
+<li>Queue</li>
+<li>Deque</li>
+<li>Set</li>
+<li>Map</li>
+<li>Trees (General, Binary, BST, AVL, Heap)</li>
+<li>Graphs (directed, undirected, weighted, unweighted, cyclic, acyclic)</li>
+</ul>
+</div>
+<div class="col">
+
+<h2>Implementations</h2>
+<ul>
+<li>Array</li>
+<li>SLL</li>
+<li>Circular Array</li>
+<li>DLL</li>
+<li>Circular SLL</li>
+<li>Circular DLL</li>
+<li>Hash Table</li>
+<li>Open hashing</li>
+<li>Closed hashing</li>
+<li>Arrays of Linked Lists</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Course review: choose the structure</h1>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Structure and operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process requests in arrival order</td>
+<td>Queue. Remove the oldest request first.</td>
+</tr>
+<tr>
+<td>Undo the most recent action</td>
+<td>Stack. Pop the latest action.</td>
+</tr>
+<tr>
+<td>Retrieve a value by key</td>
+<td>Map. Look up the key in a hash table or another map implementation.</td>
+</tr>
+<tr>
+<td>Repeatedly take the smallest priority</td>
+<td>Min-heap. Remove the minimum and restore heap order.</td>
+</tr>
+<tr>
+<td>Connect sites at minimum total cost</td>
+<td>Weighted graph. Use Prim or Kruskal to find an MST.</td>
+</tr>
+</tbody>
+</table>
+<p>Name the operations the application needs, then choose a representation that supports them efficiently.</p>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>A spanning tree connects all vertices without cycles</li>
+<li>An MST minimizes total edge weight in a connected undirected weighted graph</li>
+<li>Kruskal adds low-weight edges while avoiding cycles</li>
+<li>Prim grows a tree by connecting it to a new vertex</li>
+<li>ADTs describe behavior; representations determine implementation tradeoffs</li>
+</ul>
+
+</section>
+</article></main></body>
+
+</html>

@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>Circular Array implementation of the Queue ADT</title>
+<link rel="stylesheet" href="../../assets/lecture/reading.css">
+<body class="module-reader">
+<header class="reader-header">
+<nav aria-label="Module navigation"><a href="../index.html">All lectures</a>
+<a href="04_time_and_space_complexity.html">Previous module</a>
+<a href="06_doubly_linked_deque.html">Next module</a></nav>
+<h1>Circular Array implementation of the Queue ADT</h1><p>CIS211</p>
+<details><summary>Jump to lecture</summary><ul>
+<li><a href="#05_01_circular_array_queue">01: Queue ADT Implemented Using an Array</a></li>
+<li><a href="#05_02_circular_array_deque">02: Deque ADT Implemented Using an Array</a></li>
+</ul></details></header>
+<main><article id="05_01_circular_array_queue">
+<header><h2>01: Queue ADT Implemented Using an Array</h2><a href="../lectures/05_01_circular_array_queue/lecture.html">View slides</a> · <a href="../lectures/05_01_circular_array_queue/print.html">Print handout</a></header>
+<section>
+<h1>01: Queue ADT Implemented Using an Array</h1>
+
+</section>
+<section>
+
+
+<h1>What is a queue?</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/05_01_circular_array_queue/images/queue.jpg" alt="Queue illustration" /></p>
+</div>
+<div class="col">
+
+<p><img src="../lectures/05_01_circular_array_queue/images/queue2.jpg" alt="Queue illustration" /></p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Order</h1>
+<ul>
+<li>First In First Out (FIFO)</li>
+<li>LILO (last in last out)?
+<ul>
+<li>Same concept viewed differently - but no one ever says LILO</li>
+</ul></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Queue Operations Summary</h1>
+<p>A queue provides a small set of operations that allow us to maintain <strong>FIFO (First In, First Out)</strong> order.</p>
+<h3>Core Operations</h3>
+<p><strong>enqueue(item)</strong></p>
+<ul>
+<li>Adds a new item to the rear of the queue</li>
+</ul>
+<p><strong>dequeue()</strong></p>
+<ul>
+<li>Removes and returns the item at the front of the queue</li>
+</ul>
+<p><strong>peek()</strong></p>
+<ul>
+<li>Returns the front item without removing it</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Operations Example</h1>
+<p>Starting queue:</p>
+<pre><code class="language-text">Front → A  B  C ← Rear</code></pre>
+<p><code>enqueue(D)</code></p>
+<pre><code class="language-text">Front → A  B  C  D ← Rear</code></pre>
+<p><code>dequeue()</code></p>
+<pre><code class="language-text">Front → B  C  D ← Rear</code></pre>
+<p><code>peek()</code></p>
+<pre><code class="language-text">Returns B
+Queue remains unchanged</code></pre>
+
+</section>
+<section>
+
+
+<h1>Queue Operations Key Idea</h1>
+<p>Queues are intentionally simple:</p>
+<ul>
+<li>Add at the rear</li>
+<li>Remove from the front</li>
+<li>Preserve FIFO order</li>
+</ul>
+<div class="slide-footer">
+
+<p>Remember: We can only directly access the front and rear of a queue.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>What Are Queues Useful For?</h1>
+<p>Anything where <strong>FIFO (First In, First Out)</strong> order is required.</p>
+<div class="slide-footer">
+
+<p><a href="https://www.geeksforgeeks.org/applications-of-queue-data-structure/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/applications-of-queue-data-structure/</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>FIFO</h1>
+<p>A queue processes items in the same order they arrive:</p>
+<ol type="1">
+<li>First item added → first item removed</li>
+<li>Second item added → second item removed</li>
+<li>New items wait their turn at the back of the queue</li>
+</ol>
+
+</section>
+<section>
+
+
+<h1>FIFO Example</h1>
+<p>Think of a line at a coffee shop:</p>
+<ul>
+<li>New customers join the back of the line</li>
+<li>The customer who has waited the longest is served first</li>
+<li>Nobody can skip ahead</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>More FIFO Examples</h1>
+<p>Common real-world and computing examples:</p>
+<ul>
+<li><strong>Printer jobs</strong>: Documents are printed in the order they are submitted.</li>
+<li><strong>Customer service lines</strong>: The first customer in line is helped first.</li>
+<li><strong>Operating system scheduling</strong>: Tasks may wait in a queue for CPU time.</li>
+<li><strong>Network routers</strong>: Incoming packets are queued before transmission.</li>
+<li><strong>Web servers</strong>: Requests may be placed in a queue when traffic is high.</li>
+<li><strong>Breadth-First Search (BFS)</strong>: Uses a queue to visit nodes level by level.</li>
+<li><strong>Simulation systems</strong>: Model waiting lines such as airports, banks, and restaurants.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>FIFO Key Idea</h1>
+<blockquote>
+<p>Use a queue whenever <strong>fairness, arrival order, or sequential processing</strong> is important.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Queues in Coding Interviews</h1>
+<p>  Queues appear in many programming interview and coding challenge problems.   You do <strong>not</strong> need to memorize specific problems yet. Instead, learn to recognize situations where a queue is a natural fit.   A queue is often useful when:  </p>
+<ul>
+<li>Items must be processed in the order they arrive</li>
+<li>Requests need to wait their turn</li>
+<li>Tasks are completed one at a time</li>
+<li>New work is added to the back while older work is handled first</li>
+<li>Fairness is important</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Queue in Java</h1>
+<blockquote>
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/util/Queue.html</a></p>
+</blockquote>
+<ul>
+<li>It's an interface!
+<ul>
+<li>What are the implementing classes?</li>
+</ul></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>How to implement a Queue?</h1>
+<p class="fragment">
+Array
+</p>
+
+<p class="fragment">
+Linked Nodes
+</p>
+
+
+</section>
+<section>
+
+
+<h1>Pros and Cons of Each</h1>
+<h2>Arrays</h2>
+<ul>
+<li>Random access</li>
+<li>Less overhead</li>
+<li>Immutable</li>
+</ul>
+<h2>Linked Nodes</h2>
+<ul>
+<li>More overhead</li>
+<li>No random access</li>
+<li>Mutable</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Array Implementation of the Queue ADT</h1>
+
+</section>
+<section>
+
+
+<h1>Array</h1>
+<p>One simple way to implement a queue is with an array.</p>
+<p>Assume <strong>index 0 is the front of the queue</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+</tr>
+</tbody>
+</table>
+<p>Queue view:</p>
+<pre><code class="language-text">Front → A  B  C  D  E ← Rear</code></pre>
+
+</section>
+<section>
+
+
+<h1>Operations:</h1>
+<ul>
+<li><code>dequeue()</code> removes <strong>A</strong> from the front</li>
+<li><code>peek()</code> returns <strong>A</strong> without removing it</li>
+<li><code>enqueue(F)</code> adds <strong>F</strong> to the rear</li>
+</ul>
+<h3>Observation</h3>
+<p>The queue has a logical <strong>front</strong> and <strong>rear</strong>, even though it is stored in a simple array.</p>
+<div class="slide-footer">
+
+<p>Array indices and queue positions are not the same thing.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Arbitrary...</h1>
+<p>Is index 0 the front or the back? Actually, <strong>either choice works.</strong></p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Option 1:</p>
+<pre><code class="language-text">Front → [0][1][2][3][4] ← Rear</code></pre>
+</div>
+<div class="col">
+
+<p>Option 2:</p>
+<pre><code class="language-text">Rear → [0][1][2][3][4] ← Front</code></pre>
+</div>
+</div>
+
+<p>A queue only requires:</p>
+<ul>
+<li>Add at one end</li>
+<li>Remove from the other end</li>
+<li>Maintain FIFO order</li>
+</ul>
+<blockquote>
+<p>The computer does not care which end is called "front."</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Implementation Design Choice</h1>
+<p>The programmer simply needs to:</p>
+<ul>
+<li>Pick a convention</li>
+<li>Use it consistently</li>
+<li>Document the choice</li>
+</ul>
+<p>For now, we will typically assume:</p>
+<pre><code class="language-text">Front = Index 0
+Rear = Highest occupied index</code></pre>
+
+</section>
+<section>
+
+
+<h1>ADT Implementation</h1>
+<p>What problems arise when implementing a queue using an array?</p>
+<p>Suppose we dequeue the front element:</p>
+<p>Before:</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+</tr>
+</tbody>
+</table>
+<p>After <code>dequeue()</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td></td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Problems</h1>
+<h3>Problem 1: Wasted Space</h3>
+<p>The empty position at index 0 cannot be used unless we do something about it.</p>
+<h3>Problem #2: Shifting Elements</h3>
+<p>One solution is to shift everything left:</p>
+<pre><code class="language-text">B C D E</code></pre>
+<p>becomes</p>
+<pre><code class="language-text">Index 0 1 2 3
+Value B C D E</code></pre>
+
+</section>
+<section>
+
+
+<h1>Shifting is Inefficient</h1>
+<blockquote>
+<p>But shifting requires moving many elements.</p>
+</blockquote>
+<ul>
+<li>1 dequeue might move several values</li>
+<li>Large queues become inefficient</li>
+</ul>
+<h3>Discussion</h3>
+<p>If elements keep leaving the front and entering the rear:</p>
+<ul>
+<li>Empty spaces begin appearing</li>
+<li>Shifting is expensive</li>
+<li>We need a smarter solution</li>
+</ul>
+<p><strong>Question:</strong> How can we reuse the empty spots at the front without constantly shifting elements?</p>
+
+</section>
+<section>
+
+
+<h1>Implications of operations on both ends</h1>
+<ul>
+<li>Stacks use one end.</li>
+<li>Queues use opposite ends.</li>
+<li>Arrays may require shifting elements or wasting space.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>A Better Way - Circular Array!</h1>
+<p><img src="../lectures/05_01_circular_array_queue/images/circular-queue.png" alt="Circular Array Diagram" /></p>
+<div class="slide-footer">
+
+<p><a href="https://www.geeksforgeeks.org/circular-queue-set-1-introduction-array-implementation/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/circular-queue-set-1-introduction-array-implementation/</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Wrapping Around End of Array (length - 1)</h1>
+<p>Suppose we have an array of length 5:</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p>If our queue's rear is at index 4 and we add another element, we cannot move to index 5 because it does not exist.</p>
+<p>Instead, we want to "wrap around" to index 0.</p>
+<pre><code class="language-text">0 ← 1 ← 2 ← 3 ← 4
+↑                 ↓
+└─────────────────┘</code></pre>
+<p>A circular array treats the end and beginning as connected.</p>
+
+</section>
+<section>
+
+
+<h1>The Desired Wrapped Index</h1>
+<p>For an array of length 5:</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wrapped Index</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>Notice the repeating pattern:</p>
+<pre><code class="language-text">0 1 2 3 4
+0 1 2 3 4
+0 1 ...</code></pre>
+
+</section>
+<section>
+
+
+<h1>Implementation</h1>
+<p>Assuming we keep track of the rear in a variable.</p>
+<pre><code class="language-java">rear++;
+
+if (queue.length == rear) rear = 0;</code></pre>
+<ul>
+<li>This works, but it requires an extra if statement every time we advance the index.</li>
+<li>Code above does not contain a loop
+<ul>
+<li>It's <em><strong>O(1), not O(n)</strong></em>, but we could still think about how to improve it)</li>
+</ul></li>
+</ul>
+<blockquote>
+<p>Wouldn't it be nice if a mathematical operation could automatically produce the repeating pattern for us?</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Alternatively - use math!</h1>
+<h2>Modulo (%)</h2>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>The result repeats in a cycle.</p>
+<pre><code class="language-text">1 % 2 = 1
+2 % 2 = 0
+3 % 2 = 1
+4 % 2 = 0</code></pre>
+</div>
+<div class="col">
+
+<p>Another example:</p>
+<pre><code class="language-text">0 % 5 = 0
+1 % 5 = 1
+2 % 5 = 2
+3 % 5 = 3
+4 % 5 = 4
+5 % 5 = 0
+6 % 5 = 1</code></pre>
+</div>
+</div>
+
+<h3>Observation</h3>
+<p>The results repeat through a fixed range.</p>
+<p>This is exactly what we need for circular arrays.</p>
+
+</section>
+<section>
+
+
+<h1>Any Value % Any Value...</h1>
+<pre><code class="language-text">a % b</code></pre>
+<p>For positive values, the result is always in the range:</p>
+<pre><code class="language-text">[0, b - 1]</code></pre>
+<p>Examples:</p>
+<pre><code class="language-text">13 % 5 = 3
+8 % 5 = 3
+5 % 5 = 0</code></pre>
+<p>Since array indices run from:</p>
+<pre><code class="language-text">0 to array.length - 1</code></pre>
+<p>Modulo naturally produces valid array positions.</p>
+
+</section>
+<section>
+
+
+<h1>% array.length</h1>
+<p>If an array has length 5:</p>
+<pre><code class="language-java">index = index % array.length;</code></pre>
+<p>then:</p>
+<pre><code class="language-text">0 → 0
+1 → 1
+2 → 2
+3 → 3
+4 → 4
+5 → 0
+6 → 1
+7 → 2</code></pre>
+<p>The value stays within the legal index range and automatically wraps around.</p>
+
+</section>
+<section>
+
+
+<h1>Wrapping Around at the End of the Array</h1>
+<p>Assume: array.length == 5</p>
+<table>
+<thead>
+<tr>
+<th>Current Index</th>
+<th>Next Index</th>
+<th>Calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td><code>(0 + 1) % 5</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td><code>(1 + 1) % 5</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td><code>(2 + 1) % 5</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td><code>(3 + 1) % 5</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td><code>(4 + 1) % 5</code></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Circular Movement</h1>
+<pre><code class="language-text">0 → 1 → 2 → 3 → 4
+↑                 ↓
+└─────────────────┘</code></pre>
+<p>The rear index can continue increasing logically while modulo keeps the actual array index within bounds.</p>
+
+</section>
+<section>
+
+
+<h1>Big picture summary so far…</h1>
+<h2>ADTs</h2>
+<ul>
+<li>List</li>
+<li>Stack</li>
+<li>Queue</li>
+</ul>
+<h2>Implementations</h2>
+<ul>
+<li>Array</li>
+<li>SLL</li>
+<li>Circular Array</li>
+</ul>
+
+</section>
+</article>
+<article id="05_02_circular_array_deque">
+<header><h2>02: Deque ADT Implemented Using an Array</h2><a href="../lectures/05_02_circular_array_deque/lecture.html">View slides</a> · <a href="../lectures/05_02_circular_array_deque/print.html">Print handout</a></header>
+<section>
+<h1>02: Deque ADT Implemented Using an Array</h1>
+
+</section>
+<section>
+
+
+<h1>Double-Ended Queue</h1>
+<ul>
+<li>Pronounced "deck"</li>
+<li>Queue adds on one side and removes from the opposite side</li>
+<li>Deque adds from both sides and removes from both sides</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Deque ADT</h1>
+<ul>
+<li><code>java.util.Deque</code></li>
+</ul>
+<p><img src="../lectures/05_02_circular_array_deque/images/deque-interface.png" alt="Deque interface diagram" /></p>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/util/Deque.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/util/Deque.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>All Known Implementing Classes</h1>
+<ul>
+<li>ArrayDeque</li>
+<li>ConcurrentLinkedDeque</li>
+<li>LinkedBlockingDeque</li>
+<li>LinkedList</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Uses of deques</h1>
+<ul>
+<li>Browser history management</li>
+<li>Undo operations</li>
+<li>Breadth-first search (BFS)</li>
+<li>Task management systems</li>
+<li>Queueing systems</li>
+<li>Caching systems</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://www.geeksforgeeks.org/applications-advantages-and-disadvantages-of-deque/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/applications-advantages-and-disadvantages-of-deque/</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Let's just use an array</h1>
+<ul>
+<li>A circular array, since those are cool</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Wrapping Around End Index 0 (Negative Index)</h1>
+<p>Moving forward is easy.</p>
+<p>What happens if we move backwards?</p>
+<p>Suppose:</p>
+<pre><code class="language-java">front = 0;</code></pre>
+<p>We want the previous location to be:</p>
+<pre><code class="language-text">4</code></pre>
+<p>because:</p>
+<pre><code class="language-text">0 ← 1 ← 2 ← 3 ← 4
+↑                 ↓
+└─────────────────┘</code></pre>
+<p>However, moving backward introduces an issue with Java's modulo operator.</p>
+
+</section>
+<section>
+
+
+<h1>Possible Solution</h1>
+<p>As before, we could use a simple if statement</p>
+<pre><code class="language-java">front--;
+if (front == -1) front = deque.length - 1;</code></pre>
+<blockquote>
+<p>Can we do it mathematically?</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Only Using % Length</h1>
+<p>Assume: length = 5</p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0 % 5</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>1 % 5</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>2 % 5</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>3 % 5</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>4 % 5</code></td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>5 % 5</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>6 % 5</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>7 % 5</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>-1 % 5</code></td>
+<td><code>-1</code></td>
+</tr>
+<tr>
+<td><code>-2 % 5</code></td>
+<td><code>-2</code></td>
+</tr>
+<tr>
+<td><code>-3 % 5</code></td>
+<td><code>-3</code></td>
+</tr>
+<tr>
+<td><code>-4 % 5</code></td>
+<td><code>-4</code></td>
+</tr>
+<tr>
+<td><code>-5 % 5</code></td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="col">
+
+<p>Example:</p>
+<pre><code class="language-java">(0 - 1) % 5</code></pre>
+<p>Result:</p>
+<pre><code class="language-java">-1</code></pre>
+<p>But <code>-1</code> is not a valid array index.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Note</h1>
+<p>Java's modulo operator is technically a <strong>remainder operator</strong>.</p>
+<p>Java preserves the sign of the left operand:</p>
+<pre><code class="language-java">-1 % 5 == -1
+-2 % 5 == -2</code></pre>
+<p>Therefore:</p>
+<pre><code class="language-java">(0 - 1) % 5</code></pre>
+<p>does <strong>not</strong> wrap to 4.</p>
+<p>This surprises many programmers the first time they implement a circular array.</p>
+
+</section>
+<section>
+
+
+<h1>Fixing Negative Wraparound</h1>
+<p>A common solution is:</p>
+<pre><code class="language-java">(index - 1 + length) % length</code></pre>
+<p>Example:</p>
+<pre><code class="language-java">(0 - 1 + 5) % 5</code></pre>
+<pre><code class="language-text">4 % 5 = 4</code></pre>
+<p>Now we correctly wrap from:</p>
+<pre><code class="language-text">0 → 4</code></pre>
+<p>without producing a negative index.</p>
+
+</section>
+<section>
+
+
+<h1>Modulo in Other Languages</h1>
+<table>
+<thead>
+<tr>
+<th>Language / Definition</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java (remainder)</td>
+<td><code>-1 % 5</code></td>
+<td><code>-1</code></td>
+</tr>
+<tr>
+<td>C</td>
+<td><code>-1 % 5</code></td>
+<td><code>-1</code></td>
+</tr>
+<tr>
+<td>C++</td>
+<td><code>-1 % 5</code></td>
+<td><code>-1</code></td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td><code>-1 % 5</code></td>
+<td><code>-1</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>-1 % 5</code></td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td>Mathematical modulo</td>
+<td><code>-1 mod 5</code></td>
+<td><code>4</code></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Why Does This Matter?</h1>
+<p>A circular array implementation written in Python may work differently than the same code written in Java.</p>
+<p>Always verify how <code>%</code> behaves in the language you are using.</p>
+<h3>Takeaway</h3>
+<pre><code class="language-java">(index + 1) % length</code></pre>
+<p>works great for moving forward.</p>
+<p>For moving backward in Java:</p>
+<pre><code class="language-java">(index - 1 + length) % length</code></pre>
+<p>is usually the safest approach.</p>
+
+</section>
+<section>
+
+
+<h1>Wrapping Around Negative Index</h1>
+<p>For negative values, we can add <code>array.length</code> after using <code>%</code>.</p>
+<pre><code class="language-java">wrappedIndex = (index % array.length) + array.length;</code></pre>
+<p>Example:</p>
+<pre><code class="language-java">index = -1;
+array.length = 5;
+
+wrappedIndex = (-1 % 5) + 5;
+wrappedIndex = -1 + 5;
+wrappedIndex = 4;</code></pre>
+<p>This gives us the index we wanted:</p>
+<pre><code class="language-text">0 ← 1 ← 2 ← 3 ← 4
+↑                 ↓
+└─────────────────┘</code></pre>
+
+</section>
+<section>
+
+
+<h1>Why It Works</h1>
+<p>When Java produces a negative remainder:</p>
+<pre><code class="language-java">-1 % 5 == -1</code></pre>
+<p>adding the array length moves the result back into a positive range:</p>
+<pre><code class="language-java">-1 + 5 = 4</code></pre>
+<pre><code class="language-java">-2 + 5 = 3</code></pre>
+<pre><code class="language-java">-3 + 5 = 2</code></pre>
+<p>This lets us wrap around to the end of the array instead of producing an invalid index.</p>
+
+</section>
+<section>
+
+
+<h1>Using (index % array.length) + array.length</h1>
+<p>Assume: array.length = 5</p>
+<table>
+<thead>
+<tr>
+<th>Original Index</th>
+<th>Java Result (<code>index % 5</code>)</th>
+<th>After Adding Length</th>
+<th>Wrapped Index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-1</td>
+<td>-1</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>-2</td>
+<td>-2</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>-3</td>
+<td>-3</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>-4</td>
+<td>-4</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>-5</td>
+<td>0</td>
+<td>5</td>
+<td>5 ⚠</td>
+</tr>
+<tr>
+<td>-6</td>
+<td>-1</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>-7</td>
+<td>-2</td>
+<td>3</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Notice a Problem</h1>
+<p>For:</p>
+<pre><code class="language-java">-5</code></pre>
+<p>we get:</p>
+<pre><code class="language-java">(-5 % 5) + 5</code></pre>
+<pre><code class="language-text">0 + 5 = 5</code></pre>
+<p>But:</p>
+<pre><code class="language-text">5</code></pre>
+<p>is not a valid index in an array of length 5.</p>
+
+</section>
+<section>
+
+
+<h1>Better Solution</h1>
+<p>To guarantee a valid index every time:</p>
+<pre><code class="language-java">((index % array.length) + array.length) % array.length</code></pre>
+<p>Example:</p>
+<pre><code class="language-java">((-5 % 5) + 5) % 5</code></pre>
+<pre><code class="language-text">(0 + 5) % 5
+= 5 % 5
+= 0</code></pre>
+
+</section>
+<section>
+
+
+<h1>Takeaway</h1>
+<pre><code class="language-java">(index % length) + length</code></pre>
+<p>fixes many negative values, but not all.</p>
+<p>The fully safe circular-array formula is:</p>
+<pre><code class="language-java">((index % length) + length) % length</code></pre>
+<p>which always produces a value in the range:</p>
+<pre><code class="language-text">0 to length - 1</code></pre>
+
+</section>
+<section>
+
+
+<h1>Wrapping Around Both Ends</h1>
+<p>  Suppose we want an index to wrap whether it becomes:  </p>
+<ul>
+<li>Too large</li>
+<li>Negative  </li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Example</h1>
+<p>Array of length 5:   | Original Index | Desired Wrapped Index | |---|---| | 5 | 0 | | 6 | 1 | | 7 | 2 | | -1 | 4 | | -2 | 3 | | -5 | 0 | | -6 | 4 |  </p>
+
+</section>
+<section>
+
+
+<h1>Goal</h1>
+<p>  No matter what value we start with, we want a valid array index:  </p>
+<pre><code class="language-text">0 to 4</code></pre>
+<p> </p>
+
+</section>
+<section>
+
+
+<p> </p>
+<h1>Final Wrapped Index Formula</h1>
+<p> </p>
+<pre><code class="language-java">wrappedIndex =
+((index % array.length)
++ array.length)
+% array.length;</code></pre>
+<p>  This formula:  </p>
+<ul>
+<li>Handles positive indices</li>
+<li>Handles negative indices</li>
+<li>Keeps the result within array bounds</li>
+<li>Always returns a valid array index</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Example</h1>
+<p> </p>
+<pre><code class="language-java">index = -7;
+array.length = 5;</code></pre>
+<p> </p>
+<pre><code class="language-java">((-7 % 5) + 5) % 5</code></pre>
+<p> </p>
+<pre><code class="language-text">(-2 + 5) % 5
+= 3 % 5
+= 3</code></pre>
+<p>  Result:  </p>
+<pre><code class="language-text">3</code></pre>
+<p> </p>
+
+</section>
+<section>
+
+
+<p> </p>
+<h1>Examples of the Final Formula</h1>
+<p> </p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Assume: array.length = 5;</p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Original Index</th>
+<th>Wrapped Index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-7</td>
+<td>3</td>
+</tr>
+<tr>
+<td>-6</td>
+<td>4</td>
+</tr>
+<tr>
+<td>-5</td>
+<td>0</td>
+</tr>
+<tr>
+<td>-4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>-3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>-2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>-1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Key Idea</h1>
+<p>  The formula converts <strong>any integer</strong> into a valid array index in the range:  </p>
+<pre><code class="language-text">0 to array.length - 1</code></pre>
+<p>  This creates true wraparound behavior in both directions.</p>
+
+</section>
+</article></main></body>
+
+</html>

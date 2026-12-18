@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>03: Closed Hashing and Probing</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CIS211">
+  <meta name="jinbot-lecture-source" content="07_hash_tables/07_04_closed_hashing/lecture.md">
+  <meta name="jinbot-lecture-title" content="03: Closed Hashing and Probing">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../../assets/lecture/deck.css">
+</head>
+<body data-course="CIS211" data-course-title="Data Structures" data-module="Hash Table Implementation of the Dictionary/Map ADT" data-topic="07_04_closed_hashing" data-title="03: Closed Hashing and Probing">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+      <a href="../../modules/07_hash_tables.html#07_04_closed_hashing">Read Module</a>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CIS211</span><span class="separator">&rsaquo;</span><span id="module-name">Hash Table Implementation of the Dictionary/Map ADT</span><span class="separator">&rsaquo;</span><span id="lecture-title">03: Closed Hashing and Probing</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <a id="printBtn" href="print.html" title="Print handout" aria-label="Print handout"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></a>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<!-- jinbot-student-slides -->
+<section>
+<h1>03: Closed Hashing and Probing</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Recognize collisions and distinguish keys using equals().</li>
+<li>Trace linear probing, including wraparound.</li>
+<li>Search, update, and delete without breaking a probe sequence.</li>
+<li>Explain clustering and table capacity.</li>
+<li>Compare quadratic probing and double hashing.</li>
+<li>Connect probing to expected and amortized operation costs.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Equal Hash Codes Do Not Prove Equality</h1>
+<pre><code class="language-java">String a = &quot;FB&quot;;
+String b = &quot;Ea&quot;;
+// a.equals(b) is false.
+// Both strings have hashCode() == 2236.</code></pre>
+<ul>
+<li>Unequal keys are allowed to share a hash code.</li>
+<li>Compare keys using equals() after locating a candidate entry.</li>
+<li>Avoid modifying fields used by equals()/hashCode() while a key is stored.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#hashCode--" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#hashCode--</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Collisions</h1>
+<p>A table collision occurs when different keys map to the same array index.</p>
+<ul>
+<li>Equal hash codes produce the same index in our example.</li>
+<li>Different hash codes can also produce the same index.</li>
+<li>With table size 10: 15 % 10 = 5 and 25 % 10 = 5.</li>
+<li>More possible keys than slots means collisions cannot always be avoided.</li>
+</ul>
+<p>Good distribution reduces collisions; it does not eliminate them.</p>
+
+</section>
+<section>
+
+
+<h1>First-Letter Hash: A Concrete Example</h1>
+<p>Use a table of size 10 and insert these keys in the order shown.</p>
+<pre><code class="language-java">int index = key.charAt(0) % 10;</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>First-character value</th>
+<th>index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple</td>
+<td>A = 65</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Apricot</td>
+<td>A = 65</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Avocado</td>
+<td>A = 65</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td>B = 66</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Blueberry</td>
+<td>B = 66</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Blackberry</td>
+<td>B = 66</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Using the First Two Letters</h1>
+<p>Add the character values, then reduce to the table's range.</p>
+<pre><code class="language-java">int index = (key.charAt(0) + key.charAt(1)) % 10;</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Character-value sum</th>
+<th>index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple</td>
+<td>65 + 112 = 177</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Apricot</td>
+<td>65 + 112 = 177</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Avocado</td>
+<td>65 + 118 = 183</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td>66 + 97 = 163</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Blueberry</td>
+<td>66 + 108 = 174</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Blackberry</td>
+<td>66 + 108 = 174</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>What Are We Counting as a Collision?</h1>
+<p>For this comparison, count one collision whenever a key's starting index has already been produced by an earlier key.</p>
+<ul>
+<li>First letter: Apricot, Avocado, Blueberry, and Blackberry repeat an index: <strong>4 collisions</strong>.</li>
+<li>First two letters: Apricot, Banana, and Blackberry repeat an index: <strong>3 collisions</strong>.</li>
+<li>Avocado and Banana have different sums, but both map to index 3 after % 10.</li>
+<li>Using more characters improved this example, but did not eliminate collisions.</li>
+</ul>
+<p>These counts describe repeated starting indices, before resolving collisions. They do not count every occupied slot examined during probing.</p>
+<p>Next question: where should we store a key when its starting slot is occupied?</p>
+
+</section>
+<section>
+
+
+<h1>Closed Hashing: Entries Stay in the Table</h1>
+<ul>
+<li>Store entries directly in the table's array slots.</li>
+<li>Each slot holds at most one active entry.</li>
+<li>If the starting slot is occupied by another key, follow a <strong>probe sequence</strong> to examine other slots.</li>
+<li>The stored key lets us distinguish an existing mapping from a different key.</li>
+</ul>
+<p>Also called <strong>open addressing</strong>. Despite that name, it is the strategy we call closed hashing here.</p>
+
+</section>
+<section>
+
+
+<h1>Closed Hashing: Probing Within the Array</h1>
+<p><span class="image-options" style="background-color: #ffffff; margin-left: auto; margin-right: auto;"><img src="images/closed-hashing-linear-probing.png" alt="Closed hashing resolving collisions with linear probing" /></span></p>
+<p>The hash selects the starting slot; probing determines where a displaced entry goes.</p>
+
+</section>
+<section>
+
+
+<h1>Linear Probing</h1>
+<p>Examine consecutive slots, wrapping around at the array's end.</p>
+<pre><code class="language-java">int index = start;
+// After examining a slot:
+index = (index + 1) % tableSize;</code></pre>
+<ul>
+<li>For table size 10 and start 9: <strong>9, 0, 1, 2, ... , 8</strong>.</li>
+<li>A <strong>probe</strong> is one slot examination, including the starting slot.</li>
+<li>Stop after at most tableSize probes; never loop indefinitely.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Insert the Fruit Keys with Linear Probing</h1>
+<p>Use the first-letter hash and the same insertion order as before. Begin with an empty table of size 10.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Start</th>
+<th>Slots examined</th>
+<th>Stored at</th>
+<th>Probes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Apricot</td>
+<td>5</td>
+<td>5, 6</td>
+<td>6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Avocado</td>
+<td>5</td>
+<td>5, 6, 7</td>
+<td>7</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td>6</td>
+<td>6, 7, 8</td>
+<td>8</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Blueberry</td>
+<td>6</td>
+<td>6, 7, 8, 9</td>
+<td>9</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Blackberry</td>
+<td>6</td>
+<td>6, 7, 8, 9, 0</td>
+<td>0</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Searching Follows the Same Path</h1>
+<p>To find Blueberry, recompute its starting index: 66 % 10 = 6.</p>
+<table>
+<thead>
+<tr>
+<th>Probe</th>
+<th>Index</th>
+<th>Stored key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6</td>
+<td>Apricot</td>
+<td>Different key; continue</td>
+</tr>
+<tr>
+<td>2</td>
+<td>7</td>
+<td>Avocado</td>
+<td>Different key; continue</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8</td>
+<td>Banana</td>
+<td>Different key; continue</td>
+</tr>
+<tr>
+<td>4</td>
+<td>9</td>
+<td>Blueberry</td>
+<td>Match; return its value</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Use equals() to compare keys, not just hash codes.</li>
+<li>An entry's actual location may differ from its starting index.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>When Does a Search Stop?</h1>
+<ul>
+<li><strong>Matching key:</strong> return the associated value.</li>
+<li><strong>Never-used empty slot:</strong> the key is absent; stop.</li>
+<li><strong>Deleted slot:</strong> keep searching; the key may be farther along.</li>
+<li><strong>Probe limit reached:</strong> report that the key is absent.</li>
+</ul>
+<p>Example: search for Bilberry, starting at 6. Examine indices 6, 7, 8, 9, and 0, then find the never-used slot at 1: absent after <strong>6 probes</strong>.</p>
+<blockquote>
+<p>These rules assume deletion uses <strong>tombstones</strong>, as explained below. The stopping rule must agree with how remove() handles a vacated slot. More on this later!</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Inserting or Updating a Key</h1>
+<ul>
+<li>Follow the same probe sequence used for searches.</li>
+<li>If the key already exists, replace its value rather than adding a duplicate.</li>
+<li>If no matching key exists, insert into an available slot.</li>
+<li>If the sequence has no available slot, grow and rehash or report insertion failure.</li>
+</ul>
+<p>After deletions, remember the first deleted slot, but continue checking for an existing key before reusing it.</p>
+
+</section>
+<section>
+
+
+<h1>Why Deletion Needs Care</h1>
+<p>Suppose we remove Apricot from index 6 in our fruit table.</p>
+<ul>
+<li>Blueberry is still stored at index 9, but its search starts at 6.</li>
+<li>If index 6 becomes an ordinary empty slot, the search stops too early.</li>
+<li>The entry exists, yet the search incorrectly reports it missing.</li>
+</ul>
+<p>We must preserve the path that later searches follow. Simply setting a slot to null is unsafe if searches stop at null and displaced entries remain beyond that slot.</p>
+
+</section>
+<section>
+
+
+<h1>Search and Remove Must Agree</h1>
+<p>There is more than one valid deletion strategy:</p>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>What remove() does</th>
+<th>What search() must do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tombstones</td>
+<td>Mark the slot deleted; leave other entries in place</td>
+<td>Continue past deleted slots; stop at never-used slots</td>
+</tr>
+<tr>
+<td>Repair the cluster (linear probing)</td>
+<td>Clear the slot, then reinsert the following run of entries</td>
+<td>Stop at an empty slot because removal restored valid search paths</td>
+</tr>
+<tr>
+<td>Clear without repair</td>
+<td>Leave a hole and keep displaced entries where they are</td>
+<td>Cannot safely stop at that hole; may need to examine the full probe sequence</td>
+</tr>
+</tbody>
+</table>
+<p>We will use <strong>tombstones</strong> for the remaining examples. Clearing without repair sacrifices the early-stop benefit of an empty slot.</p>
+
+</section>
+<section>
+
+
+<h1>Tombstones: Deleted Is Not Never Used</h1>
+<p>A <strong>tombstone</strong> marks a slot that previously held an entry.</p>
+<table>
+<thead>
+<tr>
+<th>Slot state</th>
+<th>During search</th>
+<th>During insert/update</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Occupied</td>
+<td>Compare keys</td>
+<td>Update if the key matches</td>
+</tr>
+<tr>
+<td>Never used</td>
+<td>Stop: absent</td>
+<td>Insert if no reusable deleted slot was found</td>
+</tr>
+<tr>
+<td>Deleted</td>
+<td>Continue probing</td>
+<td>Remember as a reusable slot; keep checking for the key</td>
+</tr>
+</tbody>
+</table>
+<p>Deleting Apricot leaves a tombstone at 6, so a search can still reach Blueberry at 9.</p>
+<p>If the complete probe sequence is exhausted with no match, reuse a remembered tombstone if one exists. Periodic rebuilding clears accumulated tombstones.</p>
+
+</section>
+<section>
+
+
+<h1>Alternative: Repair After Removal</h1>
+<p>For <strong>linear probing</strong>, one straightforward alternative is to reinsert the entries after the removed slot.</p>
+<ol type="1">
+<li>Remove Apricot from index 6.</li>
+<li>Walk forward through the occupied run: 7, 8, 9, 0; stop at empty index 1.</li>
+<li>Remove and reinsert each encountered entry using its original hash and normal linear probing.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Before removal</th>
+<th>After repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Avocado</td>
+<td>7</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td>8</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Blueberry</td>
+<td>9</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Blackberry</td>
+<td>0</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>Index 0 is now empty, and no remaining key needs to search beyond it. No tombstone is needed. Removal may do more work immediately; this consecutive-run repair does not directly generalize to quadratic probing or double hashing.</p>
+
+</section>
+<section>
+
+
+<h1>Clustering</h1>
+<p>Linear probing can create long runs of occupied slots: <strong>primary clustering</strong>.</p>
+<ul>
+<li>Our fruit entries occupy 5, 6, 7, 8, 9, and 0: one cluster crossing the array boundary.</li>
+<li>A new key starting anywhere in that run must probe beyond it.</li>
+<li>Entries with different starting indices can join the same cluster.</li>
+<li>Larger clusters increase the number of probes for searches and insertions.</li>
+</ul>
+<p>Question: Why did Banana need 3 probes even though it was the first key whose starting index was 6?</p>
+
+</section>
+<section>
+
+
+<h1>Capacity and Load Factor</h1>
+<p>Let n be active entries and m be array capacity. <strong>Load factor = n / m</strong>.</p>
+<ul>
+<li>Our example: 6 / 10 = 0.60 (60%).</li>
+<li>At most m active entries fit in m slots.</li>
+<li>As the table fills, finding an available slot generally takes more probes.</li>
+<li>Tombstones also extend searches even though they are not active entries.</li>
+</ul>
+<p>Capacity is fixed for one array allocation; a resizable implementation can allocate a larger array and rehash the entries.</p>
+
+</section>
+<section>
+
+
+<h1>Other Probing Strategies</h1>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Candidate index for probe number i, starting at i = 0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear</td>
+<td>(start + i) % m</td>
+</tr>
+<tr>
+<td>Quadratic example</td>
+<td>(start + i * i) % m</td>
+</tr>
+<tr>
+<td>Double hashing</td>
+<td>(start + i * step) % m</td>
+</tr>
+</tbody>
+</table>
+<p>Use the same strategy for insertion, lookup, and deletion.</p>
+<p>These formulas describe the probe sequences; Java implementations must also handle integer overflow safely.</p>
+
+</section>
+<section>
+
+
+<h1>Quadratic Probing</h1>
+<p>Use square offsets from the original starting index.</p>
+<p>For start 9 and m = 10:</p>
+<table>
+<thead>
+<tr>
+<th>i</th>
+<th>Offset i squared</th>
+<th>Candidate index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>9</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+<td>8</td>
+</tr>
+<tr>
+<td>4</td>
+<td>16</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Avoids the consecutive runs produced by linear probing.</li>
+<li>Keys with the same start still follow the same sequence.</li>
+<li>This sequence does not visit every slot; table size and load restrictions matter.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Double Hashing</h1>
+<p>A second hash function determines a step size for each key.</p>
+<p>Example: start 9, step 3, and m = 10:</p>
+<p><strong>9, 2, 5, 8, 1, 4, 7, 0, 3, 6</strong></p>
+<ul>
+<li>Compute each candidate from (start + i * step) % m.</li>
+<li>Different keys sharing a start may have different steps.</li>
+<li>The step must be nonzero and relatively prime to m to visit every slot.</li>
+<li>With m = 10, use a step of 1, 3, 7, or 9. A step of 2 would visit only five slots.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://opendsa-server.cs.vt.edu/ODSA/Books/park-u/cs352-8c4e86db-183b-4e83-9e36-4b5e63f13d4a/spring-2024/Spring_1_DL/html/HashCImproved.html" target="_blank" rel="noopener noreferrer">https://opendsa-server.cs.vt.edu/ODSA/Books/park-u/cs352-8c4e86db-183b-4e83-9e36-4b5e63f13d4a/spring-2024/Spring_1_DL/html/HashCImproved.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Repeatable Hashing Recreates the Search Path</h1>
+<ul>
+<li>With the same key information, table size, and hash-function rules, we must get the same starting index and step size every time.</li>
+<li>Double hashing computes two values from the key: the starting index and the step. It does not mean hashing an unknown result again and hoping to find the entry.</li>
+<li>Insertion, search, and removal repeat those calculations to follow the same probe sequence.</li>
+</ul>
+<p>For start 9, step 3, and table size 10, every operation follows:</p>
+<p><strong>9, 2, 5, 8, 1, 4, 7, 0, 3, 6</strong></p>
+<p>We <strong>recompute the path from the key</strong>; we do not reverse the hash to recover the key. If the table size changes, rehash the stored entries so their locations match the new calculations.</p>
+
+</section>
+<section>
+
+
+<h1>Efficiency</h1>
+<p>Let n be the number of stored entries.</p>
+<table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th>Lookup</th>
+<th>Insert/update</th>
+<th>Remove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hash table, expected</td>
+<td>O(1)</td>
+<td>O(1) amortized</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Hash table, worst case</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Self-balancing search tree, worst case</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>Unsorted key-value list, worst case</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table>
+<p>Hash-table estimates assume good distribution and controlled load; hashing and key comparisons are treated as constant cost.</p>
+<p>List insertion/update includes checking whether the key already exists.</p>
+
+</section>
+<section>
+
+
+<h1>What Does O(1) Mean Here?</h1>
+<ul>
+<li>Expected O(1): the expected number of entries examined stays bounded as n grows, under suitable hashing and load assumptions.</li>
+<li>Amortized O(1) insertion: occasional resizing is spread across many insertions.</li>
+<li>Neither claim guarantees that every operation takes the same time.</li>
+<li>Hashing a string may itself take O(L), where L is its length.</li>
+</ul>
+<p>Question: How can one insertion cost O(n) while a sequence of insertions averages O(1) each?</p>
+
+</section>
+<section>
+
+
+<h1>Check Your Understanding</h1>
+<p>Use the fruit table after deleting Apricot with a tombstone at index 6.</p>
+<ul>
+<li>Which slots does a search for Blackberry examine?</li>
+<li>Why must a search continue past index 6?</li>
+<li>When inserting Blueberry again, why should we not immediately use that tombstone?</li>
+<li>If a new key starts at 5, which available slot can it reuse after confirming that its key is absent?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Closed hashing stores entries in the array and resolves collisions by probing.</li>
+<li>Linear probing checks consecutive slots and wraps around.</li>
+<li>Searches must follow the insertion sequence and compare keys.</li>
+<li>Search stopping rules depend on the deletion strategy.</li>
+<li>Tombstones preserve search paths; linear probing can instead repair the cluster.</li>
+<li>Clustering and high load increase probe counts.</li>
+<li>Quadratic probing and double hashing change the probe sequence.</li>
+<li>Expected and amortized costs describe different aspects of performance.</li>
+</ul>
+<p>Next lecture: separate chaining stores colliding entries outside the array slots.</p>
+
+</section>
+<!-- /jinbot-student-slides -->
+      <section class="center lecture-ending" data-lecture-ending>
+        <h2>Return to lectures</h2>
+        <p><a href="../../index.html">All lectures</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="../../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../../assets/lecture/deck.js"></script>
+</body>
+</html>

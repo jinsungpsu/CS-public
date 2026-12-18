@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>Array Implementation of the Stack Abstract Data Type (ADT)</title>
+<link rel="stylesheet" href="../../assets/lecture/reading.css">
+<body class="module-reader">
+<header class="reader-header">
+<nav aria-label="Module navigation"><a href="../index.html">All lectures</a>
+<a href="01_intro_to_adts.html">Previous module</a>
+<a href="03_linked_stack.html">Next module</a></nav>
+<h1>Array Implementation of the Stack Abstract Data Type (ADT)</h1><p>CIS211</p>
+<details><summary>Jump to lecture</summary><ul>
+<li><a href="#02_01_arraylist_interfaces_generics">01: ArrayList Review, Interfaces, Generics</a></li>
+<li><a href="#02_02_array_implementation_of_stack">02: Intro to Stack ADT and Array Implementation</a></li>
+</ul></details></header>
+<main><article id="02_01_arraylist_interfaces_generics">
+<header><h2>01: ArrayList Review, Interfaces, Generics</h2><a href="../lectures/02_01_arraylist_interfaces_generics/lecture.html">View slides</a> · <a href="../lectures/02_01_arraylist_interfaces_generics/print.html">Print handout</a></header>
+<section>
+<h1>01: ArrayList Review, Interfaces, Generics</h1>
+
+</section>
+<section>
+
+
+<h1>Abstract Data Type</h1>
+<p>By definition, it provides no implementation details</p>
+<h2>Java Interface</h2>
+<ul>
+<li>An interface in Java is an abstract type used to specify behavior.</li>
+</ul>
+<pre><code class="language-java">interface List {
+    ...
+}</code></pre>
+<div class="slide-footer">
+
+<p><a href="https://www.geeksforgeeks.org/interfaces-in-java/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/interfaces-in-java/</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Uses of Interfaces</h1>
+<ul>
+<li>Define a contract without providing implementation details</li>
+<li>Support abstraction by focusing on what an object does</li>
+<li>Enable polymorphism through a common interface type</li>
+<li>Allow a class to implement multiple interfacess can implement multiple interfaces</li>
+</ul>
+<p>Another way of thinking about it:</p>
+<blockquote>
+<p>An interface is a blue print for a class</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Implementing an Interface</h1>
+<ul>
+<li>Use the <code>implements</code> keyword</li>
+</ul>
+<pre><code class="language-java">class ArrayList implements List {
+    ...
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>From Previous List Example</h1>
+<ul>
+<li>List ADT - <strong>ABSTRACT</strong>
+<ul>
+<li>No implementation details!</li>
+<li><strong>EMPTY</strong> method bodies</li>
+</ul></li>
+</ul>
+<pre><code class="language-java">interface List {
+    public void add(int item);
+    public void remove(int item);
+    public int size();
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Example of List Implementation</h1>
+<ul>
+<li><code>implements</code> tells Java that <code>ArrayList</code> follows the <code>List</code> interface.</li>
+<li><code>ArrayList</code> must provide an implementation for every method declared in <code>List</code>.</li>
+<li>If any required method is missing, the class will not compile.</li>
+<li>This ensures that every <code>List</code> implementation provides the behavior defined by the interface.</li>
+</ul>
+<pre><code class="language-java">class ArrayList implements List {
+    // must implement all interface methods
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>java.util.List</h1>
+<ul>
+<li><code>List</code> is a real interface in the <code>java.util</code> package.</li>
+<li>It defines operations for working with ordered collections.</li>
+<li>Common implementations of <code>List</code> in <code>java.util</code>:
+<ul>
+<li><code>ArrayList</code></li>
+<li><code>LinkedList</code></li>
+</ul></li>
+<li>Code can use the <code>List</code> interface without depending on a specific implementation.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Polymorphism</h1>
+<pre><code class="language-java">List&lt;Integer&gt; numList = new ArrayList&lt;&gt;();
+List&lt;Integer&gt; numList2 = new LinkedList&lt;&gt;();</code></pre>
+<ul>
+<li><code>List</code>, <code>ArrayList</code>, and <code>LinkedList</code> are real types in the <code>java.util</code> package.</li>
+<li>Both variables have the type <code>List&lt;Integer&gt;</code>.</li>
+<li>The actual objects are different implementations of <code>List</code>.</li>
+<li>This allows code to work with any <code>List</code> implementation.</li>
+<li>One implementation can be replaced with another with little or no change to the rest of the code.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Generics</h1>
+<ul>
+<li>Generics are <strong>parameterized types</strong>.</li>
+<li>A type parameter acts like a placeholder for a data type.</li>
+<li>The actual type is specified when the class or interface is used.</li>
+</ul>
+<pre><code class="language-java">ArrayList&lt;String&gt; names;
+ArrayList&lt;Integer&gt; numbers;</code></pre>
+
+</section>
+<section>
+
+
+<h1>Generic Classes</h1>
+<pre><code class="language-java">ArrayList&lt;Integer&gt; myNums;
+ArrayList&lt;Character&gt; myLetters;</code></pre>
+<ul>
+<li>Generics allow classes and interfaces to work with different data types.</li>
+<li>The type inside <code>&lt; &gt;</code> specifies what kind of data can be stored.</li>
+<li><code>myNums</code> stores <code>Integer</code> objects.</li>
+<li><code>myLetters</code> stores <code>Character</code> objects.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Key Idea</h1>
+<blockquote>
+<p><strong>Generics allow you to write a class or interface once and use it with many different data types.</strong></p>
+</blockquote>
+<pre><code class="language-java">ArrayList&lt;Integer&gt; numbers;
+ArrayList&lt;String&gt; names;
+ArrayList&lt;Double&gt; prices;</code></pre>
+
+</section>
+<section>
+
+
+<h1>Why Generics?</h1>
+<ol type="1">
+<li><strong>Code reuse</strong> - One class can work with many different data types.</li>
+<li><strong>Type safety</strong> - Errors can be detected at compile time.</li>
+</ol>
+<pre><code class="language-java">ArrayList&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add(&quot;Alice&quot;);
+
+// names.add(123);   // Compile-time error</code></pre>
+
+</section>
+<section>
+
+
+<h1>Future Type Constraints</h1>
+<pre><code class="language-java">class ArrayStack&lt;E extends Comparable&lt;E&gt;&gt; {
+}</code></pre>
+<ul>
+<li>Generics can restrict what types are allowed.</li>
+<li><code>extends Comparable&lt;E&gt;</code> means the type must be comparable to other objects of the same type.</li>
+<li>This allows methods such as sorting or comparing values.</li>
+</ul>
+<pre><code class="language-java">ArrayStack&lt;Integer&gt; stack = new ArrayStack&lt;&gt;();</code></pre>
+
+</section>
+<section>
+
+
+<h1>Type Safety</h1>
+<pre><code class="language-java">ArrayList&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
+
+numbers.add(10);
+numbers.add(20);
+
+// numbers.add(&quot;Hello&quot;);   // Compile-time error</code></pre>
+<ul>
+<li>Generics restrict what types can be stored.</li>
+<li>The compiler catches type mismatches before the program runs.</li>
+<li>This helps prevent bugs and makes code more reliable.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Array Implementation of List ADT</h1>
+<blockquote>
+<p><strong>Note:</strong> This is NOT the java.util.List interface, we're practicing by creating our own version</p>
+</blockquote>
+<h2>Generic List Interface</h2>
+<pre><code class="language-java">interface List&lt;T&gt; {
+    public void add(T item);
+    public void remove(int index);
+    public int size();
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Implementation of List Using Array</h1>
+<blockquote>
+<p><strong>Note:</strong> Again - this is NOT the java.util.ArrayList class, we're practicing by creating our own version</p>
+</blockquote>
+<pre><code class="language-java">class ArrayList&lt;T&gt; implements List&lt;T&gt; {
+    ...
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Demo</h1>
+<blockquote>
+<p>In class demonstration working through examples and code live in class.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>java.util.ArrayList</h1>
+<blockquote>
+<p><a href="https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/ArrayList.java" target="_blank" rel="noopener noreferrer">java.util.ArrayList Source Code</a></p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>ArrayList Example</h1>
+<p>Suppose the internal array looks like this:</p>
+<pre><code class="language-text">Index:  0   1   2
+Value: [A] [B] [C]</code></pre>
+<p>The array is full.</p>
+
+</section>
+<section>
+
+
+<h1>Adding to a Full ArrayList</h1>
+<p>What happens when we execute:</p>
+<pre><code class="language-java">list.add(&quot;D&quot;);</code></pre>
+<p>The existing array cannot store another element because it has reached its capacity.</p>
+
+</section>
+<section>
+
+
+<h2>The ArrayList Must:</h2>
+<div class="columns-container cols-2">
+<div class="col">
+
+<ol type="1">
+<li>Create a larger array</li>
+<li>Copy all existing elements</li>
+<li>Add the new element</li>
+<li>Replace the old array</li>
+</ol>
+</div>
+<div class="col">
+
+<pre><code class="language-text">Old Array
+[A] [B] [C]
+
+↓
+
+New Array
+[A] [B] [C] [D] [ ] [ ]</code></pre>
+</div>
+</div>
+
+<blockquote>
+<p>To the programmer, it looks like the ArrayList grew. Internally, a completely new array was created.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Why Are Arrays Still Fixed Size?</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>The internal storage of an <code>ArrayList</code> is still an array.</p>
+<pre><code class="language-java">int[] numbers = new int[3];</code></pre>
+</div>
+<div class="col">
+
+<p>This array has space for exactly 3 elements.</p>
+<pre><code class="language-text">Index:  0   1   2
+Value: [ ] [ ] [ ]</code></pre>
+</div>
+</div>
+
+<p>We cannot change its size later:</p>
+<pre><code class="language-java">// Not legal Java
+numbers.resize(10);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Important Distinction</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<pre><code class="language-text">Array
+    Fixed Size
+
+ArrayList
+    Uses an Array
+    +
+    Creates Larger Arrays When Needed
+    +
+    Copies Existing Data</code></pre>
+</div>
+<div class="col">
+
+<ul>
+<li>Arrays remain fixed-size data structures.</li>
+<li>The JVM allocates a fixed block of contiguous memory when the array is created.</li>
+<li>An <code>ArrayList</code> provides the illusion of resizing by allocating new arrays behind the scenes.</li>
+</ul>
+</div>
+</div>
+
+<blockquote>
+<p>Arrays never grow. ArrayLists grow by replacing one array with another larger array.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Exceptions</h1>
+<p>You have already encountered exceptions such as:</p>
+<pre><code class="language-java">IndexOutOfBoundsException</code></pre>
+<ul>
+<li>An exception is simply an object that represents an error condition.</li>
+<li>Java provides many built-in exception classes.</li>
+<li>We can create and throw exception objects when a problem occurs.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Creating an Exception Object</h1>
+<p>The <code>throw</code> statement creates an exception object and stops normal execution.</p>
+<pre><code class="language-java">throw new IllegalStateException(&quot;Array is full!&quot;);</code></pre>
+<ul>
+<li><code>new</code> calls the exception's constructor.</li>
+<li>The constructor receives the error message.</li>
+<li>The exception object is then thrown.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why Throw an Exception?</h1>
+<p>Suppose a programmer tries to add an item to a full stack:</p>
+<pre><code class="language-java">stack.add(value);</code></pre>
+<p>As the designers of the class, we must decide what should happen.</p>
+<p>Possible choices:</p>
+<ul>
+<li>Throw an exception</li>
+<li>Return an error value</li>
+<li>Ignore the operation</li>
+</ul>
+<p>Different designs may make different choices.</p>
+
+</section>
+</article>
+<article id="02_02_array_implementation_of_stack">
+<header><h2>02: Intro to Stack ADT and Array Implementation</h2><a href="../lectures/02_02_array_implementation_of_stack/lecture.html">View slides</a> · <a href="../lectures/02_02_array_implementation_of_stack/print.html">Print handout</a></header>
+<section>
+<h1>02: Intro to Stack ADT and Array Implementation</h1>
+
+</section>
+<section>
+
+
+<h1>Balanced Brackets Problem</h1>
+<p>How would you program a solution to this problem?</p>
+<p>Determine if (), {}, [] are balanced.</p>
+<p>Examples:</p>
+<pre><code class="language-text">[()]{}{[()()]()}
+=&gt; Balanced
+
+[(])
+=&gt; Not Balanced</code></pre>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Valid Example (balanced)</p>
+<pre><code class="language-text">((()))</code></pre>
+</div>
+<div class="col">
+
+<p>Invalid Example (unbalanced)</p>
+<pre><code class="language-text">((())</code></pre>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>How Do We Solve This Problem?</h1>
+<p>To determine whether brackets are balanced, we need a way to:</p>
+<ul>
+<li>Remember opening brackets that have not yet been matched.</li>
+<li>Match each closing bracket with the <strong>most recently unmatched</strong> opening bracket.</li>
+<li>Process the symbols from left to right.</li>
+</ul>
+<p>Before writing code, we should think about what operations are needed.</p>
+<h2>Example</h2>
+<p>{ [ ( ) ] }</p>
+<p>The ')' must match the most recent unmatched '(' before we can match the remaining brackets.</p>
+
+</section>
+<section>
+
+
+<h1>Using an ADT to Solve Problems</h1>
+<p>An <strong>Abstract Data Type (ADT)</strong> focuses on:</p>
+<ul>
+<li>What data is stored.</li>
+<li>What operations are available.</li>
+<li>How the data is used.</li>
+</ul>
+<p>An ADT helps us think about the solution before worrying about implementation details.</p>
+<ul>
+<li>Common ADTs include <strong>Stacks</strong>, <strong>Queues</strong>, <strong>Lists</strong>, and <strong>Trees</strong>.</li>
+<li>As we become familiar with these ADTs, we can choose the one that best fits a problem.</li>
+<li>The right ADT can simplify both program design and algorithm development.</li>
+</ul>
+<p>These requirements closely match the operations of a <strong>Stack ADT</strong>.</p>
+
+</section>
+<section>
+
+
+<h1>Full Solution Later</h1>
+<h2>For now... introducing our first ADT</h2>
+<p>Technically, arrays and lists are ADT's also ... so kind of the third ADT, but first formal/new ADT</p>
+
+</section>
+<section>
+
+
+<h1>What is a Stack?</h1>
+<div class="columns-container cols-3">
+<div class="col">
+
+<p><img src="../lectures/02_02_array_implementation_of_stack/images/stack-books.jpg" alt="Image of stack of books" /></p>
+</div>
+<div class="col">
+
+<p><img src="../lectures/02_02_array_implementation_of_stack/images/stack-coins.jpg" alt="Image of stack of coins" /></p>
+</div>
+<div class="col">
+
+<p><img src="../lectures/02_02_array_implementation_of_stack/images/stack-boxes.jpg" alt="Image of stack of boxes" /></p>
+</div>
+</div>
+
+<blockquote>
+<p><em><strong>Natural</strong></em> way of interacting with these... on the top</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Stack ADT</h1>
+<p>Data:</p>
+<ul>
+<li>Collection of items</li>
+</ul>
+<p>Operations:</p>
+<ul>
+<li>push</li>
+<li>pop</li>
+<li>peek</li>
+</ul>
+<blockquote>
+<p>Not worried about <em><strong>implementation details</strong></em> just yet.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Stack Operations</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<ul>
+<li>push(item)
+<ul>
+<li>add to top</li>
+</ul></li>
+<li>pop()
+<ul>
+<li>remove from top</li>
+</ul></li>
+<li>peek()
+<ul>
+<li>inspect top</li>
+</ul></li>
+</ul>
+</div>
+<div class="col">
+
+<p><img src="../lectures/02_02_array_implementation_of_stack/images/stack-ops-summary.png" alt="Stack operations summary visualization pushing 2,3,4,5,6 then popping 6,5,4,3,2." /></p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Order of Operations</h1>
+<ul>
+<li>FILO
+<ul>
+<li>first in, last out</li>
+</ul></li>
+<li>LIFO
+<ul>
+<li>last in, first out</li>
+</ul></li>
+</ul>
+<blockquote>
+<p>Same thing, different perspective</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h2>Balanced Brackets Algorithm</h2>
+<pre><code class="language-text">Create an empty stack
+
+For each symbol in the expression
+
+    If symbol is an opening bracket
+        Push it onto the stack
+
+    Else if symbol is a closing bracket
+
+        If the stack is empty
+            Return &quot;Not Balanced&quot;
+
+        top = Pop from the stack
+
+        If top does not match symbol
+            Return &quot;Not Balanced&quot;
+
+If the stack is empty
+    Return &quot;Balanced&quot;
+Else
+    Return &quot;Not Balanced&quot;</code></pre>
+
+</section>
+<section>
+
+
+<h1>Interview Questions Using Stack</h1>
+<blockquote>
+<p>Data structures and algorithms are common topics in technical interviews. Understanding ADTs, data structures, and problem</p>
+</blockquote>
+<p>Some practice problems using stacks:</p>
+<ul>
+<li><a href="https://www.geeksforgeeks.org/top-50-problems-on-stack-data-structure-asked-in-interviews/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/top-50-problems-on-stack-data-structure-asked-in-interviews/</a></li>
+</ul>
+<p>All types of problems:</p>
+<ul>
+<li><a href="https://leetcode.com/" target="_blank" rel="noopener noreferrer">https://leetcode.com/</a></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>java.util.Stack</h1>
+<p>java.util.Stack documentation</p>
+<ul>
+<li><a href="https://docs.oracle.com/javase/8/docs/api/java/util/Stack.html" target="_blank" rel="noopener noreferrer">https://docs.oracle.com/javase/8/docs/api/java/util/Stack.html</a></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>java.util.Stack</h1>
+<pre><code class="language-java">Stack&lt;String&gt; stack = new Stack&lt;&gt;();
+
+stack.push(&quot;CS1&quot;);
+stack.push(&quot;CS2&quot;);
+
+System.out.println(stack.peek()); // CS2
+System.out.println(stack.pop());  // CS2
+System.out.println(stack.isEmpty()); // false</code></pre>
+
+</section>
+<section>
+
+
+<h1>Array List and Array Stack</h1>
+<ul>
+<li>Shaffer 4.1 General List</li>
+<li>Shaffer 4.1.1 Array List</li>
+<li>Shaffer 4.2 Stack</li>
+<li>Shaffer 4.2.1 Array Stack</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>ADT Focus</h1>
+<ul>
+<li>Use the Stack interface</li>
+<li>Implementation details remain hidden</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Arrays</h1>
+<ul>
+<li>Fixed size</li>
+<li>Contiguous memory</li>
+<li>Random access</li>
+</ul>
+<blockquote>
+<p><em><strong>Some of the most important concepts for the whole semester!</strong></em></p>
+</blockquote>
+<p><img src="../lectures/02_02_array_implementation_of_stack/images/arrays.png" alt="Array Visualization showing memory locations and indices" /></p>
+
+</section>
+<section>
+
+
+<h1>Fixed Size</h1>
+<ul>
+<li>The size of an array is determined when it is created.</li>
+<li>You cannot add or remove elements later.</li>
+<li>Example: <code>int[] scores = new int[5];</code></li>
+<li>This array will always store exactly 5 integers.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Contiguous Memory</h1>
+<ul>
+<li>Array elements are stored next to each other in memory.</li>
+<li>Because the elements are consecutive, the computer can quickly locate any element.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Random Access</h1>
+<ul>
+<li>Any element can be accessed directly using its index.</li>
+<li>The time required is the same whether the element is at the beginning, middle, or end of the array.</li>
+<li>Example:</li>
+</ul>
+<pre><code class="language-java">int[] scores = {85, 90, 78, 92, 88};
+
+System.out.println(scores[3]); // 92</code></pre>
+<ul>
+<li>The computer can jump directly to index <code>3</code> without checking the previous elements.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Making the connection</h1>
+<ul>
+<li>Stack is ADT</li>
+<li>Array will be <em>one possible implementation</em></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Implementing a Stack Using an Array</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Array</th>
+<th>Stack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Index 0: 5</td>
+<td>← Top (5)</td>
+</tr>
+<tr>
+<td>Index 1: 4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Index 2: 3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Index 3: 2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Index 4: 1</td>
+<td>Bottom (1)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Array</th>
+<th>Stack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Index 4: 5</td>
+<td>← Top (5)</td>
+</tr>
+<tr>
+<td>Index 3: 4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Index 2: 3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Index 1: 2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Index 0: 1</td>
+<td>Bottom (1)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Activity</h1>
+<p>Which Implementation Would You Choose? Suppose we frequently perform the following operations:</p>
+<ul>
+<li><code>push(item)</code></li>
+<li><code>pop()</code></li>
+<li><code>peek()</code></li>
+</ul>
+<p>With a partner, discuss:</p>
+<ol type="1">
+<li>Which stack implementation would you choose?</li>
+<li>Where would <code>push()</code> add a new element?</li>
+<li>Where would <code>pop()</code> remove an element?</li>
+</ol>
+<blockquote>
+<p>Be prepared to explain <strong>why</strong> your choice might be more efficient.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Which One Is Better?</h1>
+<p>Think about what happens when we:</p>
+<ul>
+<li>Add an item to the stack (<code>push</code>)</li>
+<li>Remove an item from the stack (<code>pop</code>)</li>
+</ul>
+<p>Do either of the array-based implementations require shifting elements?</p>
+
+</section>
+<section>
+
+
+<h1>Push/Pop Demonstrations</h1>
+<p>We will compare two ways to store a stack in an array:</p>
+<ol type="1">
+<li><strong>Top of stack at index 0</strong></li>
+<li><strong>Bottom of stack at index 0</strong></li>
+</ol>
+<p>Which implementation requires less work?</p>
+
+</section>
+<section>
+
+
+<h1>Top of Stack with Index at 0</h1>
+<p>Initial stack:</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Stack: Top → 1</p>
+
+</section>
+<section>
+
+
+<h1>push(2)</h1>
+<p>To place <code>2</code> on top, all existing elements must shift right.</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>2</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Stack: Top → 2, 1</p>
+
+</section>
+<section>
+
+
+<h1>push(3)</h1>
+<p>Again, existing elements must shift right.</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Stack: Top → 3, 2, 1</p>
+
+</section>
+<section>
+
+
+<h1>push(4)</h1>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Stack: Top → 4, 3, 2, 1</p>
+
+</section>
+<section>
+
+
+<h1>pop()</h1>
+<p>Removing the top item also requires shifting.</p>
+<p>Before:</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>After <code>pop()</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Every remaining element moves left.</p>
+
+</section>
+<section>
+
+
+<h1>Compare with alternative</h1>
+<h2>Bottom of Stack with Index at 0</h2>
+
+</section>
+<section>
+
+
+<h1>Initial State</h1>
+<p>Bottom and top are both at index 0.</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Stack: Top → 1</p>
+
+</section>
+<section>
+
+
+<h1>push(2)</h1>
+<p>Add the new item at the end.</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>1</td>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Stack: 1, 2 ← Top</p>
+
+</section>
+<section>
+
+
+<h1>push(3)</h1>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Stack: 1, 2, 3 ← Top</p>
+
+</section>
+<section>
+
+
+<h1>push(4)</h1>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Stack: 1, 2, 3, 4 ← Top</p>
+<ul>
+<li>No elements were shifted.</li>
+<li>We simply add the new item at the end.</li>
+<li>The top of the stack moves to index 3.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>pop()</h1>
+<p>Before:</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>After <code>pop()</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>No shifting required.</p>
+
+</section>
+<section>
+
+
+<h1>Which One Is Better?</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h2>Top = Index 0</h2>
+<ul>
+<li>push() requires shifting</li>
+<li>pop() requires shifting</li>
+<li>More work as the stack grows</li>
+</ul>
+</div>
+<div class="col">
+
+<h2>Bottom = Index 0</h2>
+<ul>
+<li>push() adds at the end</li>
+<li>pop() removes from the end</li>
+<li>No shifting required</li>
+</ul>
+</div>
+</div>
+
+<p>Which implementation would you choose?<br />
+<em>You don't have to answer, it's kind of a rhetorical question</em></p>
+
+</section>
+<section>
+
+
+<h1><em><strong>Preferred</strong></em> Implementation</h1>
+<p>Why store the <strong>bottom of the stack at index 0</strong>?</p>
+<ul>
+<li>No element shifting</li>
+<li>Simpler implementation</li>
+<li>Faster push() and pop()</li>
+<li><code>count</code> can track both the size and the next available position</li>
+</ul>
+<p>This is the approach we will use for our ArrayStack implementation</p>
+
+</section>
+<section>
+
+
+<h1><em><strong>Preferred</strong></em> - not the <strong>only</strong> or <strong>correct</strong> implementation</h1>
+<ul>
+<li>It's ONE way to implement a stack</li>
+<li>There are others</li>
+<li>Some are <em>better</em> than others in different ways</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Stack ADT and Array-Based Implementation</h1>
+<pre><code class="language-java">interface Stack&lt;T&gt; {
+    public void push(T item);
+    public T pop();
+    public T peek();
+}
+
+class ArrayStack&lt;T&gt; implements Stack&lt;T&gt; {
+    private final int DEFAULT_SIZE = 10;
+    private T[] stack;
+    private int count;
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Demo</h1>
+<blockquote>
+<p>In class demonstration working through examples and code live in class.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Following the Interface Contract</h1>
+<p>The interface, documentation, and comments often specify how a method must behave.</p>
+<p>For example, the documentation may state:</p>
+<ul>
+<li>Throw an exception when an operation is invalid.</li>
+<li>Return a special value in certain situations.</li>
+<li>Handle errors in a specific way.</li>
+</ul>
+<p>As programmers, we must follow those requirements.</p>
+
+</section>
+<section>
+
+
+<h1>Assignment Requirements</h1>
+<p>In future labs and assignments, you may be required to throw specific exceptions.</p>
+<ul>
+<li><p>If the specification says to throw an exception and your code does not, the program is not behaving as required and <strong>points may be deducted.</strong></p></li>
+<li><p>Always read the interface and documentation carefully before implementing a class.</p></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Design Decisions</h1>
+<pre><code class="language-java">void push(T item) throws IllegalStateException</code></pre>
+<p>By throwing an exception:</p>
+<ul>
+<li>We clearly communicate that something went wrong.</li>
+<li>Invalid operations are not silently ignored.</li>
+<li>Programmers using our class can choose how to respond.</li>
+</ul>
+<p>When creating our own classes, we often make these kinds of design decisions.</p>
+
+</section>
+<section>
+
+
+<h1>Exceptions</h1>
+<pre><code class="language-java">void push(T item) throws IllegalStateException;</code></pre>
+<ul>
+<li>This method may throw an <code>IllegalStateException</code>.</li>
+<li>The exception occurs when the stack is in an invalid state for the operation.</li>
+<li>In our implementation, that state is a full stack.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Throwing Exceptions</h1>
+<pre><code class="language-java">void push(T item) throws IllegalStateException {
+    if (count &gt;= stack.length) {
+        throw new IllegalStateException
+</code></pre>
+
+</section>
+</article></main></body>
+
+</html>

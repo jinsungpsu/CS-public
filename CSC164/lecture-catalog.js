@@ -3,274 +3,274 @@ window.LECTURE_CATALOG = {
   "title": "Computer Science II",
   "lectures": [
     {
-      "topic": "general_intro",
+      "topic": "01_01_general_intro",
       "title": "01: Intro to CSC164",
       "module": "Introduction to the Course and Object Oriented Programming",
-      "url": "lectures/general_intro/lecture.html"
+      "url": "lectures/01_01_general_intro/lecture.html"
     },
     {
-      "topic": "computers_and_programs",
+      "topic": "01_02_computers_and_programs",
       "title": "02: Computers and Programs",
       "module": "Introduction to the Course and Object Oriented Programming",
-      "url": "lectures/computers_and_programs/lecture.html"
+      "url": "lectures/01_02_computers_and_programs/lecture.html"
     },
     {
-      "topic": "intro_to_oop",
+      "topic": "01_03_intro_to_oop",
       "title": "03: Objects and Object Oriented Programming",
       "module": "Introduction to the Course and Object Oriented Programming",
-      "url": "lectures/intro_to_oop/lecture.html"
+      "url": "lectures/01_03_intro_to_oop/lecture.html"
     },
     {
-      "topic": "transition_to_java",
+      "topic": "01_04_transition_to_java",
       "title": "04: Transition from C++ to Java",
       "module": "Introduction to the Course and Object Oriented Programming",
-      "url": "lectures/transition_to_java/lecture.html"
+      "url": "lectures/01_04_transition_to_java/lecture.html"
     },
     {
-      "topic": "java_data_types_and_operations",
+      "topic": "01_05_java_data_types_and_operations",
       "title": "05: Java Data Types and Operations",
       "module": "Introduction to the Course and Object Oriented Programming",
-      "url": "lectures/java_data_types_and_operations/lecture.html"
+      "url": "lectures/01_05_java_data_types_and_operations/lecture.html"
     },
     {
-      "topic": "programming_and_debugging",
+      "topic": "02_01_programming_and_debugging",
       "title": "01: Programming and Debugging in Review",
       "module": "Introduction to Java",
-      "url": "lectures/programming_and_debugging/lecture.html"
+      "url": "lectures/02_01_programming_and_debugging/lecture.html"
     },
     {
-      "topic": "user_input",
+      "topic": "02_02_user_input",
       "title": "02: User Input",
       "module": "Introduction to Java",
-      "url": "lectures/user_input/lecture.html"
+      "url": "lectures/02_02_user_input/lecture.html"
     },
     {
-      "topic": "output_formatting",
+      "topic": "02_03_output_formatting",
       "title": "03: Output Formatting",
       "module": "Introduction to Java",
-      "url": "lectures/output_formatting/lecture.html"
+      "url": "lectures/02_03_output_formatting/lecture.html"
     },
     {
-      "topic": "java_errors",
+      "topic": "02_04_java_errors",
       "title": "04: Java Errors",
       "module": "Introduction to Java",
-      "url": "lectures/java_errors/lecture.html"
+      "url": "lectures/02_04_java_errors/lecture.html"
     },
     {
-      "topic": "control_structures01",
+      "topic": "03_01_control_structures01",
       "title": "01: Control Structures I",
       "module": "Java Arrays and Loops",
-      "url": "lectures/control_structures01/lecture.html"
+      "url": "lectures/03_01_control_structures01/lecture.html"
     },
     {
-      "topic": "control_structures02",
+      "topic": "03_02_control_structures02",
       "title": "02: Control Structures II",
       "module": "Java Arrays and Loops",
-      "url": "lectures/control_structures02/lecture.html"
+      "url": "lectures/03_02_control_structures02/lecture.html"
     },
     {
-      "topic": "arrays_loops",
+      "topic": "03_03_arrays_loops",
       "title": "03: Arrays",
       "module": "Java Arrays and Loops",
-      "url": "lectures/arrays_loops/lecture.html"
+      "url": "lectures/03_03_arrays_loops/lecture.html"
     },
     {
-      "topic": "functions_methods",
+      "topic": "04_01_functions_methods",
       "title": "01: Methods",
       "module": "Methods",
-      "url": "lectures/functions_methods/lecture.html"
+      "url": "lectures/04_01_functions_methods/lecture.html"
     },
     {
-      "topic": "debugging_tools",
+      "topic": "04_02_debugging_tools",
       "title": "02: Debugging I",
       "module": "Methods",
-      "url": "lectures/debugging_tools/lecture.html"
+      "url": "lectures/04_02_debugging_tools/lecture.html"
     },
     {
-      "topic": "stepin_out_callstack",
+      "topic": "04_03_stepin_out_callstack",
       "title": "03: Debugging II",
       "module": "Methods",
-      "url": "lectures/stepin_out_callstack/lecture.html"
+      "url": "lectures/04_03_stepin_out_callstack/lecture.html"
     },
     {
-      "topic": "oop_01",
+      "topic": "05_01_oop_01",
       "title": "01: Objects and Classes",
       "module": "Object Oriented Programming",
-      "url": "lectures/oop_01/lecture.html"
+      "url": "lectures/05_01_oop_01/lecture.html"
     },
     {
-      "topic": "oop_constructors",
+      "topic": "05_02_oop_constructors",
       "title": "02: Constructors",
       "module": "Object Oriented Programming",
-      "url": "lectures/oop_constructors/lecture.html"
+      "url": "lectures/05_02_oop_constructors/lecture.html"
     },
     {
-      "topic": "oop_visibility_modifiers",
+      "topic": "05_03_oop_visibility_modifiers",
       "title": "03: Visibility Modifiers",
       "module": "Object Oriented Programming",
-      "url": "lectures/oop_visibility_modifiers/lecture.html"
+      "url": "lectures/05_03_oop_visibility_modifiers/lecture.html"
     },
     {
-      "topic": "oop_setters_getters",
+      "topic": "05_04_oop_setters_getters",
       "title": "04: Setters and Getters",
       "module": "Object Oriented Programming",
-      "url": "lectures/oop_setters_getters/lecture.html"
+      "url": "lectures/05_04_oop_setters_getters/lecture.html"
     },
     {
-      "topic": "oop_arrays_objects",
+      "topic": "05_05_oop_arrays_objects",
       "title": "05: Arrays of Objects",
       "module": "Object Oriented Programming",
-      "url": "lectures/oop_arrays_objects/lecture.html"
+      "url": "lectures/05_05_oop_arrays_objects/lecture.html"
     },
     {
-      "topic": "oop_composition",
+      "topic": "05_06_oop_composition",
       "title": "06: Composition",
       "module": "Object Oriented Programming",
-      "url": "lectures/oop_composition/lecture.html"
+      "url": "lectures/05_06_oop_composition/lecture.html"
     },
     {
-      "topic": "oop_in_java",
+      "topic": "05_07_oop_in_java",
       "title": "07: Java Classes",
       "module": "Object Oriented Programming",
-      "url": "lectures/oop_in_java/lecture.html"
+      "url": "lectures/05_07_oop_in_java/lecture.html"
     },
     {
-      "topic": "oop_instance_static",
+      "topic": "05_08_oop_instance_static",
       "title": "08: Instance vs Static",
       "module": "Object Oriented Programming",
-      "url": "lectures/oop_instance_static/lecture.html"
+      "url": "lectures/05_08_oop_instance_static/lecture.html"
     },
     {
-      "topic": "oop_this_keyword",
+      "topic": "05_09_oop_this_keyword",
       "title": "09: The this Keyword",
       "module": "Object Oriented Programming",
-      "url": "lectures/oop_this_keyword/lecture.html"
+      "url": "lectures/05_09_oop_this_keyword/lecture.html"
     },
     {
-      "topic": "oop_constructor_chaining",
+      "topic": "05_10_oop_constructor_chaining",
       "title": "10: Constructor Chaining",
       "module": "Object Oriented Programming",
-      "url": "lectures/oop_constructor_chaining/lecture.html"
+      "url": "lectures/05_10_oop_constructor_chaining/lecture.html"
     },
     {
-      "topic": "oop_ref_params",
+      "topic": "05_11_oop_ref_params",
       "title": "11: Passing Objects as Parameters",
       "module": "Object Oriented Programming",
-      "url": "lectures/oop_ref_params/lecture.html"
+      "url": "lectures/05_11_oop_ref_params/lecture.html"
     },
     {
-      "topic": "oop_wrapper_classes",
+      "topic": "05_12_oop_wrapper_classes",
       "title": "12: Wrapper Classes",
       "module": "Object Oriented Programming",
-      "url": "lectures/oop_wrapper_classes/lecture.html"
+      "url": "lectures/05_12_oop_wrapper_classes/lecture.html"
     },
     {
-      "topic": "inheritance",
+      "topic": "06_01_inheritance",
       "title": "01: Inheritance in Java",
       "module": "More OOP: Inheritance",
-      "url": "lectures/inheritance/lecture.html"
+      "url": "lectures/06_01_inheritance/lecture.html"
     },
     {
-      "topic": "polymorphism",
+      "topic": "07_01_polymorphism",
       "title": "01: Polymorphism in Java",
       "module": "More OOP: Polymorphism",
-      "url": "lectures/polymorphism/lecture.html"
+      "url": "lectures/07_01_polymorphism/lecture.html"
     },
     {
-      "topic": "tech_trends",
+      "topic": "08_01_tech_trends",
       "title": "01: Technology Trends and Societal Impacts",
       "module": "Trends in Computing, Software, and the Internet",
-      "url": "lectures/tech_trends/lecture.html"
+      "url": "lectures/08_01_tech_trends/lecture.html"
     },
     {
-      "topic": "javaFX",
+      "topic": "09_01_javaFX",
       "title": "01: JavaFX Basics",
       "module": "Graphical User Interfaces (GUIs)",
-      "url": "lectures/javaFX/lecture.html"
+      "url": "lectures/09_01_javaFX/lecture.html"
     },
     {
-      "topic": "scenebuilder",
+      "topic": "09_02_scenebuilder",
       "title": "02: Building JavaFX Interfaces with SceneBuilder",
       "module": "Graphical User Interfaces (GUIs)",
-      "url": "lectures/scenebuilder/lecture.html"
+      "url": "lectures/09_02_scenebuilder/lecture.html"
     },
     {
-      "topic": "ui_ux_design",
+      "topic": "09_03_ui_ux_design",
       "title": "03: User Interfaces and User Experience Design",
       "module": "Graphical User Interfaces (GUIs)",
-      "url": "lectures/ui_ux_design/lecture.html"
+      "url": "lectures/09_03_ui_ux_design/lecture.html"
     },
     {
-      "topic": "event_driven",
+      "topic": "10_01_event_driven",
       "title": "01: Event Driven Programming",
       "module": "Event Driven Programming",
-      "url": "lectures/event_driven/lecture.html"
+      "url": "lectures/10_01_event_driven/lecture.html"
     },
     {
-      "topic": "listview",
+      "topic": "10_02_listview",
       "title": "02: ListView and Observable Lists: The Complete Guide",
       "module": "Event Driven Programming",
-      "url": "lectures/listview/lecture.html"
+      "url": "lectures/10_02_listview/lecture.html"
     },
     {
-      "topic": "add_remove_buttons",
+      "topic": "10_03_add_remove_buttons",
       "title": "03: Building a Functional Add/Remove Button System",
       "module": "Event Driven Programming",
-      "url": "lectures/add_remove_buttons/lecture.html"
+      "url": "lectures/10_03_add_remove_buttons/lecture.html"
     },
     {
-      "topic": "layouts",
+      "topic": "10_04_layouts",
       "title": "04: JavaFX Layouts and Visual Design",
       "module": "Event Driven Programming",
-      "url": "lectures/layouts/lecture.html"
+      "url": "lectures/10_04_layouts/lecture.html"
     },
     {
-      "topic": "fileio",
+      "topic": "11_01_fileio",
       "title": "01: File Input and Exceptions",
       "module": "Input/Output and Exceptions",
-      "url": "lectures/fileio/lecture.html"
+      "url": "lectures/11_01_fileio/lecture.html"
     },
     {
-      "topic": "reading_text",
+      "topic": "11_02_reading_text",
       "title": "02: Reading and Parsing Text Files",
       "module": "Input/Output and Exceptions",
-      "url": "lectures/reading_text/lecture.html"
+      "url": "lectures/11_02_reading_text/lecture.html"
     },
     {
-      "topic": "csv_files",
+      "topic": "11_03_csv_files",
       "title": "03: Processing CSV Files",
       "module": "Input/Output and Exceptions",
-      "url": "lectures/csv_files/lecture.html"
+      "url": "lectures/11_03_csv_files/lecture.html"
     },
     {
-      "topic": "writing_files",
+      "topic": "11_04_writing_files",
       "title": "04: Writing Text Files",
       "module": "Input/Output and Exceptions",
-      "url": "lectures/writing_files/lecture.html"
+      "url": "lectures/11_04_writing_files/lecture.html"
     },
     {
-      "topic": "exam1_review",
+      "topic": "12_01_exam1_review",
       "title": "01: CSC164 Exam 1 Review",
       "module": "Exam Review",
-      "url": "lectures/exam1_review/lecture.html"
+      "url": "lectures/12_01_exam1_review/lecture.html"
     },
     {
-      "topic": "exam2_review",
+      "topic": "12_02_exam2_review",
       "title": "02: CSC164 Exam 2 Review",
       "module": "Exam Review",
-      "url": "lectures/exam2_review/lecture.html"
+      "url": "lectures/12_02_exam2_review/lecture.html"
     },
     {
-      "topic": "exam3_review",
+      "topic": "12_03_exam3_review",
       "title": "03: CSC164 Exam 3 Review",
       "module": "Exam Review",
-      "url": "lectures/exam3_review/lecture.html"
+      "url": "lectures/12_03_exam3_review/lecture.html"
     },
     {
-      "topic": "exam4_review",
+      "topic": "12_04_exam4_review",
       "title": "04: CSC164 Exam 4 Review",
       "module": "Exam Review",
-      "url": "lectures/exam4_review/lecture.html"
+      "url": "lectures/12_04_exam4_review/lecture.html"
     }
   ]
 };

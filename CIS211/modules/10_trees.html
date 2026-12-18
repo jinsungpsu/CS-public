@@ -1,0 +1,2286 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>Tree ADT</title>
+<link rel="stylesheet" href="../../assets/lecture/reading.css">
+<body class="module-reader">
+<header class="reader-header">
+<nav aria-label="Module navigation"><a href="../index.html">All lectures</a>
+<a href="09_sorting_algorithms.html">Previous module</a>
+<a href="11_graphs.html">Next module</a></nav>
+<h1>Tree ADT</h1><p>CIS211</p>
+<details><summary>Jump to lecture</summary><ul>
+<li><a href="#10_01_tree_fundamentals">01: Tree Fundamentals and Representations</a></li>
+<li><a href="#10_02_binary_search_trees">02: Binary Trees and Binary Search Trees</a></li>
+<li><a href="#10_03_avl_trees">03: AVL Trees: Balanced Search and Linked Nodes</a></li>
+<li><a href="#10_04_heaps">04: Binary Heaps: Priority Queues and Array Storage</a></li>
+</ul></details></header>
+<main><article id="10_01_tree_fundamentals">
+<header><h2>01: Tree Fundamentals and Representations</h2><a href="../lectures/10_01_tree_fundamentals/lecture.html">View slides</a> · <a href="../lectures/10_01_tree_fundamentals/print.html">Print handout</a></header>
+<section>
+<h1>01: Tree Fundamentals and Representations</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Define roots, nodes, edges, and leaves</li>
+<li>Describe hierarchy and recursive subtrees</li>
+<li>Explore general tree representations</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>A Tree Example</h1>
+<p><span class="image-options image-sized" style="width: 600px; margin-left: auto; margin-right: auto;"><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-example.svg" alt="Six circular nodes with black labels and straight parent-child connections" /></span></p>
+<p>We will reuse these six labeled nodes to describe relationships, paths, depth, and height. The labels do not imply a sorting rule.</p>
+
+</section>
+<section>
+
+
+<h1>Data Structure Tree vs. Natural Tree</h1>
+<ul>
+<li>We usually draw the root at the top and its descendants below it</li>
+<li>A connection downward represents a parent-child relationship</li>
+<li>The root has no parent; the drawing's orientation is only a convention</li>
+<li>Folder structures and organizational charts are familiar examples of hierarchies</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Nodes: The Items in the Tree</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-node.svg" alt="E highlighted as one of six nodes" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A <strong>node</strong>, also called a <strong>vertex</strong>, represents one item in the structure</li>
+<li>It can store a key or payload, such as a number, folder name, or record</li>
+<li>It also participates in relationships with other nodes</li>
+<li>Our example has six nodes: A, B, C, D, E, and F</li>
+</ul>
+<p>Two different nodes can store equal values; node identity and stored value are different ideas.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Edges: The Connections Between Nodes</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-edge.svg" alt="The edge connecting parent A to child B" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>An <strong>edge</strong> connects a parent to one of its immediate children</li>
+<li>A → B is one edge; A → B → E uses two edges</li>
+<li>In linked storage, an edge can be represented by a child reference</li>
+<li>In array storage, an edge can be implied by indices rather than stored as a separate object</li>
+</ul>
+<p>Our example has five edges connecting its six nodes.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Root: Where the Hierarchy Starts</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-root.svg" alt="Root A above all other nodes" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>The <strong>root</strong> is the one node with no parent: A in our example</li>
+<li>Every other node can be reached by following child links from the root</li>
+<li>A nonempty rooted tree has exactly one root; an empty tree has none</li>
+<li>A one-node tree's only node is both its root and a leaf</li>
+</ul>
+<p>Root describes a structural role, not the smallest or largest key. Updates can change which node is the root.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Parents, Children, and Siblings</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-family.svg" alt="B as parent of sibling nodes D and E" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parent</td>
+<td>Node immediately above another</td>
+<td>B is E's parent</td>
+</tr>
+<tr>
+<td>Child</td>
+<td>Node immediately below another</td>
+<td>E is B's child</td>
+</tr>
+<tr>
+<td>Siblings</td>
+<td>Different nodes with the same parent</td>
+<td>D and E are siblings</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A node can have multiple children, but only one parent in a rooted tree</li>
+<li>F is B's descendant, but not B's immediate child</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Ancestors and Descendants</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-ancestors.svg" alt="Ancestors A, B and E on the path to F" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li><strong>Ancestors:</strong> the parent, grandparent, and other nodes toward the root</li>
+<li><strong>Descendants:</strong> children, grandchildren, and other nodes below a node</li>
+<li>F's ancestors are E, B, and A; B's descendants are D, E, and F</li>
+<li>C and F are not ancestors or descendants of each other</li>
+</ul>
+<p>Here, ancestors and descendants exclude the node itself. A subtree rooted at a node includes that node.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Tree defined</h1>
+<ul>
+<li>A rooted tree has one root and no cycles</li>
+<li>Every other node has exactly one parent</li>
+<li>Every node is reachable from the root by one unique path</li>
+<li>A nonempty tree with n nodes has n − 1 edges</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Leaves and Internal Nodes</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-leaves.svg" alt="Leaves C, D and F distinguished from internal nodes A, B and E" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A <strong>leaf</strong> has no children: C, D, and F in our example</li>
+<li>An <strong>internal node</strong> has at least one child: A, B, and E</li>
+<li>The root can be an internal node or, in a one-node tree, a leaf</li>
+<li>Adding or removing children can change whether a node is a leaf</li>
+</ul>
+<p>A node with only one child is still an internal node.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Degree: How Many Children?</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-degree.svg" alt="Number of children labeled below every node" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>In this rooted-tree context, a node's <strong>degree</strong> is its number of children</li>
+<li>B has degree 2; E has degree 1; every leaf has degree 0</li>
+<li>The tree's degree is the largest child count of any node: 2 in our example</li>
+<li>A general tree can have more than two children per node; later, binary trees will restrict that number to two</li>
+</ul>
+<p>In graph terminology, degree instead counts incident edges, including the parent edge. Check the context.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Recursive Definition</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-subtree.svg" alt="Subtree rooted at B enclosed with all its descendants" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A tree consists of a root and zero or more child subtrees</li>
+<li>Each child subtree is itself a tree, with that child as its root</li>
+<li>B's subtree contains B, D, E, and F, with the connections among them</li>
+<li>A subtree includes all descendants of its root, not just one selected path</li>
+</ul>
+<p>This lets us solve a tree problem by applying the same operation to smaller trees.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Paths and Path Length</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-path.svg" alt="Three highlighted edges connecting A to F" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A <strong>path</strong> is a sequence of nodes connected by edges</li>
+<li>A → B → E → F is a downward path from the root to F</li>
+<li>Its length is 3 edges, even though it contains 4 nodes</li>
+<li>There is exactly one root-to-node path for each node in a rooted tree</li>
+</ul>
+<p>Counting edges instead of nodes keeps depth and height consistent.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Depth and Levels: Measure from the Root</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-depth.svg" alt="Tree aligned with labeled levels zero through three" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A node's <strong>depth</strong> is the number of edges from the root to that node</li>
+<li>The root A has depth 0; B and C have depth 1</li>
+<li>D and E have depth 2; F has depth 3</li>
+<li>Nodes at the same depth form a <strong>level</strong>; we label levels starting at 0</li>
+</ul>
+<p>Some resources number the root as level 1. We will use level = depth throughout these lectures.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Height: Measure Down to the Farthest Leaf</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-height.svg" alt="Longest downward path from B to F, with heights labeled" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A node's <strong>height</strong> is the longest downward path from it to a leaf, in edges</li>
+<li>Leaves C, D, and F have height 0; E has height 1</li>
+<li>B has height 2; A has height 3</li>
+<li>The tree's height is the height of its root, also the maximum node depth</li>
+</ul>
+<p>Count edges, not nodes: B → E → F contains three nodes but gives B a height of two.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Depth vs Height in the Same Tree</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-depth.svg" alt="Reference tree showing depth levels" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Depth: root to node</th>
+<th>Height: node to farthest leaf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>B</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>C</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>D</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>E</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>F</td>
+<td>3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Depth measures a node's position in the whole tree; height measures the size of its longest downward path.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Size, Height, and Width Are Different</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-depth.svg" alt="Six nodes on four levels; at most two nodes per level" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li><strong>Size:</strong> number of nodes; our example's size is 6</li>
+<li><strong>Height:</strong> longest root-to-leaf path; our example's height is 3 edges</li>
+<li><strong>Width:</strong> maximum number of nodes at any one level; our example's width is 2</li>
+<li>A long chain can have large height but width 1</li>
+</ul>
+<p>The same number of nodes can form trees with very different shapes and path lengths.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Why trees?</h1>
+<ul>
+<li>Need to organize hierarchical data</li>
+<li>Organize things in such a way that the longest path to a specific item is short (from the root)</li>
+<li>In other words, keep nodes as close to the root as possible</li>
+<li>In other words, the longest path in a tree is the height of the tree</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Implementation…</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-storage-layout.svg" alt="Child references and indexed positions represent the same small tree" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A tree is a logical parent-child structure, not one required storage layout</li>
+<li><strong>Linked nodes:</strong> references explicitly identify children</li>
+<li><strong>Arrays:</strong> indices or formulas identify relationships</li>
+<li>Choose storage based on tree shape and the operations you need</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Arrays Can Store Relationships</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-example.svg" alt="The A-to-F example tree whose relationships can be stored using child indices" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>Node</th>
+<th>Child indices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>A</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>C</td>
+<td>None</td>
+</tr>
+<tr>
+<td>3</td>
+<td>D</td>
+<td>None</td>
+</tr>
+<tr>
+<td>4</td>
+<td>E</td>
+<td>5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>F</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Store each node's data and the indices identifying its children</li>
+<li>This is one general representation; later tree types allow other layouts</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Implementation of general tree...</h1>
+<pre><code class="language-java">class Tree {
+  Node root;
+  class Node {
+    int value;
+    java.util.ArrayList&lt;Node&gt; children =
+        new java.util.ArrayList&lt;&gt;();
+  }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>General trees are … too general</h1>
+<ul>
+<li>A general tree allows any number of children</li>
+<li>Its structure alone does not say where a new value belongs</li>
+<li>A file-system tree adds by folder; an ordered search tree adds by key</li>
+<li>Specialized trees define rules that make particular operations predictable</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Linked Nodes vs Arrays</h1>
+<table>
+<thead>
+<tr>
+<th>Consideration</th>
+<th>Linked nodes</th>
+<th>Array storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relationships</td>
+<td>Child references</td>
+<td>Positions or stored child indices</td>
+</tr>
+<tr>
+<td>Known location</td>
+<td>Follow references to reach it</td>
+<td>O(1) access to a known index</td>
+</tr>
+<tr>
+<td>Structural changes</td>
+<td>Relink nodes</td>
+<td>May move values or update indices</td>
+</tr>
+<tr>
+<td>Overhead</td>
+<td>Node objects and references</td>
+<td>Capacity and possible unused slots</td>
+</tr>
+</tbody>
+</table>
+<p>An array of Java object references is contiguous reference storage; the objects themselves need not be contiguous.</p>
+
+</section>
+<section>
+
+
+<h1>Random Access Is Not the Same as Search</h1>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>12</td>
+<td>7</td>
+<td>42</td>
+<td>19</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Known location:</strong> <code>array[2]</code> retrieves 42 directly in O(1)</li>
+<li><strong>Unknown location:</strong> searching for 42 means first finding which index holds it</li>
+<li>Without an ordering rule, searching an array or tree may require checking every item: O(n)</li>
+<li>Knowing how to reach a location is different from knowing where the desired value is</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Where We Go Next</h1>
+<ul>
+<li><strong>Next: binary trees and BSTs</strong> — restrict branching and organize keys for search</li>
+<li><strong>Then: AVL trees</strong> — maintain short search paths as data changes</li>
+<li><strong>Finally: heaps</strong> — organize data for priority-based access</li>
+</ul>
+<p>These are previews, not prerequisites. For now, focus on tree vocabulary, relationships, and storage choices; each later lecture introduces its own rules.</p>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Trees represent hierarchies: nodes hold items and edges connect parents to children</li>
+<li>Every non-root node has one parent; a subtree is itself a tree</li>
+<li>Depth counts edges from the root; height counts the longest downward path</li>
+<li>Arrays and linked nodes can represent the same relationships</li>
+<li>Later lectures add constraints to support specific operations.</li>
+</ul>
+
+</section>
+</article>
+<article id="10_02_binary_search_trees">
+<header><h2>02: Binary Trees and Binary Search Trees</h2><a href="../lectures/10_02_binary_search_trees/lecture.html">View slides</a> · <a href="../lectures/10_02_binary_search_trees/print.html">Print handout</a></header>
+<section>
+<h1>02: Binary Trees and Binary Search Trees</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Distinguish binary trees from search trees</li>
+<li>Relate search cost to tree height</li>
+<li>Apply the binary search tree ordering rules</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Binary Trees</h1>
+<ul>
+<li>Each node has at most two children, distinguished as left and right</li>
+<li>A node may have zero, one, or two children</li>
+<li>Binary describes branching; it does not specify ordering or balance</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Full, Complete, and Perfect Are Different</h1>
+<p><img src="../lectures/10_02_binary_search_trees/images/tree-shape-comparison.svg" alt="Three tree shapes compared, with missing positions marked" /></p>
+<table>
+<thead>
+<tr>
+<th>Shape term</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full / proper</td>
+<td>Every node has either 0 or 2 children</td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>Every level except possibly the last is filled; the last fills left to right</td>
+</tr>
+<tr>
+<td>Perfect</td>
+<td>Every internal node has 2 children and all leaves have the same depth</td>
+</tr>
+</tbody>
+</table>
+<p>A perfect tree is both full and complete. A full tree need not be complete, and a complete tree need not be full.</p>
+
+</section>
+<section>
+
+
+<h1>Complete but Not Full</h1>
+<p><img src="../lectures/10_02_binary_search_trees/images/tree-complete-not-full.svg" alt="Six nodes fill the first six positions; one parent has only a left child" /></p>
+<ul>
+<li>Six occupied positions fill levels from left to right</li>
+<li>Node 60 has one child: complete, but not full or perfect</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Full but Not Complete</h1>
+<p><img src="../lectures/10_02_binary_search_trees/images/tree-full-not-complete.svg" alt="Every internal node has two children, but left-side positions are absent" /></p>
+<ul>
+<li>Every node has zero or two children: full</li>
+<li>The last level has a gap on the left: not complete</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Balanced Describes Height</h1>
+<ul>
+<li>Balance concerns how tall subtrees become, not just how many children a node has</li>
+<li>A complete binary tree has logarithmic height</li>
+<li>An AVL tree enforces a local height-balance rule at every node</li>
+<li>A balanced tree need not be complete, full, or perfect</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Shape Does Not Determine Key Order</h1>
+<ul>
+<li>The same complete shape could hold a BST, a heap, or neither</li>
+<li>BST ordering compares each key with all keys in its left and right subtrees</li>
+<li>Heap ordering compares each parent with its children</li>
+<li>Inspect both the shape and the values before naming the structure</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Recursive definition</h1>
+<ul>
+<li>Every subtree of a binary tree is a binary tree</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why do these things exist?</h1>
+<ul>
+<li>A short tree can provide a short root-to-leaf path</li>
+<li>Search is O(height) only when a rule tells us which branch to choose</li>
+<li>Height O(log n) allows logarithmic search in a BST</li>
+<li>A binary tree without an ordering rule may require examining every node</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Tree Traversal</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_02_binary_search_trees/images/bst-key-order.svg" alt="Seven-node tree with inorder key sequence" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>A path down one branch has length at most the tree's height</li>
+<li>A traversal that visits every node takes O(n), even in a balanced tree</li>
+<li>Preorder visits node, left, right; inorder visits left, node, right</li>
+<li>Postorder visits left, right, node; level order visits by depth</li>
+</ul>
+<p>To avoid searching every branch, we need an ordering rule.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Binary Search Tree (BST)</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_02_binary_search_trees/images/bst-key-order.svg" alt="Smaller keys on the left and larger keys on the right" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>For distinct keys: every left-subtree key is smaller than the node's key</li>
+<li>Every right-subtree key is larger; both subtrees obey the same rule</li>
+<li>This applies to whole subtrees, not only immediate children</li>
+<li>Choose an explicit duplicate-key policy; these examples ignore duplicate inserts</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Why?</h1>
+<p>Facilitates Binary Searching</p>
+<p>Logical key ordering, not necessarily sorted physical storage</p>
+<p>Splits up some of the work involved in retrieval of data</p>
+<ul>
+<li>Sorts as data is inserted</li>
+<li>Intuitive binary search retrieval</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Pros and cons</h1>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Search for a key</th>
+<th>Main update cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsorted array</td>
+<td>O(n)</td>
+<td>Append is cheap when space is available</td>
+</tr>
+<tr>
+<td>Sorted array</td>
+<td>O(log n) binary search</td>
+<td>Maintain order by shifting up to O(n) values</td>
+</tr>
+<tr>
+<td>Linked BST</td>
+<td>O(h)</td>
+<td>Follow a path and change links; balance is not automatic</td>
+</tr>
+</tbody>
+</table>
+<p>An ordinary BST trades array indexing and compact storage for flexible linked structure; its shape still determines performance.</p>
+
+</section>
+<section>
+
+
+<h1>Basics</h1>
+<ul>
+<li>The left subtree of a node contains only nodes with keys lesser than the node’s key.</li>
+<li>The right subtree of a node contains only nodes with keys greater than the node’s key.</li>
+<li>The left and right subtree each must also be a binary search tree.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>A Typical Linked BST Node</h1>
+<pre><code class="language-java">class Node {
+    int key;
+    Node left;
+    Node right;
+
+    Node(int key) {
+        this.key = key;
+    }
+}</code></pre>
+<ul>
+<li>Missing children are <code>null</code>; their absence does not reserve array slots</li>
+<li>A tree object keeps a reference to its root</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Searching Follows One Path</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_02_binary_search_trees/images/bst-search-path.svg" alt="Highlighted comparisons follow 40 to 60 to 50" /></p>
+</div>
+<div class="col">
+
+<pre><code class="language-java">boolean contains(Node node, int key) {
+    while (node != null) {
+        if (key == node.key) return true;
+        node = key &lt; node.key ? node.left : node.right;
+    }
+    return false;
+}</code></pre>
+<ul>
+<li>Each comparison rules out an entire subtree</li>
+<li>Time is O(h): O(log n) when balanced, O(n) when skewed</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Refresher: Comparable Keys in a BST</h1>
+<ul>
+<li>In sorting, the sign of <code>a.compareTo(b)</code> tells us where <code>a</code> belongs relative to <code>b</code>. In a BST, it tells us which branch to follow.</li>
+<li>Compare the search key with the current node's key using <code>key.compareTo(node.key)</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Search</th>
+<th>Insert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Negative</td>
+<td>Go left</td>
+<td>Go left</td>
+</tr>
+<tr>
+<td>Zero</td>
+<td>Key found</td>
+<td>Ignore the duplicate key</td>
+</tr>
+<tr>
+<td>Positive</td>
+<td>Go right</td>
+<td>Go right</td>
+</tr>
+</tbody>
+</table>
+<p>In a tree of strings, searching for <code>"Bee"</code> starts left of <code>"Cat"</code>. If the next node is <code>"Ant"</code>, the search goes right from there.</p>
+
+</section>
+<section>
+
+
+<h1>Searching a BST with Object Keys</h1>
+<pre><code class="language-java">class KeyNode&lt;K extends Comparable&lt;K&gt;&gt; {
+    K key;
+    KeyNode&lt;K&gt; left;
+    KeyNode&lt;K&gt; right;
+}
+
+// Inside the tree class:
+static &lt;K extends Comparable&lt;K&gt;&gt; boolean contains(KeyNode&lt;K&gt; node, K key) {
+    while (node != null) {
+        int comparison = key.compareTo(node.key);
+        if (comparison == 0) return true;
+        node = comparison &lt; 0 ? node.left : node.right;
+    }
+    return false;
+}</code></pre>
+<p>The bound <code>K extends Comparable&lt;K&gt;</code> lets the search call <code>compareTo</code> on a key of type <code>K</code>. Use the same ordering when inserting and searching.</p>
+
+</section>
+<section>
+
+
+<h1>The Same Keys Can Have Very Different Heights</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_02_binary_search_trees/images/bst-balanced-vs-chain.svg" alt="The same seven keys form a short tree or a tall chain" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Insertion order</th>
+<th>Resulting shape</th>
+<th>Height for 7 nodes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4, 2, 6, 1, 3, 5, 7</td>
+<td>Perfect BST</td>
+<td>2 edges</td>
+</tr>
+<tr>
+<td>1, 2, 3, 4, 5, 6, 7</td>
+<td>Right-only chain</td>
+<td>6 edges</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Ordinary BST insertion does not guarantee balance</li>
+<li>Inorder traversal produces 1 through 7 in either case</li>
+<li>A balanced search path and a full traversal have different costs</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>BST Updates: What Must Be Preserved?</h1>
+<ul>
+<li><strong>Insert:</strong> follow comparisons to a missing child position</li>
+<li><strong>Delete a leaf:</strong> remove its parent's link</li>
+<li><strong>Delete a one-child node:</strong> link its parent to its child</li>
+<li><strong>Delete a two-child node:</strong> replace its key with its inorder successor, then delete that successor node</li>
+</ul>
+<p>An ordinary BST preserves ordering, but these updates do not automatically restore balance.</p>
+
+</section>
+<section>
+
+
+<h1>Deleting a Two-Child Node: A Picture</h1>
+<p><img src="../lectures/10_02_binary_search_trees/images/bst-delete-successor.svg" alt="Delete 40 by replacing it with successor 50 and removing the original successor" /></p>
+<ul>
+<li>The successor is the smallest key in the right subtree: 50</li>
+<li>Replace 40 with 50, then remove the original 50 node; other BST relationships remain valid</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why Linked Nodes Are Common for BSTs</h1>
+<ul>
+<li>Irregular shapes need only actual nodes, not positional holes</li>
+<li>Insertion changes a reference instead of shifting a sorted array</li>
+<li>Rotations can rearrange a few links without moving every stored value</li>
+<li>Costs include per-node allocation, reference overhead, and pointer chasing</li>
+</ul>
+<p>An array of records with child indices is also possible; it is different from a heap's implicit positional layout.</p>
+
+</section>
+<section>
+
+
+<h1>Next: Two Different Ways to Keep a Tree Short</h1>
+<ul>
+<li><strong>AVL:</strong> preserve BST ordering and repair height imbalance with rotations</li>
+<li><strong>Binary heap:</strong> preserve a complete shape and only parent-child priority order</li>
+<li>Both have logarithmic height, but they support different searches and updates</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Binary tree nodes have at most two children</li>
+<li>A binary tree alone does not guarantee efficient search</li>
+<li>BST ordering directs a search toward one subtree</li>
+<li>Search follows tree height: balanced trees offer shorter paths</li>
+<li>Insertion and retrieval involve tradeoffs in maintaining structure</li>
+</ul>
+
+</section>
+</article>
+<article id="10_03_avl_trees">
+<header><h2>03: AVL Trees: Balanced Search and Linked Nodes</h2><a href="../lectures/10_03_avl_trees/lecture.html">View slides</a> · <a href="../lectures/10_03_avl_trees/print.html">Print handout</a></header>
+<section>
+<h1>03: AVL Trees: Balanced Search and Linked Nodes</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Explain why BST ordering alone does not keep search fast</li>
+<li>Track subtree heights and balance factors</li>
+<li>Trace single and double rotations</li>
+<li>Compare linked-node storage with array alternatives</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>From a BST to an AVL Tree</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_03_avl_trees/images/bst-balanced-vs-chain.svg" alt="Balanced and skewed shapes illustrate the path length AVL protects" /></p>
+</div>
+<div class="col">
+
+<ul>
+<li>Inserting increasing keys into an ordinary BST can create a chain</li>
+<li>A chain has height O(n), so search and updates can take O(n)</li>
+<li>An <strong>AVL tree is a BST with an additional height-balance rule</strong></li>
+<li>After insertion or deletion, repair that rule without losing key ordering</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>The AVL Balance Rule</h1>
+<ul>
+<li>At <strong>every node</strong>, left and right subtree heights differ by at most one</li>
+<li>Define balance factor as <code>height(left) - height(right)</code></li>
+<li>Valid balance factors: −1, 0, +1</li>
+<li>A factor of +2 or −2 after an update requires rebalancing</li>
+</ul>
+<p>Convention: an empty subtree has height −1; a leaf has height 0.</p>
+
+</section>
+<section>
+
+
+<h1>Height and Balance: Read Bottom Up</h1>
+<p><img src="../lectures/10_03_avl_trees/images/avl-height-balance.svg" alt="Circular nodes with height and balance labels outside the circles" /></p>
+<ul>
+<li>At 20: left height 0 minus right height −1 gives +1</li>
+<li>At 30: left height 1 minus right height 0 gives +1</li>
+<li>Every node is balanced; the shape does not have to be perfect</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Balanced Does Not Mean Complete</h1>
+<p><img src="../lectures/10_03_avl_trees/images/avl-not-complete.svg" alt="Valid AVL shape leaves gaps in a positional array" /></p>
+<ul>
+<li>This is an AVL-valid BST: the subtree-height difference is at most one everywhere</li>
+<li>It is <strong>not complete</strong>: a last-level node appears after missing positions on the left</li>
+<li>AVL trees do not require the heap's left-to-right filling rule</li>
+<li>They also need not be full: node 50 has one child</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Typical Implementation: Linked Nodes</h1>
+<pre><code class="language-java">static class Node {
+    int key;
+    int height = 0;
+    Node left, right;
+
+    Node(int key) {
+        this.key = key;
+    }
+}</code></pre>
+<ul>
+<li>A tree stores a <code>Node root</code> reference</li>
+<li>Store height, or an equivalent balance field, to avoid repeatedly traversing subtrees</li>
+<li>Child references make local structural changes straightforward</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Height Helpers</h1>
+<pre><code class="language-java">static int height(Node n) {
+    return n == null ? -1 : n.height;
+}
+
+static void updateHeight(Node n) {
+    n.height = 1 + Math.max(height(n.left), height(n.right));
+}
+
+static int balance(Node n) {
+    return n == null ? 0 : height(n.left) - height(n.right);
+}</code></pre>
+<p>Stored child heights make each height update O(1).</p>
+
+</section>
+<section>
+
+
+<h1>Insertion: Down for Position, Up for Repair</h1>
+<table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Down the tree</td>
+<td>Follow BST comparisons to the insertion point</td>
+</tr>
+<tr>
+<td>At a missing child</td>
+<td>Create a leaf</td>
+</tr>
+<tr>
+<td>Back toward the root</td>
+<td>Update heights and check balance</td>
+</tr>
+<tr>
+<td>At an imbalance</td>
+<td>Rotate and return the new subtree root</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Only ancestors of the new leaf can have changed heights</li>
+<li>Rotations change links, so callers must keep the returned root reference</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Right Rotation: Repair a Left-Left Case</h1>
+<p>Insert 30, 20, 10. The node 30 becomes too left-heavy.</p>
+<p><img src="../lectures/10_03_avl_trees/images/avl-rotate-right.svg" alt="Before and after rotating right at 30" /></p>
+<ul>
+<li>Lift 20; make 30 its right child</li>
+<li>Inorder remains 10, 20, 30: the BST ordering is preserved</li>
+<li>The subtree root changes from 30 to 20</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Rotations Must Preserve the Middle Subtree</h1>
+<p><img src="../lectures/10_03_avl_trees/images/avl-middle-subtree.svg" alt="Key 30 stays between 20 and 40 during rotation" /></p>
+<ul>
+<li>Here x is 20, y is 40, and the middle subtree contains 30</li>
+<li>The middle subtree moves from <code>x.right</code> to <code>y.left</code>; it must not be lost</li>
+<li>Rotations relink a few nodes, rather than re-sorting the whole tree</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Right Rotation in Java</h1>
+<pre><code class="language-java">static Node rotateRight(Node y) {
+    Node x = y.left;
+    Node middle = x.right;
+    x.right = y;
+    y.left = middle;
+    updateHeight(y);
+    updateHeight(x);
+    return x;
+}</code></pre>
+<p>Update the lower node first, then the new subtree root.</p>
+
+</section>
+<section>
+
+
+<h1>Left Rotation in Java</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_03_avl_trees/images/avl-rotate-left.svg" alt="A right-right chain becomes balanced after a left rotation" /></p>
+</div>
+<div class="col">
+
+<pre><code class="language-java">static Node rotateLeft(Node x) {
+    Node y = x.right;
+    Node middle = y.left;
+    y.left = x;
+    x.right = middle;
+    updateHeight(x);
+    updateHeight(y);
+    return y;
+}</code></pre>
+<p>This is the mirror image of a right rotation; inserting 10, 20, 30 is a right-right case.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Four Rotation Cases</h1>
+<table>
+<thead>
+<tr>
+<th>Heavy path from the unbalanced node</th>
+<th>Example insertion order</th>
+<th>Repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left-left</td>
+<td>30, 20, 10</td>
+<td>Rotate right</td>
+</tr>
+<tr>
+<td>Right-right</td>
+<td>10, 20, 30</td>
+<td>Rotate left</td>
+</tr>
+<tr>
+<td>Left-right</td>
+<td>30, 10, 20</td>
+<td>Rotate left at the child, then right</td>
+</tr>
+<tr>
+<td>Right-left</td>
+<td>10, 30, 20</td>
+<td>Rotate right at the child, then left</td>
+</tr>
+</tbody>
+</table>
+<p>The names describe the heavy path, not the direction of the repairing rotation.</p>
+
+</section>
+<section>
+
+
+<h1>Left-Right: Straighten, Then Rotate</h1>
+<p><img src="../lectures/10_03_avl_trees/images/avl-left-right.svg" alt="Three stages of a left-right double rotation" /></p>
+<ol type="1">
+<li>Rotate left at 10 to convert the bent path into a left-left case</li>
+<li>Rotate right at 30 to restore balance</li>
+</ol>
+<p>Right-left uses the mirrored sequence.</p>
+
+</section>
+<section>
+
+
+<h1>Right-Left: The Mirrored Repair</h1>
+<p><img src="../lectures/10_03_avl_trees/images/avl-right-left.svg" alt="Insert 10, 30, 20; rotate right at 30, then left at 10" /></p>
+<ol type="1">
+<li>Rotate right at child 30 to straighten the heavy path</li>
+<li>Rotate left at node 10; the new subtree root is 20</li>
+</ol>
+<p>Inorder remains 10, 20, 30, just as in the left-right case.</p>
+
+</section>
+<section>
+
+
+<h1>Rebalance a Subtree</h1>
+<pre><code class="language-java">static Node rebalance(Node n) {
+    updateHeight(n);
+    if (balance(n) &gt; 1) {
+        if (balance(n.left) &lt; 0)
+            n.left = rotateLeft(n.left);
+        return rotateRight(n);
+    }
+    if (balance(n) &lt; -1) {
+        if (balance(n.right) &gt; 0)
+            n.right = rotateRight(n.right);
+        return rotateLeft(n);
+    }
+    return n;
+}</code></pre>
+<p>Call this for a non-null node after updating one of its child links.</p>
+
+</section>
+<section>
+
+
+<h1>Insertion in Java</h1>
+<pre><code class="language-java">static Node insert(Node n, int key) {
+    if (n == null) return new Node(key);
+    if (key &lt; n.key)
+        n.left = insert(n.left, key);
+    else if (key &gt; n.key)
+        n.right = insert(n.right, key);
+    else
+        return n; // This example ignores duplicate keys.
+    return rebalance(n);
+}</code></pre>
+<p>At the tree level: <code>root = insert(root, key);</code> Keep the new root after rotations.</p>
+
+</section>
+<section>
+
+
+<h1>Deletion: The Same Invariants, More Repair</h1>
+<ul>
+<li>Delete using the usual BST cases: leaf, one child, or two children</li>
+<li>For two children, replace the key with its successor and remove that successor node</li>
+<li>Update heights and rebalance while returning toward the root</li>
+<li>Unlike insertion's single repair location, deletion can require repairs at several ancestors</li>
+</ul>
+<p>Search, insertion, and deletion remain O(log n) in an AVL tree.</p>
+
+</section>
+<section>
+
+
+<h1>Deletion: Visualizing the Repair</h1>
+<p><img src="../lectures/10_03_avl_trees/images/avl-delete-repair.svg" alt="Remove 40, then rotate right at 30 to restore AVL balance" /></p>
+<ul>
+<li>Before deletion, left and right subtree heights at 30 differ by one</li>
+<li>Removing 40 changes the difference to two; a right rotation repairs this subtree</li>
+<li>Continue checking ancestors because deletion may shorten the repaired subtree</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why AVL Height Stays Logarithmic</h1>
+<ul>
+<li>The balance rule prevents a long chain with an almost-empty opposite subtree</li>
+<li>A height-h AVL tree needs children with heights at least h−1 and h−2</li>
+<li>Minimum node counts grow quickly: 1, 2, 4, 7, 12, 20, ... for heights 0, 1, 2, 3, 4, 5, ...</li>
+<li>Equivalently, increasing the node count allows only logarithmic height growth</li>
+</ul>
+<p>Balance is checked locally, but it gives a global bound on path length.</p>
+
+</section>
+<section>
+
+
+<h1>AVL Operation Costs</h1>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Typical linked AVL cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Find a key</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>Insert or delete by key</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>Visit all keys in sorted order</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>One single rotation</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Find kth-smallest without extra metadata</td>
+<td>O(n) worst case</td>
+</tr>
+</tbody>
+</table>
+<p>Subtree-size metadata can support rank selection in O(log n), but ordinary AVL heights alone do not provide it.</p>
+
+</section>
+<section>
+
+
+<h1>Could We Put an AVL Tree in an Array?</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_03_avl_trees/images/avl-not-complete.svg" alt="Balanced shape still leaves positional holes" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Advantage</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linked nodes</td>
+<td>Rotations change a few references</td>
+<td>Objects, references, pointer chasing</td>
+</tr>
+<tr>
+<td>Heap-style positional array</td>
+<td>Child locations come from formulas</td>
+<td>Irregular shapes leave holes; rotations can relocate subtrees</td>
+</tr>
+<tr>
+<td>Array of records with child indices</td>
+<td>Explicit links without one object per node</td>
+<td>Manage indices, free slots, and rotations explicitly</td>
+</tr>
+</tbody>
+</table>
+<p>AVL does not require linked nodes, but its changing, non-complete shape makes explicit child links a natural fit.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>AVL: Big Ideas and Tradeoffs</h1>
+<ul>
+<li><strong>Choose it for ordered access:</strong> key lookup, updates, and sorted traversal</li>
+<li><strong>Pay for balance:</strong> maintain metadata and implement rotations correctly</li>
+<li><strong>Keep operations distinct:</strong> logarithmic key search is not O(1) array indexing</li>
+<li><strong>Do not confuse shape rules:</strong> AVL-balanced does not mean complete or perfect</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Check Your Understanding</h1>
+<ol type="1">
+<li>Insert 10, 30, 20: which node is unbalanced, and which two rotations repair it?</li>
+<li>Can an AVL tree contain a node with only one child?</li>
+<li>Does storing nodes in an array automatically make finding a key O(1)?</li>
+</ol>
+<div class="fragment">
+
+<p><strong>Discuss:</strong> right-left at 10; yes, if heights remain valid; no, location and search are different questions.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Summary and Next Step</h1>
+<ul>
+<li>AVL preserves both BST ordering and local height balance</li>
+<li>Rotations keep search paths short without changing inorder key order</li>
+<li>Linked nodes make rotations local; arrays are possible with different tradeoffs</li>
+<li>Next: heaps keep a complete shape and weaken key ordering to optimize priority access</li>
+</ul>
+<p>Further reading: <a href="https://www.cs.cornell.edu/courses/cs2112/2022fa/lectures/avl/" target="_blank" rel="noopener noreferrer">Cornell — Balanced Binary Trees</a></p>
+
+</section>
+</article>
+<article id="10_04_heaps">
+<header><h2>04: Binary Heaps: Priority Queues and Array Storage</h2><a href="../lectures/10_04_heaps/lecture.html">View slides</a> · <a href="../lectures/10_04_heaps/print.html">Print handout</a></header>
+<section>
+<h1>04: Binary Heaps: Priority Queues and Array Storage</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Separate a heap's shape rule from its ordering rule</li>
+<li>Map a complete binary tree to array indices</li>
+<li>Trace insertion, root removal, and bottom-up heap construction</li>
+<li>Compare heaps with linked BSTs, AVL trees, and sorted arrays</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>From Ordered Search to Priority Access</h1>
+<ul>
+<li>A BST asks: <strong>where is a particular key?</strong></li>
+<li>A priority queue asks: <strong>which item should be handled next?</strong></li>
+<li>A min-heap puts a minimum at the root; a max-heap puts a maximum there</li>
+<li>Examples: process the earliest deadline, lowest-cost event, or highest-priority job</li>
+</ul>
+<p>A binary heap is a data structure used to implement the priority-queue ADT.</p>
+
+</section>
+<section>
+
+
+<h1>Two Independent Heap Rules</h1>
+<ol type="1">
+<li><strong>Shape:</strong> a complete binary tree, with the last level filled left to right</li>
+<li><strong>Order:</strong> each parent has at least as much priority as its children</li>
+</ol>
+<ul>
+<li>Min-heap: parent key ≤ child keys</li>
+<li>Max-heap: parent key ≥ child keys</li>
+</ul>
+<p>Neither rule alone defines a binary heap; both must hold.</p>
+
+</section>
+<section>
+
+
+<h1>A Min-Heap Is Not a BST</h1>
+<p><img src="../lectures/10_04_heaps/images/heap-tree-array.svg" alt="Minimum at the root; indices map nodes to array entries" /></p>
+<ul>
+<li>The root is no larger than any other key</li>
+<li>A node's descendants cannot be smaller than that node</li>
+<li>No required order exists between siblings or between the two subtrees</li>
+<li>The left child 20 is greater than the root 10: this is not BST ordering</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Complete, Not Necessarily Full or Perfect</h1>
+<ul>
+<li>With six nodes, the first six level-order positions are occupied</li>
+<li>The final parent may have only a left child: complete, but not full</li>
+<li>With seven nodes, all three levels are filled: perfect</li>
+<li>Inserting an eighth node starts a new level at its far-left position</li>
+</ul>
+<p>The shape rule concerns occupied positions, not whether keys are sorted.</p>
+
+</section>
+<section>
+
+
+<h1>Why a Complete Shape Favors Arrays</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_04_heaps/images/heap-tree-array.svg" alt="One circular node per occupied array index" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key</td>
+<td>10</td>
+<td>20</td>
+<td>15</td>
+<td>40</td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Role</td>
+<td>Root</td>
+<td>Left of 0</td>
+<td>Right of 0</td>
+<td>Left of 1</td>
+<td>Right of 1</td>
+<td>Left of 2</td>
+<td>Right of 2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Store nodes in level order, top to bottom and left to right</li>
+<li>The occupied range is exactly indices 0 through size−1, with no internal holes</li>
+<li>No explicit child references are needed</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Index Arithmetic: Zero-Based Arrays</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_04_heaps/images/heap-tree-array.svg" alt="Index 2 has parent 0 and children 5 and 6" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Relationship from index i</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left child</td>
+<td>2i + 1</td>
+</tr>
+<tr>
+<td>Right child</td>
+<td>2i + 2</td>
+</tr>
+<tr>
+<td>Parent, for i &gt; 0</td>
+<td>floor((i − 1) / 2)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A child exists only if its index is less than the logical size</li>
+<li>For index 2: children are 5 and 6; parent is 0</li>
+<li>Root index 0 has no parent; check <code>i &gt; 0</code> before using the parent formula</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>O(1) Indexed Access Does Not Mean O(1) Search</h1>
+<ul>
+<li><code>heap[5]</code> retrieves a known position in O(1)</li>
+<li><code>heap[0]</code> retrieves the minimum of a min-heap in O(1)</li>
+<li>Finding an arbitrary key may require checking O(n) values</li>
+<li>The kth array position is not necessarily the kth-smallest key</li>
+</ul>
+<p>Unlike a BST, a heap cannot choose just left or right by comparing a target with the current key.</p>
+
+</section>
+<section>
+
+
+<h1>Typical Java Storage</h1>
+<pre><code class="language-java">private final int[] heap;
+private int size = 0;
+
+MinHeap(int capacity) {
+    heap = new int[capacity];
+}
+
+private void swap(int i, int j) {
+    int temp = heap[i];
+    heap[i] = heap[j];
+    heap[j] = temp;
+}</code></pre>
+<p>These members and the following methods belong inside a <code>MinHeap</code> class. This teaching version uses fixed capacity.</p>
+
+</section>
+<section>
+
+
+<h1>Logical Size vs Array Capacity</h1>
+<p><img src="../lectures/10_04_heaps/images/heap-size-capacity.svg" alt="Seven occupied entries and three unused slots" /></p>
+<ul>
+<li><strong>Capacity:</strong> how many entries the backing array can hold</li>
+<li><strong>Size:</strong> how many entries currently belong to the heap</li>
+<li>Child bounds use <code>size</code>, not <code>heap.length</code></li>
+<li>Unused capacity is not a set of tree nodes; zero can also be a valid stored key</li>
+</ul>
+<p>A growable implementation can resize its array; copying during a resize is O(n).</p>
+
+</section>
+<section>
+
+
+<h1>Insert: Preserve Shape, Then Restore Order</h1>
+<p><img src="../lectures/10_04_heaps/images/heap-sift-up.svg" alt="Insertion moves 5 through indices 7, 3, 1, and 0" /></p>
+<ol type="1">
+<li>Append the new value at index <code>size</code> to preserve completeness</li>
+<li>Compare it with its parent</li>
+<li>For a min-heap, swap upward while it is smaller</li>
+<li>Stop at the root or when parent-child order is valid</li>
+</ol>
+<p>This is <strong>sift up</strong> or <strong>bubble up</strong>; it follows one rootward path.</p>
+
+</section>
+<section>
+
+
+<h1>Insertion Trace: Add 5</h1>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Append</td>
+<td>10</td>
+<td>20</td>
+<td>15</td>
+<td>40</td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>Swap 7 with 3</td>
+<td>10</td>
+<td>20</td>
+<td>15</td>
+<td><strong>5</strong></td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Swap 3 with 1</td>
+<td>10</td>
+<td><strong>5</strong></td>
+<td>15</td>
+<td>20</td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Swap 1 with 0</td>
+<td><strong>5</strong></td>
+<td>10</td>
+<td>15</td>
+<td>20</td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+<td>40</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Only one path needs repair; the complete shape never changes during these swaps</li>
+<li>Swaps change which values occupy positions, not the index formulas</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Insertion in Java</h1>
+<pre><code class="language-java">public void add(int value) {
+    if (size == heap.length)
+        throw new IllegalStateException(&quot;Heap is full&quot;);
+    int i = size++;
+    heap[i] = value;
+    while (i &gt; 0) {
+        int parent = (i - 1) / 2;
+        if (heap[parent] &lt;= heap[i]) break;
+        swap(parent, i);
+        i = parent;
+    }
+}</code></pre>
+<p>With available capacity, at most O(log n) parent steps are needed.</p>
+
+</section>
+<section>
+
+
+<h1>Remove the Root: Why Use the Last Item?</h1>
+<ol type="1">
+<li>Save the root value for the caller</li>
+<li>Move the last occupied value into the root position</li>
+<li>Shrink the logical size by one to preserve completeness</li>
+<li>Sift the replacement down until heap order is restored</li>
+</ol>
+<p>Removing an arbitrary interior position without filling it would leave a gap in the complete shape.</p>
+
+</section>
+<section>
+
+
+<h1>Sift Down: Choose the Better Child</h1>
+<p><img src="../lectures/10_04_heaps/images/heap-sift-down.svg" alt="Replacement 40 follows the smaller child at each step" /></p>
+<ul>
+<li>For a min-heap, choose the smaller existing child</li>
+<li>Swap if the parent is greater than that child</li>
+<li>Repeat from the child's position</li>
+<li>If the parent is already ≤ the smaller child, it is ≤ both children</li>
+</ul>
+<p>Choosing the wrong child can leave the parent larger than its other child.</p>
+
+</section>
+<section>
+
+
+<h1>Root Removal Trace: Continue After Adding 5</h1>
+<p>Start: [5, 10, 15, 20, 50, 30, 25, 40]. Return 5; replace it with the last value, 40.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Replace root; size is 7</td>
+<td><strong>40</strong></td>
+<td>10</td>
+<td>15</td>
+<td>20</td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Swap 0 with 1</td>
+<td>10</td>
+<td><strong>40</strong></td>
+<td>15</td>
+<td>20</td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+</tr>
+<tr>
+<td>Swap 1 with 3</td>
+<td>10</td>
+<td>20</td>
+<td>15</td>
+<td><strong>40</strong></td>
+<td>50</td>
+<td>30</td>
+<td>25</td>
+</tr>
+</tbody>
+</table>
+<p>The moved value reaches a leaf; all parent-child comparisons are valid again.</p>
+
+</section>
+<section>
+
+
+<h1>Peek and Remove in Java</h1>
+<pre><code class="language-java">public int peek() {
+    if (size == 0)
+        throw new IllegalStateException(&quot;Heap is empty&quot;);
+    return heap[0];
+}
+
+public int removeMin() {
+    int result = peek();
+    heap[0] = heap[--size];
+    if (size &gt; 0) siftDown(0);
+    return result;
+}</code></pre>
+<p>For the final item, the size becomes zero and no sifting is needed. Primitive values beyond <code>size</code> are ignored.</p>
+
+</section>
+<section>
+
+
+<h1>Sift Down in Java</h1>
+<pre><code class="language-java">private void siftDown(int i) {
+    while (i &lt; size / 2) { // Nodes before size/2 have children.
+        int child = 2 * i + 1;
+        int right = child + 1;
+        if (right &lt; size &amp;&amp; heap[right] &lt; heap[child])
+            child = right;
+        if (heap[i] &lt;= heap[child]) break;
+        swap(i, child);
+        i = child;
+    }
+}</code></pre>
+<p>Only one downward path is followed: O(log n) worst-case repair.</p>
+
+</section>
+<section>
+
+
+<h1>Build a Heap from Existing Values</h1>
+<ul>
+<li>Copy the input into the occupied array range</li>
+<li>Every leaf already satisfies heap order by itself</li>
+<li>Starting with the last parent, sift down toward index 0</li>
+<li>Each parent's child subtrees are heaps before that parent is processed</li>
+</ul>
+<pre><code class="language-java">MinHeap(int[] values) {
+    heap = java.util.Arrays.copyOf(values, values.length);
+    size = values.length;
+    for (int i = size / 2 - 1; i &gt;= 0; i--)
+        siftDown(i);
+}</code></pre>
+<p>This overload uses exactly enough capacity for the input.</p>
+
+</section>
+<section>
+
+
+<h1>Why Bottom-Up Build Is O(n), Not O(n log n)</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_04_heaps/images/heap-build-levels.svg" alt="Most nodes are leaves or close to leaves" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Nodes</th>
+<th>Maximum downward work per node</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>About half are leaves</td>
+<td>0 levels</td>
+</tr>
+<tr>
+<td>About a quarter are parents of leaves</td>
+<td>1 level</td>
+</tr>
+<tr>
+<td>About an eighth are one level higher</td>
+<td>2 levels</td>
+</tr>
+<tr>
+<td>Only a few are near the root</td>
+<td>Up to O(log n) levels</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Most nodes cannot travel far; summing the work gives O(n)</li>
+<li>Building by n repeated insertions instead has O(n log n) worst-case cost</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Binary Heap Operation Costs</h1>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Array min-heap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Peek minimum</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td>Insert, with available capacity</td>
+<td>O(log n) worst case</td>
+</tr>
+<tr>
+<td>Remove minimum</td>
+<td>O(log n) worst case</td>
+</tr>
+<tr>
+<td>Bottom-up build</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Find an arbitrary key</td>
+<td>O(n) worst case</td>
+</tr>
+<tr>
+<td>Read a known array index</td>
+<td>O(1), but not sorted-rank access</td>
+</tr>
+</tbody>
+</table>
+<p>A growth operation can copy O(n) entries; geometric growth gives amortized O(log n) insertion including sifting.</p>
+
+</section>
+<section>
+
+
+<h1>Array Heap vs Linked-Node Heap</h1>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Advantages</th>
+<th>Costs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Array, typical for binary heaps</td>
+<td>Dense positions; O(1) parent/child indexing; few structural fields</td>
+<td>Capacity management; resizing may copy entries</td>
+</tr>
+<tr>
+<td>Linked complete binary tree</td>
+<td>No backing-array resize; links can identify relatives</td>
+<td>Node/reference overhead; must locate the next leaf position and maintain shape</td>
+</tr>
+</tbody>
+</table>
+<p>Linked heaps are possible, but a linked list of nodes would lose the array's direct parent/child indexing advantage.</p>
+
+</section>
+<section>
+
+
+<h1>Complete Shape Makes the Array Work</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p><img src="../lectures/10_04_heaps/images/tree-positional-holes.svg" alt="Four nodes occupy indices 0, 2, 6, and 14" /></p>
+</div>
+<div class="col">
+
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Heap-style positional indices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete tree</td>
+<td>All positions 0 through n−1 are occupied</td>
+</tr>
+<tr>
+<td>Full but irregular tree</td>
+<td>May contain large gaps despite every node having 0 or 2 children</td>
+</tr>
+<tr>
+<td>Right-only chain of 4 nodes</td>
+<td>Occupies 0, 2, 6, 14: only 4 of 15 positions used</td>
+</tr>
+</tbody>
+</table>
+<p>Full is not enough. Complete shape prevents internal holes in an implicit array layout.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Heap Order Does Not Produce a Sorted Array</h1>
+<ul>
+<li>Reading the min-heap array from left to right does not give sorted keys</li>
+<li>Inorder traversal does not give sorted keys either</li>
+<li>Repeatedly removing the minimum gives ascending output in O(n log n) total time</li>
+<li>Standard in-place heapsort uses a max-heap and an expanding sorted suffix</li>
+</ul>
+<p>A priority queue also needs a tie-breaking rule if equal-priority items must be handled in insertion order.</p>
+
+</section>
+<section>
+
+
+<h1>Choosing a Structure</h1>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Good starting point</th>
+<th>Main tradeoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repeated minimum/maximum removal</td>
+<td>Binary heap</td>
+<td>Arbitrary search is slow</td>
+</tr>
+<tr>
+<td>Ordered key lookup and updates</td>
+<td>AVL tree</td>
+<td>Rotations and node metadata</td>
+</tr>
+<tr>
+<td>Random access by sorted rank</td>
+<td>Sorted array</td>
+<td>Insertion/deletion may shift O(n) values</td>
+</tr>
+<tr>
+<td>Sorted traversal of changing keys</td>
+<td>AVL tree</td>
+<td>O(n) traversal; O(log n) updates</td>
+</tr>
+</tbody>
+</table>
+<p>All three can store ordered keys, but they maintain different relationships to make different operations fast.</p>
+
+</section>
+<section>
+
+
+<h1>Heaps: Big Ideas</h1>
+<ul>
+<li><strong>Shape supports storage:</strong> completeness makes positional arrays compact</li>
+<li><strong>Order supports an operation:</strong> parent-child priority puts the extreme at the root</li>
+<li><strong>Repairs stay local:</strong> insert and root removal follow one height-bounded path</li>
+<li><strong>Random access is not search:</strong> a known index is easy; an unknown key still needs finding</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Same Keys, Different Guarantees</h1>
+<p><img src="../lectures/10_04_heaps/images/bst-versus-heap.svg" alt="A BST and a min-heap store the same keys with different roots and ordering" /></p>
+<ul>
+<li>The BST supports choosing a search branch and visiting keys in order</li>
+<li>The min-heap puts the minimum at the root without BST ordering</li>
+<li>Complete shape, key ordering, and storage layout are separate choices</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Module Summary: Shape, Order, Storage, Operations</h1>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Shape / balance rule</th>
+<th>Ordering rule</th>
+<th>Common storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary BST</td>
+<td>Can become skewed</td>
+<td>Left &lt; node &lt; right</td>
+<td>Linked nodes</td>
+</tr>
+<tr>
+<td>AVL</td>
+<td>Child heights differ by at most 1</td>
+<td>BST ordering</td>
+<td>Linked nodes plus height/balance</td>
+</tr>
+<tr>
+<td>Binary heap</td>
+<td>Complete</td>
+<td>Parent has priority over children</td>
+<td>Level-order array</td>
+</tr>
+</tbody>
+</table>
+<p>Ask: <strong>what is guaranteed, how is it stored, and which operation benefits?</strong></p>
+<p>Further reading: <a href="https://opendsa.cs.vt.edu/ODSA/Books/CS3S26notes/html/Heaps.html" target="_blank" rel="noopener noreferrer">OpenDSA — Heaps</a></p>
+
+</section>
+</article></main></body>
+
+</html>

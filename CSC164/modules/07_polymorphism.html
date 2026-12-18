@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="JinBot lecture build">
+<title>More OOP: Polymorphism</title>
+<link rel="stylesheet" href="../../assets/lecture/reading.css">
+<body class="module-reader">
+<header class="reader-header">
+<nav aria-label="Module navigation"><a href="../index.html">All lectures</a>
+<a href="06_inheritance.html">Previous module</a>
+<a href="08_technology_trends.html">Next module</a></nav>
+<h1>More OOP: Polymorphism</h1><p>CSC164</p>
+<details><summary>Jump to lecture</summary><ul>
+<li><a href="#07_01_polymorphism">01: Polymorphism in Java</a></li>
+</ul></details></header>
+<main><article id="07_01_polymorphism">
+<header><h2>01: Polymorphism in Java</h2><a href="../lectures/07_01_polymorphism/lecture.html">View slides</a> · <a href="../lectures/07_01_polymorphism/print.html">Print handout</a></header>
+<section>
+<h1>01: Polymorphism in Java</h1>
+<h2>Overview</h2>
+<ul>
+<li>What polymorphism means</li>
+<li>The relationship between inheritance and polymorphism</li>
+<li>Superclass references</li>
+<li>Subclass objects</li>
+<li>Why polymorphism is useful</li>
+<li>The <code>instanceof</code> operator</li>
+<li>Practical examples</li>
+<li>Real-world uses of polymorphism</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What Is Polymorphism?</h1>
+<p>The word <strong>polymorphism</strong> comes from:</p>
+<ul>
+<li><strong>Poly</strong> = many</li>
+<li><strong>Morph</strong> = forms</li>
+</ul>
+<p>Polymorphism means that the same piece of code can work with objects in many different forms.</p>
+
+</section>
+<section>
+
+
+<h1>Inheritance Comes First</h1>
+<p>Consider:</p>
+<pre><code class="language-java">class Animal {
+
+}
+
+class Cat extends Animal {
+
+}
+
+class Dog extends Animal {
+
+}</code></pre>
+<p>Inheritance creates relationships between classes.</p>
+<p>Polymorphism uses those relationships.</p>
+
+</section>
+<section>
+
+
+<h1>A Cat Is an Animal</h1>
+<p>Because:</p>
+<pre><code class="language-java">class Cat extends Animal {
+
+}</code></pre>
+<p>A cat <strong>is an</strong> animal.</p>
+<p>That means a <code>Cat</code> object can be treated as an <code>Animal</code>.</p>
+<p>This idea is the foundation of polymorphism.</p>
+
+</section>
+<section>
+
+
+<h1>Superclass References</h1>
+<p>Consider:</p>
+<pre><code class="language-java">Animal animal;</code></pre>
+<p>The variable type is:</p>
+<pre><code class="language-java">Animal</code></pre>
+<p>This is called a <strong>reference type</strong>.</p>
+<p>The variable can refer to an Animal object.</p>
+
+</section>
+<section>
+
+
+<h1>Polymorphic References</h1>
+<pre><code class="language-java">Animal a1 = new Animal();
+Animal a2 = new Cat();
+Animal a3 = new Dog();</code></pre>
+<p>All three variables use the same reference type:</p>
+<pre><code class="language-java">Animal</code></pre>
+<p>But each variable may refer to a different object type.</p>
+
+</section>
+<section>
+
+
+<h1>Visualizing References</h1>
+<pre><code class="language-text">Animal a1 → Animal object
+Animal a2 → Cat object
+Animal a3 → Dog object</code></pre>
+<p>One reference type can work with many related object types.</p>
+<p>This is polymorphism.</p>
+
+</section>
+<section>
+
+
+<h1>What Is Allowed?</h1>
+<p>Suppose:</p>
+<pre><code class="language-java">Animal pet = new Cat();</code></pre>
+<p>This is allowed because:</p>
+<pre><code class="language-text">Cat is an Animal</code></pre>
+<p>The subclass object can be stored in a superclass reference.</p>
+
+</section>
+<section>
+
+
+<h1>What Is NOT Allowed?</h1>
+<pre><code class="language-java">Cat pet = new Animal();</code></pre>
+<p>This is illegal.</p>
+<p>Why?</p>
+<pre><code class="language-text">Animal is not necessarily a Cat</code></pre>
+<p>Not every animal is specifically a cat.</p>
+
+</section>
+<section>
+
+
+<h1>Why Use Polymorphism?</h1>
+<p>Without polymorphism:</p>
+<pre><code class="language-java">washCat(Cat cat)
+washDog(Dog dog)
+washBird(Bird bird)</code></pre>
+<p>Lots of duplicated code.</p>
+
+</section>
+<section>
+
+
+<h1>With Polymorphism</h1>
+<pre><code class="language-java">public void washAnimal(Animal animal) {
+
+}</code></pre>
+<p>Now a single method can work with:</p>
+<ul>
+<li>Cats</li>
+<li>Dogs</li>
+<li>Birds</li>
+<li>Any future Animal subclass</li>
+</ul>
+<p>Polymorphism makes code more reusable.</p>
+
+</section>
+<section>
+
+
+<h1>Example: Feeding Animals</h1>
+<pre><code class="language-java">public void feed(Animal animal) {
+    System.out.println(&quot;Feeding animal&quot;);
+}</code></pre>
+<p>Calls:</p>
+<pre><code class="language-java">feed(new Cat());
+feed(new Dog());
+feed(new Bird());</code></pre>
+<p>One method works for many object types.</p>
+
+</section>
+<section>
+
+
+<h1>Arrays and Polymorphism</h1>
+<p>Arrays can store polymorphic references.</p>
+<pre><code class="language-java">Animal[] animals = {
+    new Cat(),
+    new Dog(),
+    new Cat()
+};</code></pre>
+<p>Every element is stored as an <code>Animal</code> reference.</p>
+
+</section>
+<section>
+
+
+<h1>Iterating Through Animal Objects</h1>
+<pre><code class="language-java">Animal[] animals = {
+    new Cat(),
+    new Dog(),
+    new Cat()
+};
+
+for (Animal animal : animals) {
+    System.out.println(animal);
+}</code></pre>
+<p>The loop does not need to know the exact subclass.</p>
+
+</section>
+<section>
+
+
+<h1>What Is an ArrayList?</h1>
+<p><code>ArrayList</code> is a Java class that stores a collection of objects.</p>
+<p>Think of it as a more flexible array.</p>
+<p>Features:</p>
+<ul>
+<li>Stores multiple values</li>
+<li>Keeps items in order</li>
+<li>Supports indexing</li>
+<li>Automatically grows as needed</li>
+<li>Automatically shrinks when items are removed</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why Not Just Use Arrays?</h1>
+<p>Arrays have a fixed size.</p>
+<pre><code class="language-java">int[] numbers = new int[5];</code></pre>
+<p>Once created, the size cannot change.</p>
+<p>ArrayLists can grow automatically:</p>
+<pre><code class="language-java">ArrayList&lt;Integer&gt; numbers =
+    new ArrayList&lt;&gt;();</code></pre>
+<p>This makes ArrayLists useful when you do not know how much data you will need to store.</p>
+
+</section>
+<section>
+
+
+<h1>Arrays vs ArrayLists</h1>
+<table>
+<thead>
+<tr>
+<th>Arrays</th>
+<th>ArrayLists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed size</td>
+<td>Dynamic size</td>
+</tr>
+<tr>
+<td>Use <code>[]</code></td>
+<td>Use methods</td>
+</tr>
+<tr>
+<td><code>length</code> field</td>
+<td><code>size()</code> method</td>
+</tr>
+<tr>
+<td>Must know size ahead of time</td>
+<td>Can grow automatically</td>
+</tr>
+<tr>
+<td>Built into Java language</td>
+<td>Class in Java library</td>
+</tr>
+</tbody>
+</table>
+<p>Both support indexing and ordered data.</p>
+
+</section>
+<section>
+
+
+<h1>Importing and Creating an ArrayList</h1>
+<p>Before using ArrayList:</p>
+<pre><code class="language-java">import java.util.ArrayList;</code></pre>
+<p>Creating an ArrayList:</p>
+<pre><code class="language-java">ArrayList&lt;String&gt; names =
+    new ArrayList&lt;&gt;();</code></pre>
+<ul>
+<li><code>ArrayList</code> is the class name</li>
+<li><code>String</code> is the type of data stored</li>
+<li><code>new</code> creates the object</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Adding Items</h1>
+<pre><code class="language-java">ArrayList&lt;String&gt; names =
+    new ArrayList&lt;&gt;();
+
+names.add(&quot;Alice&quot;);
+names.add(&quot;Bob&quot;);
+names.add(&quot;Charlie&quot;);</code></pre>
+<p>Contents:</p>
+<pre><code class="language-text">[Alice, Bob, Charlie]</code></pre>
+<p><code>add()</code> inserts a new item into the list.</p>
+
+</section>
+<section>
+
+
+<h1>Accessing Items</h1>
+<pre><code class="language-java">ArrayList&lt;String&gt; names =
+    new ArrayList&lt;&gt;();
+
+names.add(&quot;Alice&quot;);
+names.add(&quot;Bob&quot;);
+names.add(&quot;Charlie&quot;);
+
+System.out.println(names.get(1));</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">Bob</code></pre>
+<p>ArrayLists use zero-based indexing just like arrays.</p>
+
+</section>
+<section>
+
+
+<h1>Modifying Items</h1>
+<pre><code class="language-java">ArrayList&lt;String&gt; names =
+    new ArrayList&lt;&gt;();
+
+names.add(&quot;Alice&quot;);
+names.add(&quot;Bob&quot;);
+
+names.set(1, &quot;Charlie&quot;);</code></pre>
+<p>Contents:</p>
+<pre><code class="language-text">[Alice, Charlie]</code></pre>
+<p><code>set(index, value)</code> replaces an existing item.</p>
+
+</section>
+<section>
+
+
+<h1>Finding the Number of Items</h1>
+<p>Arrays:</p>
+<pre><code class="language-java">arr.length</code></pre>
+<p>ArrayLists:</p>
+<pre><code class="language-java">names.size()</code></pre>
+<p>Example:</p>
+<pre><code class="language-java">System.out.println(names.size());</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">2</code></pre>
+<p>Notice that arrays and ArrayLists use different syntax.</p>
+
+</section>
+<section>
+
+
+<h1>Iterating Through an ArrayList</h1>
+<pre><code class="language-java">ArrayList&lt;String&gt; names =
+    new ArrayList&lt;&gt;();
+
+names.add(&quot;Alice&quot;);
+names.add(&quot;Bob&quot;);
+names.add(&quot;Charlie&quot;);
+
+for (int i = 0; i &lt; names.size(); i++) {
+    System.out.println(names.get(i));
+}</code></pre>
+<p>Use:</p>
+<ul>
+<li><code>size()</code> for the loop condition</li>
+<li><code>get()</code> to access each item</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Common ArrayList Methods</h1>
+<pre><code class="language-java">names.add(&quot;Alice&quot;);
+names.get(0);
+names.set(0, &quot;Bob&quot;);
+names.remove(0);
+names.clear();
+names.contains(&quot;Bob&quot;);</code></pre>
+<p>ArrayList provides many useful methods that arrays do not have built in.</p>
+
+</section>
+<section>
+
+
+<h1>Collections and Polymorphism</h1>
+<p>Polymorphism becomes even more useful in collections.</p>
+<pre><code class="language-java">ArrayList&lt;Animal&gt; animals =
+    new ArrayList&lt;&gt;();</code></pre>
+<p>We can store different kinds of animals together.</p>
+
+</section>
+<section>
+
+
+<h1>Example</h1>
+<pre><code class="language-java">ArrayList&lt;Animal&gt; animals =
+    new ArrayList&lt;&gt;();
+
+animals.add(new Cat());
+animals.add(new Dog());
+animals.add(new Bird());</code></pre>
+<p>All objects share the same superclass.</p>
+
+</section>
+<section>
+
+
+<h1>Why This Matters</h1>
+<p>Imagine a zoo application.</p>
+<p>Without polymorphism:</p>
+<pre><code class="language-java">ArrayList&lt;Cat&gt;
+ArrayList&lt;Dog&gt;
+ArrayList&lt;Bird&gt;</code></pre>
+<p>With polymorphism:</p>
+<pre><code class="language-java">ArrayList&lt;Animal&gt;</code></pre>
+<p>Much simpler.</p>
+
+</section>
+<section>
+
+
+<h1>Generic Programming</h1>
+<p>A superclass reference can represent many subclasses.</p>
+<pre><code class="language-java">Animal animal;</code></pre>
+<p>Can refer to:</p>
+<pre><code class="language-java">new Animal()
+new Cat()
+new Dog()
+new Bird()</code></pre>
+<p>The code becomes more flexible.</p>
+
+</section>
+<section>
+
+
+<h1>Why Can One ArrayList Store Many Animal Types?</h1>
+<p>Consider:</p>
+<pre><code class="language-java">ArrayList&lt;Animal&gt; animals =
+    new ArrayList&lt;&gt;();</code></pre>
+<p>This list can store:</p>
+<pre><code class="language-java">animals.add(new Cat());
+animals.add(new Dog());
+animals.add(new Bird());</code></pre>
+<p>At first this may seem strange because arrays and ArrayLists are designed to store a single type.</p>
+
+</section>
+<section>
+
+
+<h1>The Key: A Common Superclass</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Remember:</p>
+<pre><code class="language-text">Animal
+   ↑
+ Cat
+
+Animal
+   ↑
+ Dog
+
+Animal
+   ↑
+ Bird</code></pre>
+</div>
+<div class="col">
+
+<p>Although these are different objects, they all inherit from:</p>
+<pre><code class="language-java">Animal</code></pre>
+<p>From Java's perspective, every element can be stored as an <code>Animal</code>.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>What Is Actually Stored?</h1>
+<pre><code class="language-java">ArrayList&lt;Animal&gt; animals =
+    new ArrayList&lt;&gt;();</code></pre>
+<p>The list stores:</p>
+<pre><code class="language-java">Animal references</code></pre>
+<p>Examples:</p>
+<pre><code class="language-java">Animal a1 = new Cat();
+Animal a2 = new Dog();
+Animal a3 = new Bird();</code></pre>
+<p>These assignments are legal because each subclass object is also an Animal.</p>
+<p>ArrayLists use this same idea internally.</p>
+
+</section>
+<section>
+
+
+<h1>Inheritance Makes It Possible</h1>
+<p>Without inheritance:</p>
+<pre><code class="language-java">class Cat { }
+class Dog { }
+class Bird { }</code></pre>
+<p>Java would see three completely unrelated types.</p>
+<p>With inheritance:</p>
+<pre><code class="language-java">class Cat extends Animal { }
+class Dog extends Animal { }
+class Bird extends Animal { }</code></pre>
+<p>all three can be treated as <code>Animal</code> objects.</p>
+<p>Inheritance creates the relationship.</p>
+<p>Polymorphism allows us to use that relationship.</p>
+
+</section>
+<section>
+
+
+<h1>The Object Class Is the Ultimate Superclass</h1>
+<p>Every Java class ultimately extends:</p>
+<pre><code class="language-java">Object</code></pre>
+<p>Because of this:</p>
+<pre><code class="language-java">Object[] values = {
+    &quot;Hello&quot;,
+    42,
+    new Cat()
+};</code></pre>
+<p>is legal.</p>
+<p>All of these objects share a common superclass:</p>
+<pre><code class="language-java">Object</code></pre>
+<p>The Java type hierarchy is what makes this possible.</p>
+
+</section>
+<section>
+
+
+<h1>The Object Class</h1>
+<p>Remember:</p>
+<pre><code class="language-java">Object</code></pre>
+<p>is the root class of Java.</p>
+<p>Every class ultimately extends <code>Object</code>.</p>
+
+</section>
+<section>
+
+
+<h1>Object References</h1>
+<p>Because every class extends Object:</p>
+<pre><code class="language-java">Object obj;</code></pre>
+<p>can refer to:</p>
+<pre><code class="language-java">new String(&quot;Hello&quot;)
+new Integer(42)
+new Cat()
+new Dog()</code></pre>
+<p>An Object reference can point to any object.</p>
+
+</section>
+<section>
+
+
+<h1>Example</h1>
+<pre><code class="language-java">Object[] values = {
+    &quot;hello&quot;,
+    42,
+    3.14,
+    new Cat()
+};</code></pre>
+<p>All entries are stored as Object references.</p>
+
+</section>
+<section>
+
+
+<h1>The <code>instanceof</code> Operator</h1>
+<p>Sometimes we want to determine an object's type.</p>
+<p>Java provides:</p>
+<pre><code class="language-java">instanceof</code></pre>
+
+</section>
+<section>
+
+
+<h1>Basic Example</h1>
+<pre><code class="language-java">Animal animal = new Cat();
+
+System.out.println(
+    animal instanceof Cat
+);</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">true</code></pre>
+<p>The object is actually a Cat.</p>
+
+</section>
+<section>
+
+
+<h1>More Examples</h1>
+<pre><code class="language-java">Animal animal = new Cat();</code></pre>
+<pre><code class="language-java">animal instanceof Cat</code></pre>
+<p>Result:</p>
+<pre><code class="language-text">true</code></pre>
+<pre><code class="language-java">animal instanceof Animal</code></pre>
+<p>Result:</p>
+<pre><code class="language-text">true</code></pre>
+
+</section>
+<section>
+
+
+<h1>Another Example</h1>
+<pre><code class="language-java">Animal animal = new Dog();</code></pre>
+<pre><code class="language-java">animal instanceof Cat</code></pre>
+<p>Result:</p>
+<pre><code class="language-text">false</code></pre>
+<p>The object is a Dog, not a Cat.</p>
+
+</section>
+<section>
+
+
+<h1>Why Use <code>instanceof</code>?</h1>
+<p>Sometimes behavior depends on the object's actual type.</p>
+<pre><code class="language-java">if (animal instanceof Cat) {
+    System.out.println(&quot;Found a cat!&quot;);
+}</code></pre>
+<p>It allows type checking at runtime.</p>
+
+</section>
+<section>
+
+
+<h1>Real-World Examples of Polymorphism</h1>
+<p>Java libraries use polymorphism heavily.</p>
+<p>Examples:</p>
+<pre><code class="language-java">ArrayList
+LinkedList
+HashSet
+TreeSet</code></pre>
+<p>Different objects can often be used through common interfaces or parent types.</p>
+
+</section>
+<section>
+
+
+<h1>Polymorphism Is Everywhere</h1>
+<p>Examples you will encounter:</p>
+<ul>
+<li>Java collections</li>
+<li>Graphical user interfaces</li>
+<li>Game development</li>
+<li>Business applications</li>
+<li>Web applications</li>
+</ul>
+<p>Polymorphism is one of the most important ideas in OOP.</p>
+
+</section>
+<section>
+
+
+<h1>Why Learn Polymorphism?</h1>
+<p>Benefits:</p>
+<ul>
+<li>Less duplicated code</li>
+<li>More reusable code</li>
+<li>More flexible programs</li>
+<li>Easier maintenance</li>
+<li>Easier expansion of existing systems</li>
+</ul>
+<p>Many Java libraries depend heavily on polymorphism.</p>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Polymorphism means "many forms"</li>
+<li>A superclass reference can refer to subclass objects</li>
+<li>Inheritance makes polymorphism possible</li>
+<li>One method can work with many object types</li>
+<li>Arrays and collections often use polymorphism</li>
+<li>Every Java class ultimately extends Object</li>
+<li>Object references can refer to any object</li>
+<li><code>instanceof</code> checks an object's type</li>
+<li>Polymorphism helps create flexible, reusable software</li>
+</ul>
+
+</section>
+</article></main></body>
+
+</html>
