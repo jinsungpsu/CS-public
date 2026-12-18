@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>01: Recursion Fundamentals</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CIS211">
+  <meta name="jinbot-lecture-source" content="08_recursion/01_recursion_basics/lecture.md">
+  <meta name="jinbot-lecture-title" content="01: Recursion Fundamentals">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../../assets/lecture/deck.css">
+</head>
+<body data-course="CIS211" data-course-title="Data Structures" data-module="Recursion" data-topic="01_recursion_basics" data-title="01: Recursion Fundamentals">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+      <a href="../../modules/08_recursion.html#01_recursion_basics">Read Module</a>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CIS211</span><span class="separator">&rsaquo;</span><span id="module-name">Recursion</span><span class="separator">&rsaquo;</span><span id="lecture-title">01: Recursion Fundamentals</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <a id="printBtn" href="print.html" title="Print handout" aria-label="Print handout"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></a>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<!-- jinbot-student-slides -->
+<section>
+<h1>01: Recursion Fundamentals</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Identify base and recursive cases</li>
+<li>Trace countdown and factorial examples</li>
+<li>Recognize common termination errors</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What is recursion?</h1>
+<p>The process in which a function calls itself directly or indirectly is called recursion.</p>
+<div class="slide-footer">
+
+<p><a href="https://www.geeksforgeeks.org/introduction-to-recursion-data-structure-and-algorithm-tutorials/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/introduction-to-recursion-data-structure-and-algorithm-tutorials/</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Why recursion?</h1>
+<ul>
+<li>Reduce code length</li>
+<li>Improve readability</li>
+<li>Express recursive problems naturally</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://www.geeksforgeeks.org/introduction-to-recursion-data-structure-and-algorithm-tutorials/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/introduction-to-recursion-data-structure-and-algorithm-tutorials/</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>A more subtle definition of recursion</h1>
+<p>Recursion is the process of defining a problem in terms of a simpler version of itself.</p>
+<p>Example:</p>
+<ul>
+<li>If you are at home, stop moving.</li>
+<li>Take one step toward home.</li>
+<li>Find your way home.</li>
+</ul>
+<div class="slide-footer">
+
+<p><a href="https://users.cs.utah.edu/~germain/PPS/Topics/recursion.html" target="_blank" rel="noopener noreferrer">https://users.cs.utah.edu/~germain/PPS/Topics/recursion.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Recursion Summary</h1>
+<ul>
+<li>Matches trees and divide-and-conquer problems</li>
+<li>Simpler for naturally recursive problems</li>
+<li>Helps problem decomposition</li>
+<li>Can reduce code size</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Two main components:</h1>
+<ul>
+<li>Base Case: stops recursion</li>
+<li>Recursive Case: function calls itself</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Common Recursive Errors</h1>
+<ul>
+<li>Missing base case</li>
+<li>Base case never triggers</li>
+<li>Incorrect parameter changes</li>
+<li>Stack overflow</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Countdown example (iterative)</h1>
+<pre><code class="language-java">for (int i = 10; i &gt;= 0; i--) {
+    System.out.print(i + &quot; &quot;);
+}</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">10 9 8 7 6 5 4 3 2 1 0</code></pre>
+
+</section>
+<section>
+
+
+<h1>Countdown example (recursive)</h1>
+<pre><code class="language-java">public static void main(String[] args) {
+   countdown(10);
+}
+
+static void countdown(int num) {
+   if (num &lt; 0) {
+       return;
+   }
+   System.out.println(num + &quot; &quot;);
+   countdown(num - 1);
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>How Recursion Works</h1>
+<pre><code class="language-java">int factorial(int n) {
+    if (n == 0) return 1;
+    return n * factorial(n - 1);
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Example – Factorial Calculation</h1>
+<pre><code class="language-text">5! = 5 × 4 × 3 × 2 × 1 = 120</code></pre>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>Recursion expresses a problem using smaller instances of itself</li>
+<li>A base case stops recursive calls</li>
+<li>Each recursive step must make progress toward termination</li>
+<li>Tracing calls helps explain how recursive results are produced</li>
+</ul>
+
+</section>
+<!-- /jinbot-student-slides -->
+      <section class="center lecture-ending" data-lecture-ending>
+        <h2>Return to lectures</h2>
+        <p><a href="../../index.html">All lectures</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="../../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../../assets/lecture/deck.js"></script>
+</body>
+</html>

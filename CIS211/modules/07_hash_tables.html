@@ -12,16 +12,16 @@
 <a href="08_recursion.html">Next module</a></nav>
 <h1>Hash Table Implementation of the Dictionary/Map ADT</h1><p>CIS211</p>
 <details><summary>Jump to lecture</summary><ul>
-<li><a href="#07_01_module_overview">Hash Table Implementation of the Dictionary/Map ADT</a></li>
-<li><a href="#07_02_dictionary_map_adt">01: Dictionary and Map ADTs</a></li>
-<li><a href="#07_03_hash_tables_functions">02: Hash Tables and Hash Functions</a></li>
-<li><a href="#07_04_closed_hashing">03: Closed Hashing and Probing</a></li>
-<li><a href="#07_05_open_hashing">04: Open Hashing and Separate Chaining</a></li>
-<li><a href="#07_06_hashing_implementation_review">05: Hash Table Implementation and ADT Review</a></li>
-<li><a href="#07_07_java_maps_sets">06: Java Maps and Sets</a></li>
+<li><a href="#01_module_overview">Hash Table Implementation of the Dictionary/Map ADT</a></li>
+<li><a href="#02_dictionary_map_adt">01: Dictionary and Map ADTs</a></li>
+<li><a href="#03_hash_tables_functions">02: Hash Tables and Hash Functions</a></li>
+<li><a href="#04_closed_hashing">03: Closed Hashing and Probing</a></li>
+<li><a href="#05_open_hashing">04: Open Hashing and Separate Chaining</a></li>
+<li><a href="#06_hashing_implementation_review">05: Hash Table Implementation and ADT Review</a></li>
+<li><a href="#07_java_maps_sets">06: Java Maps and Sets</a></li>
 </ul></details></header>
-<main><article id="07_01_module_overview">
-<header><h2>Hash Table Implementation of the Dictionary/Map ADT</h2><a href="../lectures/07_01_module_overview/lecture.html">View slides</a> · <a href="../lectures/07_01_module_overview/print.html">Print handout</a></header>
+<main><article id="01_module_overview">
+<header><h2>Hash Table Implementation of the Dictionary/Map ADT</h2><a href="../lectures/01_module_overview/lecture.html">View slides</a> · <a href="../lectures/01_module_overview/print.html">Print handout</a></header>
 <section>
 <h1>Hash Table Implementation of the Dictionary/Map ADT</h1>
 
@@ -53,8 +53,8 @@
 
 </section>
 </article>
-<article id="07_02_dictionary_map_adt">
-<header><h2>01: Dictionary and Map ADTs</h2><a href="../lectures/07_02_dictionary_map_adt/lecture.html">View slides</a> · <a href="../lectures/07_02_dictionary_map_adt/print.html">Print handout</a></header>
+<article id="02_dictionary_map_adt">
+<header><h2>01: Dictionary and Map ADTs</h2><a href="../lectures/02_dictionary_map_adt/lecture.html">View slides</a> · <a href="../lectures/02_dictionary_map_adt/print.html">Print handout</a></header>
 <section>
 <h1>01: Dictionary and Map ADTs</h1>
 
@@ -87,7 +87,7 @@
 
 
 <h1>What is it?</h1>
-<p><span class="image-options" style="background-color: #ffffff; margin-left: auto; margin-right: auto;"><img src="../lectures/07_02_dictionary_map_adt/images/dictionary-phone-book-key-value-pairs.png" alt="Dictionary mapping names to phone numbers" /></span></p>
+<p><span class="image-options" style="background-color: #ffffff; margin-left: auto; margin-right: auto;"><img src="../lectures/02_dictionary_map_adt/images/dictionary-phone-book-key-value-pairs.png" alt="Dictionary mapping names to phone numbers" /></span></p>
 <ul>
 <li>Key: a person's name; value: a phone number.</li>
 <li>A printed dictionary uses words as keys and definitions as values.</li>
@@ -98,7 +98,7 @@
 
 
 <h1>A Familiar Dictionary</h1>
-<p><span class="image-options image-sized" style="width: 30%; margin-left: auto; margin-right: auto;"><img src="../lectures/07_02_dictionary_map_adt/images/dictionary-definition-photo.jpg" alt="Printed dictionary definitions" /></span></p>
+<p><span class="image-options image-sized" style="width: 30%; margin-left: auto; margin-right: auto;"><img src="../lectures/02_dictionary_map_adt/images/dictionary-definition-photo.jpg" alt="Printed dictionary definitions" /></span></p>
 <p>Look up a word to retrieve its definition.</p>
 <p>The key tells us <strong>what to find</strong>; the implementation determines <strong>how to find it</strong>.</p>
 
@@ -323,8 +323,8 @@ studentNames[700000001] = &quot;Jane Doe&quot;;</code></pre>
 
 </section>
 </article>
-<article id="07_03_hash_tables_functions">
-<header><h2>02: Hash Tables and Hash Functions</h2><a href="../lectures/07_03_hash_tables_functions/lecture.html">View slides</a> · <a href="../lectures/07_03_hash_tables_functions/print.html">Print handout</a></header>
+<article id="03_hash_tables_functions">
+<header><h2>02: Hash Tables and Hash Functions</h2><a href="../lectures/03_hash_tables_functions/lecture.html">View slides</a> · <a href="../lectures/03_hash_tables_functions/print.html">Print handout</a></header>
 <section>
 <h1>02: Hash Tables and Hash Functions</h1>
 
@@ -376,7 +376,7 @@ studentNames[700000001] = &quot;Jane Doe&quot;;</code></pre>
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><span class="image-options image-sized" style="width: 50%; margin-left: auto; margin-right: auto;"><img src="../lectures/07_03_hash_tables_functions/images/hash-function-black-box-apple-integer.png" alt="Key: Apple enters a black box labeled Hash Function and produces Integer: 10" /></span></p>
+<p><span class="image-options image-sized" style="width: 50%; margin-left: auto; margin-right: auto;"><img src="../lectures/03_hash_tables_functions/images/hash-function-black-box-apple-integer.png" alt="Key: Apple enters a black box labeled Hash Function and produces Integer: 10" /></span></p>
 </div>
 <div class="col">
 
@@ -395,7 +395,7 @@ studentNames[700000001] = &quot;Jane Doe&quot;;</code></pre>
 
 
 <h1>From a Key to an Array Location</h1>
-<p><span class="image-options image-sized" style="width: 50%; margin-left: auto; margin-right: auto;"><img src="../lectures/07_03_hash_tables_functions/images/hash-function-key-to-index-mapping.png" alt="Hash function mapping name keys to storage indices" /></span></p>
+<p><span class="image-options image-sized" style="width: 50%; margin-left: auto; margin-right: auto;"><img src="../lectures/03_hash_tables_functions/images/hash-function-key-to-index-mapping.png" alt="Hash function mapping name keys to storage indices" /></span></p>
 <ul>
 <li>The key determines a starting location for its entry.</li>
 <li>A table with 11 slots has valid indices from 0 through 10.</li>
@@ -552,7 +552,7 @@ int index = hash % tableSize; // 65 % 11 = 10</code></pre>
 int tableSize = 11;
 int hash = key.charAt(0);
 int index = hash % tableSize; // 65 % 11 = 10</code></pre>
-<p><span class="image-options image-sized" style="width: 60%; margin-left: auto; margin-right: auto;"><img src="../lectures/07_03_hash_tables_functions/images/hash-function-modulo-array-index.png" alt="Apple passes through a first-character hash function to produce 65, then modulo 11 produces index 10 in an 11-slot array" /></span></p>
+<p><span class="image-options image-sized" style="width: 60%; margin-left: auto; margin-right: auto;"><img src="../lectures/03_hash_tables_functions/images/hash-function-modulo-array-index.png" alt="Apple passes through a first-character hash function to produce 65, then modulo 11 produces index 10 in an 11-slot array" /></span></p>
 
 </section>
 <section>
@@ -745,8 +745,8 @@ num = num &gt;&gt; 2;   // 5</code></pre>
 
 </section>
 </article>
-<article id="07_04_closed_hashing">
-<header><h2>03: Closed Hashing and Probing</h2><a href="../lectures/07_04_closed_hashing/lecture.html">View slides</a> · <a href="../lectures/07_04_closed_hashing/print.html">Print handout</a></header>
+<article id="04_closed_hashing">
+<header><h2>03: Closed Hashing and Probing</h2><a href="../lectures/04_closed_hashing/lecture.html">View slides</a> · <a href="../lectures/04_closed_hashing/print.html">Print handout</a></header>
 <section>
 <h1>03: Closed Hashing and Probing</h1>
 
@@ -929,7 +929,7 @@ String b = &quot;Ea&quot;;
 
 
 <h1>Closed Hashing: Probing Within the Array</h1>
-<p><span class="image-options" style="background-color: #ffffff; margin-left: auto; margin-right: auto;"><img src="../lectures/07_04_closed_hashing/images/closed-hashing-linear-probing.png" alt="Closed hashing resolving collisions with linear probing" /></span></p>
+<p><span class="image-options" style="background-color: #ffffff; margin-left: auto; margin-right: auto;"><img src="../lectures/04_closed_hashing/images/closed-hashing-linear-probing.png" alt="Closed hashing resolving collisions with linear probing" /></span></p>
 <p>The hash selects the starting slot; probing determines where a displaced entry goes.</p>
 
 </section>
@@ -1442,8 +1442,8 @@ index = (index + 1) % tableSize;</code></pre>
 
 </section>
 </article>
-<article id="07_05_open_hashing">
-<header><h2>04: Open Hashing and Separate Chaining</h2><a href="../lectures/07_05_open_hashing/lecture.html">View slides</a> · <a href="../lectures/07_05_open_hashing/print.html">Print handout</a></header>
+<article id="05_open_hashing">
+<header><h2>04: Open Hashing and Separate Chaining</h2><a href="../lectures/05_open_hashing/lecture.html">View slides</a> · <a href="../lectures/05_open_hashing/print.html">Print handout</a></header>
 <section>
 <h1>04: Open Hashing and Separate Chaining</h1>
 
@@ -1466,7 +1466,7 @@ index = (index + 1) % tableSize;</code></pre>
 
 <h1>Dealing with Collisions</h1>
 <p>Open hashing stores colliding entries in a chain associated with their array index.</p>
-<p><span class="image-options" style="background-color: #ffffff; margin-left: auto; margin-right: auto;"><img src="../lectures/07_05_open_hashing/images/open-hashing-separate-chaining.png" alt="Open hashing resolving collisions with separate chaining" /></span></p>
+<p><span class="image-options" style="background-color: #ffffff; margin-left: auto; margin-right: auto;"><img src="../lectures/05_open_hashing/images/open-hashing-separate-chaining.png" alt="Open hashing resolving collisions with separate chaining" /></span></p>
 <p>The array identifies a bucket; the bucket leads to its entries.</p>
 
 </section>
@@ -1649,7 +1649,7 @@ After:  Banana -&gt; Blackberry</code></pre>
 
 <h1>Load Factor</h1>
 <p>Let n be the number of active entries and m be the number of buckets.</p>
-<p><img src="../lectures/07_05_open_hashing/images/hash-table-load-factor-formula.png" alt="Load factor equals the number of elements divided by hash table capacity" /></p>
+<p><img src="../lectures/05_open_hashing/images/hash-table-load-factor-formula.png" alt="Load factor equals the number of elements divided by hash table capacity" /></p>
 <p>For our example: <strong>6 / 10 = 0.60</strong>.</p>
 <p>In a chained table, load factor is the average number of entries per bucket, including empty buckets.</p>
 
@@ -1888,8 +1888,8 @@ int index = Math.floorMod(hash, newCapacity);</code></pre>
 
 </section>
 </article>
-<article id="07_06_hashing_implementation_review">
-<header><h2>05: Hash Table Implementation and ADT Review</h2><a href="../lectures/07_06_hashing_implementation_review/lecture.html">View slides</a> · <a href="../lectures/07_06_hashing_implementation_review/print.html">Print handout</a></header>
+<article id="06_hashing_implementation_review">
+<header><h2>05: Hash Table Implementation and ADT Review</h2><a href="../lectures/06_hashing_implementation_review/lecture.html">View slides</a> · <a href="../lectures/06_hashing_implementation_review/print.html">Print handout</a></header>
 <section>
 <h1>05: Hash Table Implementation and ADT Review</h1>
 
@@ -1979,8 +1979,8 @@ while(it.hasNext()) {
 
 </section>
 </article>
-<article id="07_07_java_maps_sets">
-<header><h2>06: Java Maps and Sets</h2><a href="../lectures/07_07_java_maps_sets/lecture.html">View slides</a> · <a href="../lectures/07_07_java_maps_sets/print.html">Print handout</a></header>
+<article id="07_java_maps_sets">
+<header><h2>06: Java Maps and Sets</h2><a href="../lectures/07_java_maps_sets/lecture.html">View slides</a> · <a href="../lectures/07_java_maps_sets/print.html">Print handout</a></header>
 <section>
 <h1>06: Java Maps and Sets</h1>
 

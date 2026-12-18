@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>01: Course Introduction, Review, and Introduction to ADT's</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CIS211">
+  <meta name="jinbot-lecture-source" content="01_intro_to_adts/01_data_structures_intro/lecture.md">
+  <meta name="jinbot-lecture-title" content="01: Course Introduction, Review, and Introduction to ADT's">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../../assets/lecture/deck.css">
+</head>
+<body data-course="CIS211" data-course-title="Data Structures" data-module="Module 1: Introduction to ADT's" data-topic="01_data_structures_intro" data-title="01: Course Introduction, Review, and Introduction to ADT's">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+      <a href="../../modules/01_intro_to_adts.html#01_data_structures_intro">Read Module</a>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CIS211</span><span class="separator">&rsaquo;</span><span id="module-name">Module 1: Introduction to ADT's</span><span class="separator">&rsaquo;</span><span id="lecture-title">01: Course Introduction, Review, and Introduction to ADT's</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <a id="printBtn" href="print.html" title="Print handout" aria-label="Print handout"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></a>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<!-- jinbot-student-slides -->
+<section>
+<h1>01: Course Introduction, Review, and Introduction to ADT's</h1>
+<h2>CIS 211: Data Structures</h2>
+<h4>Delaware Technical Community College</h4>
+
+</section>
+<section>
+
+
+<h1>Introductions</h1>
+<ul>
+<li>About me</li>
+<li>About you</li>
+<li>About the course</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Me</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<ul>
+<li><a href="https://www.linkedin.com/in/jinsungpsu/" target="_blank" rel="noopener noreferrer">LinkedIn: Jin An</a></li>
+<li>Family</li>
+<li>Technology</li>
+<li>Sports (playing/watching)</li>
+</ul>
+</div>
+<div class="col">
+
+<p><img src="images/family-cartoon.png" alt="Jin An Family Cartoon Image" /> <img src="images/tennis-cartoon1.png" alt="Tennis Image" /></p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>You</h1>
+<ul>
+<li>Preferred name</li>
+<li>Major</li>
+<li>Memorable thing from break</li>
+<li>What makes you happy?
+<ul>
+<li>Hobbies? Favorite game/show/food?</li>
+</ul></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>In case of emergency…</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<ul>
+<li>Public Safety</li>
+<li><a href="https://www.dtcc.edu/about/public-safety/" target="_blank" rel="noopener noreferrer">https://www.dtcc.edu/about/public-safety/</a></li>
+<li>Wilmington: (302) 552-5911</li>
+</ul>
+</div>
+<div class="col">
+
+<p><img src="images/dtcc-emergency-placard.png" alt="Emergency placard hanging in classroom wall" /></p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Resources</h1>
+<ul>
+<li>Alerts
+<ul>
+<li><a href="https://dtcc.app.regroup.com/" target="_blank" rel="noopener noreferrer">https://dtcc.app.regroup.com/</a></li>
+</ul></li>
+<li>Student Support Center
+<ul>
+<li><a href="https://www.dtcc.edu/support" target="_blank" rel="noopener noreferrer">https://www.dtcc.edu/support</a></li>
+</ul></li>
+<li>Students in Need
+<ul>
+<li><a href="https://www.dtcc.edu/student-resources/need/" target="_blank" rel="noopener noreferrer">https://www.dtcc.edu/student-resources/need/</a></li>
+</ul></li>
+<li>Public Safety
+<ul>
+<li><a href="https://www.dtcc.edu/about/public-safety" target="_blank" rel="noopener noreferrer">https://www.dtcc.edu/about/public-safety</a></li>
+</ul></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Classroom Expectations</h1>
+<p><img src="images/no-headphones-videos.png" alt="No headphones or videos during class" /></p>
+
+</section>
+<section>
+
+
+<h1>Ground Rules</h1>
+<h2>Be respectful and professional</h2>
+<ul>
+<li>Be respectful of your classmates and instructor.</li>
+</ul>
+<h2>Focus on your goals</h2>
+<ul>
+<li>Think about your goals for this course and your future career.</li>
+<li>Put yourself in the best position to succeed.</li>
+</ul>
+<h2>Communicate early</h2>
+<ul>
+<li>If something comes up, let me know as early as possible so we can work together on a solution.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Scenarios</h1>
+<p>Common situations where communication matters:</p>
+<ul>
+<li>Need to miss class?</li>
+<li>Need to submit an assignment late?</li>
+<li>Have a conflict with an upcoming exam?</li>
+<li>Need to step out briefly?</li>
+<li>Expecting an important phone call?</li>
+<li>Have a question about the topic we're discussing?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Course Communication</h1>
+<ul>
+<li>D2L (announcements, sign up for notifications)</li>
+<li>Emails</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Communication Plan and Expectations</h1>
+<ul>
+<li>preferred: <a href="mailto:jin.an@dtcc.edu">jin.an@dtcc.edu</a> (replies within 24 hours on weekdays)</li>
+<li>302-223-9494 (text messages are OK, but don’t expect instant replies)</li>
+<li><a href="https://calendly.com/jinandtcc" target="_blank" rel="noopener noreferrer">https://calendly.com/jinandtcc</a>
+<ul>
+<li>Appointments on Zoom, phone, or in person at WW363</li>
+</ul></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Class Format</h1>
+<ul>
+<li>Lecture</li>
+<li>Discussion</li>
+<li>Coding demo</li>
+<li>Hands on coding</li>
+<li>Lab time</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Course Resources</h1>
+<ul>
+<li>Github code repository</li>
+<li>Me</li>
+<li>You</li>
+<li><a href="https://lmgtfy.app/?q=how+do+i+write+a+loop" target="_blank" rel="noopener noreferrer">Google</a>, Stack Overflow, YouTube, etc.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What about generative AI</h1>
+<h2>(ChatGPT, Gemini, Meta AI, etc.)</h2>
+<div class="columns-container cols-2">
+<div class="col">
+
+<ul>
+<li>So what do you do with this technology?</li>
+<li>It's a tool</li>
+<li>In your context, it's a learning tool</li>
+</ul>
+</div>
+<div class="col">
+
+<p><img src="images/ai.jpg" alt="AI Decorative Image" /></p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Closed Resource Exams</h1>
+<p>In this course, there will be closed resource exams during class</p>
+
+</section>
+<section>
+
+
+<h1>AI Effect on Exams</h1>
+<blockquote>
+<p>Students who use AI score great on homework, but bad on tests: large-scale new study</p>
+</blockquote>
+<ul>
+<li><a href="https://nypost.com/2026/08/19/world-news/students-who-use-ai-score-great-on-homework-but-bad-on-tests-study/" target="_blank" rel="noopener noreferrer">https://nypost.com/2026/08/19/world-news/students-who-use-ai-score-great-on-homework-but-bad-on-tests-study/</a></li>
+<li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6868618" target="_blank" rel="noopener noreferrer">https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6868618</a></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>AI Use Study Summary</h1>
+<p><img src="images/ai-use-effects-study.png" alt="Graphs showing effect of using AI for homework. Shows Higher weekly use for homework results in correlation to lower exam scores." /></p>
+
+</section>
+<section>
+
+
+<h1>Academic Integrity</h1>
+<ul>
+<li><a href="https://dtcc.smartcatalogiq.com/Current/Catalog/Academics/Academic-Integrity" target="_blank" rel="noopener noreferrer">DTCC Student Handbook / Academic Integrity</a></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Most common ones in this course</h1>
+<ul>
+<li>Cheating and Plagiarism</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Cheating</h1>
+<p>Cheating is an act of deception by which a student misrepresents that he or she has mastered information on an academic exercise that he or she has not mastered.</p>
+<ul>
+<li>Using and/or copying from another student's work such as test paper, project, or computer program.</li>
+<li>Allowing another student to copy one’s work.</li>
+<li>Using unauthorized materials such as a textbook, notebook, cell phone or other technology/materials during testing or competency performance without permission.</li>
+<li>Collaborating during a test or competency performance without permission.</li>
+<li>Using specifically prepared materials that are not permitted during a test.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Plagiarism</h1>
+<p>Plagiarism is the inclusion of someone else's words, ideas, or data as one's own work.</p>
+<ul>
+<li>Whenever quoting another person's words.</li>
+<li>Whenever using another person's idea, opinion, or theory.</li>
+<li>Whenever borrowing facts, statistics, computer programs, or other illustrative materials unless the information is common knowledge.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>It's OK to work together!</h1>
+<ul>
+<li>But you still have to write your own code</li>
+<li>No emailing whole programs</li>
+<li>No copy/paste</li>
+<li>Understand everything you are handing in</li>
+<li>When in doubt, cite and/or contact instructor</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What's the goal here?</h1>
+<ul>
+<li>Learning!</li>
+<li>I am not here to "get you."</li>
+<li>I am not actively trying to find academic integrity infractions.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Don't put yourself in that position...</h1>
+<ul>
+<li>Students who cheat are often stressed and desperate because they waited too long to complete an assignment.</li>
+<li>Start your work early.</li>
+<li>Communicate with your instructor.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Very obvious red flags</h1>
+<p>...</p>
+
+</section>
+<section>
+
+
+<h1>Course Introduction</h1>
+<p>Welcome to CIS211</p>
+
+</section>
+<section>
+
+
+<h1>Review in D2L Brightspace</h1>
+<ul>
+<li><p>Homepage</p>
+<ul>
+<li>Announcements</li>
+</ul></li>
+<li><p>Getting Started Module</p>
+<ul>
+<li>Instructor info</li>
+<li>Syllabus</li>
+<li>Course policies
+<ul>
+<li><em><strong>Late policy: 15% penalty per week, up to 2 weeks</strong></em>
+<ul>
+<li><strong>If there are extenuating circumstances, communicate them ASAP</strong></li>
+</ul></li>
+</ul></li>
+<li>Evaluation Measures &amp; Grading Breakdown</li>
+<li>Course Schedule</li>
+</ul></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Textbook</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<ul>
+<li>Data Structures &amp; Algorithm Analysis
+<ul>
+<li>Clifford A. Shaffer</li>
+<li><a href="https://people.cs.vt.edu/shaffer/Book/" target="_blank" rel="noopener noreferrer">Shaffer Textbook Website</a></li>
+</ul></li>
+</ul>
+</div>
+<div class="col">
+
+<p><img src="images/shaffer-textbook.png" alt="Shaffer Textbook Screenshot Decorative" /></p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Technology</h1>
+<ul>
+<li>IntelliJ Community Edition</li>
+<li>JDK</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What's This Course About?</h1>
+
+</section>
+<section>
+
+
+<h1>Three-Headed Monster</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<ul>
+<li>Data Structures</li>
+<li>Algorithms</li>
+<li>Efficiency</li>
+</ul>
+</div>
+<div class="col">
+
+<p><img src="images/three-headed-monster.jpg" alt="Three Headed Monster" /></p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Data Structures</h1>
+<p>An organized way to store, manage, and retrieve data efficiently.</p>
+
+</section>
+<section>
+
+
+<h1>Algorithms</h1>
+<p>Operations and procedures designed to:</p>
+<ul>
+<li>Search</li>
+<li>Sort</li>
+<li>Insert</li>
+<li>Delete</li>
+<li>Traversal</li>
+</ul>
+<p>Later:</p>
+<ul>
+<li>Recursion</li>
+<li>Sorting algorithms</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Efficiency</h1>
+<ul>
+<li>Time
+<ul>
+<li>How fast</li>
+</ul></li>
+<li>Space efficiency
+<ul>
+<li>How much resources are needed</li>
+</ul></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Java Review</h1>
+<h2>Review Topics</h2>
+<ul>
+<li>Arrays</li>
+<li>CSV files</li>
+<li>ArrayList</li>
+<li>Java programming</li>
+<li>Control structures</li>
+<li>OOP</li>
+</ul>
+<p>Resources:</p>
+<ul>
+<li><a href="https://www.ktbyte.com/coder/pset/99/1/Hello-World" target="_blank" rel="noopener noreferrer">https://www.ktbyte.com/coder/pset/99/1/Hello-World</a></li>
+<li><a href="https://www.w3schools.com/java/default.asp" target="_blank" rel="noopener noreferrer">https://www.w3schools.com/java/default.asp</a></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Be Honest With Yourself</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h3>What are your goals?</h3>
+<ul>
+<li>Short-term</li>
+<li>Long-term</li>
+</ul>
+<h3>What topics need review?</h3>
+</div>
+<div class="col">
+
+<p><img src="images/fork.jpg" alt="Fork on the road image" /></p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Arrays Review</h1>
+<ul>
+<li>Syntax</li>
+<li>Iteration</li>
+<li>Memory allocation</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>OOP Review</h1>
+<ul>
+<li>Constructors</li>
+<li>Reference variables</li>
+<li>Objects</li>
+<li>Dot notation</li>
+<li>Private data</li>
+<li>Setters/Getters</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Files and CSV Review</h1>
+<ul>
+<li>Scanner</li>
+<li>File</li>
+<li>next()</li>
+<li>nextLine()</li>
+<li>BufferedReader</li>
+<li>split()</li>
+<li>Data wrangling</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Practice</h1>
+<p>Find a CSV file.</p>
+<p>Create a class representing one row.</p>
+
+</section>
+<section>
+
+
+<h1>Example Dataset</h1>
+<p>Fun, beginner-friendly datasets</p>
+<ul>
+<li><a href="https://www.kaggle.com/code/rtatman/fun-beginner-friendly-datasets" target="_blank" rel="noopener noreferrer">https://www.kaggle.com/code/rtatman/fun-beginner-friendly-datasets</a></li>
+</ul>
+<p>UFO Sightings</p>
+<ul>
+<li><a href="https://www.kaggle.com/datasets/joebeachcapital/ufo-sightings" target="_blank" rel="noopener noreferrer"><span>https://www.kaggle.com/datasets/NUFORC/ufo-sightings</span></a></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>UFO Sightings</h1>
+<p>What Is Each Row?</p>
+<pre>
+First 2 Rows:
+posted,date,time,city,state,shape,duration,summary,images,img_link,lat,lng,population
+03/06/23,03/05/23,20:47:00,Villas,NJ,Diamond,Few minutes long,Low flying aircraft,Yes,https://nuforc.org/webreports/reports/174/S174894.html,39.0157,-74.935,9866
+</pre>
+
+<ul>
+<li>1st row: Header row</li>
+<li>2nd row: UFO sighting data</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Data Fields</h1>
+<ul>
+<li>From first row!
+<ul>
+<li>posted,date,time,city,state,shape,duration,summary,images,img_link,lat,lng,population</li>
+</ul></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>UFO Sighting Class</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<ul>
+<li>Data?</li>
+<li>Methods?</li>
+<li>Constructors?</li>
+<li>toString()?</li>
+<li>Other behaviors?</li>
+</ul>
+</div>
+<div class="col">
+
+<pre><code class="language-java">class UFOSighting {
+    private String city;
+    ...
+}</code></pre>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Watch Out for Commas</h1>
+<h2>Problem:</h2>
+<p>What if commas occur inside quoted text?</p>
+<p>Instead of:</p>
+<pre><code class="language-java">String[] data = line.split(&quot;,&quot;);</code></pre>
+<p>Use:</p>
+<pre><code class="language-java">String[] data =
+    line.split(&quot;,(?=([^\&quot;]*\&quot;[^\&quot;]*\&quot;)*[^\&quot;]*$)&quot;);</code></pre>
+<div class="slide-footer">
+
+<p>What is regex? <a href="https://en.wikipedia.org/wiki/Regular_expression" target="_blank" rel="noopener noreferrer">https://en.wikipedia.org/wiki/Regular_expression</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Interact With the Data</h1>
+<p>Try writing some code to answer...</p>
+<ul>
+<li>How many sightings were in Delaware?</li>
+<li>Most common month?</li>
+<li>Most common year?</li>
+<li>Most common decade?</li>
+<li>Which state has the most sightings?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Let's Create Another Class</h1>
+<p>UFOSightings</p>
+<ul>
+<li>Data?</li>
+<li>Methods?</li>
+</ul>
+<p>Different than a single UFOSighting ...</p>
+<ul>
+<li>This is a collection of all the sightings</li>
+<li>Similar to the difference between <code>int</code> and <code>int[]</code></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>UFOSightings Class</h1>
+<pre><code class="language-java">class UFOSightings {
+    private ArrayList&lt;UFOSighting&gt; sightings;
+
+    public String getStateWithMostSightings() {
+        ...
+    }
+
+    public int getNumSightingsByState(String state) {
+        ...
+    }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Introduction to ADTs</h1>
+<h2>Abstract Data Types</h2>
+<p>You should already know what these mean:</p>
+<ul>
+<li>Abstract</li>
+<li>Data Types</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Abstract</h1>
+<ul>
+<li>Hiding unnecessary details</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Data Types</h1>
+<ul>
+<li>A data type is a category of data that determines what values can be stored and what operations can be performed on those values.</li>
+</ul>
+<div class="columns-container cols-2">
+<div class="col">
+
+<p>Examples:</p>
+<ul>
+<li>int</li>
+<li>String</li>
+</ul>
+</div>
+<div class="col">
+
+<p>A data type combines:</p>
+<ul>
+<li>Data</li>
+<li>Operations</li>
+</ul>
+</div>
+</div>
+
+<p>Examples:</p>
+<pre><code class="language-java">1 + 2
+
+&quot;Hello&quot;.length()</code></pre>
+
+</section>
+<section>
+
+
+<h1>Data Types and Classes</h1>
+<p>Think:</p>
+<ul>
+<li>What something is</li>
+<li>What something does</li>
+</ul>
+<p>Includes:</p>
+<ul>
+<li>Instance variables</li>
+<li>public Methods</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Examples</h1>
+<ul>
+<li>Cat</li>
+<li>Student</li>
+<li>Car</li>
+<li>Pokemon</li>
+</ul>
+<p>These can all be viewed as data types.</p>
+
+</section>
+<section>
+
+
+<h1>Abstract Data Type (ADT)</h1>
+<ul>
+<li>Focus on public methods</li>
+<li>Focus on behavior</li>
+<li>Ignore implementation details</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Example List</h1>
+<pre><code class="language-java">class List {
+
+}</code></pre>
+<p>Possible operations:</p>
+<ul>
+<li>add</li>
+<li>remove</li>
+<li>size</li>
+<li>toString</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Implementation Details</h1>
+<p>Could be implemented many ways:</p>
+<pre><code class="language-java">int num1, num2, num3;</code></pre>
+<pre><code class="language-java">int[] nums;</code></pre>
+<pre><code class="language-java">ArrayList&lt;Integer&gt; nums;</code></pre>
+<p>Each design has consequences.</p>
+
+</section>
+<!-- /jinbot-student-slides -->
+      <section class="center lecture-ending" data-lecture-ending>
+        <h2>Return to lectures</h2>
+        <p><a href="../../index.html">All lectures</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="../../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../../assets/lecture/deck.js"></script>
+</body>
+</html>

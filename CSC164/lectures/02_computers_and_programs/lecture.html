@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>02: Computers and Programs</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="01_intro_to_course/02_computers_and_programs/lecture.md">
+  <meta name="jinbot-lecture-title" content="02: Computers and Programs">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../../assets/lecture/deck.css">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Introduction to the Course and Object Oriented Programming" data-topic="02_computers_and_programs" data-title="02: Computers and Programs">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+      <a href="../../modules/01_intro_to_course.html#02_computers_and_programs">Read Module</a>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Introduction to the Course and Object Oriented Programming</span><span class="separator">&rsaquo;</span><span id="lecture-title">02: Computers and Programs</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <a id="printBtn" href="print.html" title="Print handout" aria-label="Print handout"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></a>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<!-- jinbot-student-slides -->
+<section>
+<h1>02: Computers and Programs</h1>
+<div class="slide-footer">
+
+<p>Delaware Technical Community College</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Parts of a Computer</h1>
+<ul>
+<li>CPU</li>
+<li>RAM</li>
+<li>Storage Devices (hard drives)</li>
+<li>Input</li>
+<li>Output</li>
+<li>Etc.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Big Picture</h1>
+<p><img src="images/computer-parts.png" alt="Computer Parts Image" /></p>
+<div class="slide-footer">
+
+<p><a href="https://www.geeksforgeeks.org/computer-science-fundamentals/computer-memory/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/computer-science-fundamentals/computer-memory/</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Memory Hierarchy</h1>
+<p><img src="images/memory-hierarchy.png" alt="Memory Hierarchy image showing speed/size differences between CPU Core, Cache, RAM, Secondary Memory" /></p>
+<div class="slide-footer">
+
+<p><a href="https://www.geeksforgeeks.org/computer-science-fundamentals/computer-memory/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/computer-science-fundamentals/computer-memory/</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Where is the program?</h1>
+<h2>How a Computer Program Runs: From Storage to Execution</h2>
+<h3>1. Stored in Secondary Memory (Disk/SSD)</h3>
+<ul>
+<li>Program files live here until you launch them.</li>
+<li>Permanent storage, but slow.</li>
+</ul>
+<h3>2. Loaded into Primary Memory (RAM)</h3>
+<ul>
+<li>When you run the program, the OS loads its instructions and data into RAM.</li>
+<li>Faster than disk, but volatile.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Where is the program? (continued)</h1>
+<h3>3. Moved to CPU Cache</h3>
+<ul>
+<li>Frequently accessed instructions/data are copied into cache for quick access.</li>
+<li>Very fast, but tiny.</li>
+</ul>
+<h3>4. Registers &amp; Execution</h3>
+<ul>
+<li>CPU pulls instructions from cache into registers.</li>
+<li>Registers hold data for immediate execution.</li>
+<li>Actual computation happens here.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Algorithm Development</h1>
+<h2>Textbook Section 3.2</h2>
+<div class="slide-footer">
+
+<p><a href="https://math.hws.edu/javanotes/c3/s2.html" target="_blank" rel="noopener noreferrer">https://math.hws.edu/javanotes/c3/s2.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Programming: Difficult but Rewarding</h1>
+<ul>
+<li>Programming requires precision and attention to detail.</li>
+<li>Computers follow instructions exactly as written.</li>
+<li>Despite its difficulty, programming can be fun and fulfilling.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What is an Algorithm?</h1>
+<ul>
+<li>An algorithm is a step-by-step procedure to solve a task.</li>
+<li>It must be unambiguous and terminate after a finite number of steps.</li>
+<li>Algorithms can be expressed in any language, including English.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Algorithm vs Program</h1>
+<ul>
+<li>An algorithm is the idea behind the steps to solve a task.</li>
+<li>A program is the implementation of an algorithm in a programming language.</li>
+<li>Programs require all details to be filled in.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Developing Algorithms</h1>
+<ul>
+<li>Algorithms are developed through thought and practice.</li>
+<li>Skill in algorithm development improves with experience.</li>
+<li>Techniques and guidelines can assist in programming in the small.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Writing a Program</h1>
+<h2>In general</h2>
+
+</section>
+<section>
+
+
+<h1>Telling the computer what to do...</h1>
+<ul>
+<li>Machine Language</li>
+<li>Assembly Language</li>
+<li>High Level Language</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>High-Level Languages</h1>
+<ul>
+<li>Closer to human language (e.g., Python, Java, C#)</li>
+<li>Easier to read, write, and maintain</li>
+<li>Abstracts hardware details</li>
+<li>Requires a compiler or interpreter</li>
+<li>More portable across platforms</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Low-Level Languages</h1>
+<ul>
+<li>Closer to machine language (e.g., Assembly, Machine Code)</li>
+<li>Harder to read and write</li>
+<li>Offers direct control over hardware</li>
+<li>Faster execution and more efficient</li>
+<li>Platform-dependent</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Source Code</h1>
+<p>A program written in a high-level language is called source code.</p>
+<ul>
+<li>Must be translated into machine code for execution.</li>
+<li>Translation is performed by an interpreter or compiler.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Interpreters</h1>
+<ul>
+<li>Read one statement from source code.</li>
+<li>Translate it into machine code or virtual machine code.</li>
+<li>Execute it immediately.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Compilers</h1>
+<ul>
+<li>Translate the entire source code into a machine-code file.</li>
+<li>The machine-code file is then executed.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Compiling Java</h1>
+<ul>
+<li>Source code can be recompiled for different machines.</li>
+<li>Java compiles into bytecode.</li>
+<li>Bytecode runs on any computer with a Java Virtual Machine (JVM).</li>
+<li>JVM interprets Java bytecode.</li>
+</ul>
+<p><img src="images/jvm-overview.png" alt="JVM architecture diagram" /></p>
+
+</section>
+<section>
+
+
+<h1>(Optional) Similar to Emulators</h1>
+
+</section>
+<section>
+
+
+<h1>Operating Systems</h1>
+<ul>
+<li>OS manages and controls a computer’s activities.</li>
+<li>Examples: Microsoft Windows, macOS, Linux.</li>
+<li>Application programs require an operating system.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Development Environment</h1>
+<p>We need a text editor, compiler, and JVM to write, compile, and execute Java programs.</p>
+<ul>
+<li>IntelliJ Community Edition (text editor)</li>
+<li>Java JDK (compiler, JVM/runtime environment)</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>History of Programming Languages</h1>
+<p><img src="images/history-of-languages.png" alt="History of Programming Languages Chart" /></p>
+<div class="slide-footer">
+
+<p><a href="https://www.cdslab.org/python/notes/preliminary-foundations/programming-history/PLchart.png" target="_blank" rel="noopener noreferrer">History of Languages at cdslab.org</a></p>
+</div>
+
+</section>
+<!-- /jinbot-student-slides -->
+      <section class="center lecture-ending" data-lecture-ending>
+        <h2>Return to lectures</h2>
+        <p><a href="../../index.html">All lectures</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="../../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../../assets/lecture/deck.js"></script>
+</body>
+</html>

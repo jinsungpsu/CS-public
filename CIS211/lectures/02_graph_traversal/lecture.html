@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>02: Graph Traversal and Shortest Paths</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CIS211">
+  <meta name="jinbot-lecture-source" content="11_graphs/02_graph_traversal/lecture.md">
+  <meta name="jinbot-lecture-title" content="02: Graph Traversal and Shortest Paths">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../../assets/lecture/deck.css">
+</head>
+<body data-course="CIS211" data-course-title="Data Structures" data-module="Graph ADT" data-topic="02_graph_traversal" data-title="02: Graph Traversal and Shortest Paths">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+      <a href="../../modules/11_graphs.html#02_graph_traversal">Read Module</a>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CIS211</span><span class="separator">&rsaquo;</span><span id="module-name">Graph ADT</span><span class="separator">&rsaquo;</span><span id="lecture-title">02: Graph Traversal and Shortest Paths</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <a id="printBtn" href="print.html" title="Print handout" aria-label="Print handout"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></a>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<!-- jinbot-student-slides -->
+<section>
+<h1>02: Graph Traversal and Shortest Paths</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Trace breadth-first and depth-first search</li>
+<li>Connect queues and stacks to traversal order</li>
+<li>Distinguish traversal paths from weighted shortest paths</li>
+<li>Explore Dijkstra distance updates</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why mark vertices as visited?</h1>
+<p>A cycle can lead a traversal back to a vertex it has already seen.</p>
+<pre><code class="language-text">A -&gt; B -&gt; C -&gt; A</code></pre>
+<ul>
+<li>Start at <code>A</code>. Following each edge without tracking visits can repeat <code>A, B, C</code> indefinitely.</li>
+<li>Mark <code>A</code> as soon as it is discovered. When the traversal reaches <code>C</code> and sees the edge back to <code>A</code>, it skips <code>A</code>.</li>
+<li>Keep a shared set of discovered vertices for the whole traversal. This also prevents duplicate work when two branches lead to the same vertex.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>DFS and BFS</h1>
+<ul>
+<li>Breadth-first search (BFS) explores vertices in order of distance from the start, measured in edges.</li>
+<li>Depth-first search (DFS) follows one branch as far as it can before backtracking.</li>
+<li>Both track discovered vertices to handle cycles and converging paths.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>BFS explores by layers</h1>
+<ul>
+<li>Start at distance 0. Discover all vertices one edge away before exploring vertices two edges away.</li>
+<li>Each layer groups vertices by their distance from the source, measured in edges.</li>
+<li>On an unweighted subway map, BFS finds a route with the fewest links between stations. The fastest route may depend on travel times.</li>
+</ul>
+<p><img src="images/bfs-dfs-example.svg" alt="Start at A. A points to B and C, and both B and C point to D." /></p>
+<p>Start at <code>A</code> and consider <code>B</code> before <code>C</code>.</p>
+
+</section>
+<section>
+
+
+<h1>BFS Algorithm</h1>
+<ol type="1">
+<li>Mark the start vertex as discovered and enqueue it.</li>
+<li>Dequeue a vertex and examine its outgoing neighbors.</li>
+<li>For each undiscovered neighbor, mark it as discovered and enqueue it.</li>
+<li>Repeat until the queue is empty. This visits every vertex reachable from the start.</li>
+</ol>
+<p>Marking a vertex when it enters the queue keeps two neighbors from enqueueing it twice.</p>
+
+</section>
+<section>
+
+
+<h1>BFS in Java</h1>
+<p>Here and in DFS, <code>map</code> is a <code>Map&lt;T, List&lt;T&gt;&gt;</code> with an outgoing list for every vertex. The source is a valid vertex.</p>
+<pre><code class="language-java">void breadthFirstSearch(T source) {
+    HashMap&lt;T, Boolean&gt; visited = new HashMap&lt;&gt;();
+    Queue&lt;T&gt; queue = new LinkedList&lt;&gt;();
+    visited.put(source, true);
+    queue.add(source);
+
+    while (!queue.isEmpty()) {
+        T current = queue.remove();
+        System.out.println(current);
+        for (T next : map.get(current)) {
+            if (visited.putIfAbsent(next, true) == null) {
+                queue.add(next);
+            }
+        }
+    }
+}</code></pre>
+<p>Mark each vertex when it enters the queue so it is queued once.</p>
+
+</section>
+<section>
+
+
+<h1>Trace the BFS queue</h1>
+<p>The queue is FIFO, with the front on the left. Mark a vertex visited when it is enqueued.</p>
+<table>
+<thead>
+<tr>
+<th>Vertex processed</th>
+<th>Newly discovered</th>
+<th>Queue after processing</th>
+<th>Visited nodes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>A</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>A</td>
+<td>B, C</td>
+<td>B, C</td>
+<td>A, B, C</td>
+</tr>
+<tr>
+<td>B</td>
+<td>D</td>
+<td>C, D</td>
+<td>A, B, C, D</td>
+</tr>
+<tr>
+<td>C</td>
+<td>None. D is already discovered.</td>
+<td>D</td>
+<td>A, B, C, D</td>
+</tr>
+<tr>
+<td>D</td>
+<td>None</td>
+<td>Empty</td>
+<td>A, B, C, D</td>
+</tr>
+</tbody>
+</table>
+<p>BFS processes <strong>A, B, C, D</strong>. Marking <code>D</code> when it enters the queue lets us skip the second discovery through <code>C</code>.</p>
+
+</section>
+<section>
+
+
+<h1>DFS follows a branch</h1>
+<p><img src="images/bfs-dfs-example.svg" alt="Start at A. A points to B and C, and both B and C point to D." /></p>
+<p>Start at <code>A</code> and consider <code>B</code> before <code>C</code>. DFS follows the branch through <code>B</code> as far as it can, then backtracks to explore <code>C</code>.</p>
+
+</section>
+<section>
+
+
+<h1>DFS uses a stack</h1>
+<p>Recursion uses the call stack to remember where to resume in each neighbor list.</p>
+<pre><code class="language-text">dfs(u):
+    mark u as discovered
+    process u
+    for each outgoing neighbor v of u:
+        if v is undiscovered:
+            dfs(v)</code></pre>
+<p>An iterative DFS can keep the current vertex and its next neighbor on an explicit stack. Popping that frame is equivalent to returning from a recursive call.</p>
+
+</section>
+<section>
+
+
+<h1>Iterative DFS in Java</h1>
+<pre><code class="language-java">void depthFirstSearch(T source) {
+    HashMap&lt;T, Boolean&gt; visited = new HashMap&lt;&gt;();
+    Stack&lt;T&gt; stack = new Stack&lt;&gt;();
+    stack.push(source);
+
+    while (!stack.isEmpty()) {
+        T current = stack.pop();
+        if (visited.putIfAbsent(current, true) != null) {
+            continue;
+        }
+        System.out.println(current);
+        List&lt;T&gt; neighbors = map.get(current);
+        ListIterator&lt;T&gt; it = neighbors.listIterator(neighbors.size());
+        while (it.hasPrevious()) {
+            T next = it.previous();
+            if (!visited.containsKey(next)) {
+                stack.push(next);
+            }
+        }
+    }
+}</code></pre>
+<p>Push neighbors in reverse order so the first listed neighbor is processed first. This version marks a vertex when it is popped. If another branch already processed it, skip the duplicate entry before expanding its neighbors.</p>
+
+</section>
+<section>
+
+
+<h1>Trace the DFS stack</h1>
+<p>Use the same graph as BFS. The stack is LIFO, with the top on the left. Mark a vertex visited when it is first popped. Push neighbors in reverse order.</p>
+<table>
+<thead>
+<tr>
+<th>Vertex processed</th>
+<th>Neighbors pushed</th>
+<th>Stack after processing</th>
+<th>Visited nodes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>A</td>
+<td>A</td>
+<td>Empty</td>
+</tr>
+<tr>
+<td>A</td>
+<td>C, then B</td>
+<td>B, C</td>
+<td>A</td>
+</tr>
+<tr>
+<td>B</td>
+<td>D</td>
+<td>D, C</td>
+<td>A, B</td>
+</tr>
+<tr>
+<td>D</td>
+<td>None</td>
+<td>C</td>
+<td>A, B, D</td>
+</tr>
+<tr>
+<td>C</td>
+<td>None. D is already visited.</td>
+<td>Empty</td>
+<td>A, B, D, C</td>
+</tr>
+</tbody>
+</table>
+<p>DFS processes <strong>A, B, D, C</strong>. The stack puts <code>D</code> ahead of <code>C</code>, so DFS finishes the branch through <code>B</code> first.</p>
+
+</section>
+<section>
+
+
+<h1>Traversing disconnected graphs</h1>
+<ul>
+<li>From one source, BFS and DFS visit only the vertices reachable from it.</li>
+<li>To traverse an entire graph, scan its vertices and start a new search at each undiscovered vertex. Keep the same discovered set across searches.</li>
+<li>In an undirected graph, each new search visits one connected component.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Reconstructing a path</h1>
+<ul>
+<li>When a vertex is first discovered, record the vertex that led to it as its predecessor.</li>
+<li>To recover a path, follow predecessors backward from the destination to the source, then reverse the sequence.</li>
+<li>If the search finishes before discovering the destination, it is unreachable from the source.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>BFS versus DFS</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>BFS</th>
+<th>DFS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Worklist</td>
+<td>Queue (FIFO)</td>
+<td>Stack (LIFO) or recursion</td>
+</tr>
+<tr>
+<td>Next vertex</td>
+<td>Oldest pending vertex</td>
+<td>Most recently pushed vertex</td>
+</tr>
+<tr>
+<td>Search pattern</td>
+<td>Explore one distance layer at a time</td>
+<td>Follow a branch before backtracking</td>
+</tr>
+<tr>
+<td>Path found</td>
+<td>Fewest edges in an unweighted graph</td>
+<td>A path determined by neighbor order</td>
+</tr>
+</tbody>
+</table>
+<p>On the same example, BFS visits <strong>A, B, C, D</strong> and DFS visits <strong>A, B, D, C</strong>. Both use a visited map to avoid processing a vertex twice.</p>
+
+</section>
+<section>
+
+
+<h1>Fewest edges versus lowest cost</h1>
+<ul>
+<li><strong>DFS</strong> can find a route. The first route it finds depends on neighbor order.</li>
+<li><strong>BFS</strong> finds a route with the fewest edges. This also minimizes total cost when all edges have the same positive cost.</li>
+<li>When edge weights differ, compare the <strong>sum</strong> of the weights along each route.</li>
+</ul>
+<p><img src="images/dijkstra-example.svg" alt="Weighted directed graph with A to B costing 2, B to C costing 3, and A to C costing 9." /></p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Edges</th>
+<th>Total cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A -&gt; C</code></td>
+<td>1</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>A -&gt; B -&gt; C</code></td>
+<td>2</td>
+<td>2 + 3 = 5</td>
+</tr>
+</tbody>
+</table>
+<p>BFS prefers the first route by edge count. The second route has the lower total cost.</p>
+
+</section>
+<section>
+
+
+<h1>What Dijkstra tracks</h1>
+<p><a href="https://www.youtube.com/watch?v=pVfj6mxhdMw" target="_blank" rel="noopener noreferrer">Watch the Dijkstra's algorithm video</a></p>
+<p><a href="https://www.cs.usfca.edu/~galles/visualization/Dijkstra.html" target="_blank" rel="noopener noreferrer">Step through Dijkstra's algorithm interactively</a></p>
+<p>Dijkstra finds minimum-cost paths from one source when every edge weight is nonnegative.</p>
+<ul>
+<li><strong>Tentative distance:</strong> the best cost found so far. Start at 0 for the source and infinity for every other vertex.</li>
+<li><strong>Predecessor:</strong> the vertex that led to the current best route. Update it whenever the tentative distance improves.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Dijkstra vocabulary: Settle and relax</h1>
+<p><strong>Settle a vertex.</strong> Finalize its shortest distance from the source. Dijkstra does this when the vertex has the smallest tentative distance among those still waiting.</p>
+<p><strong>Relax an edge.</strong> Test whether reaching the destination through that edge gives a cheaper route. If so, update the destination's cost and predecessor.</p>
+<p><strong>Example.</strong> Once <code>B</code> is settled at cost 2, relax <code>B -&gt; C</code> (weight 3). The candidate cost is 5, so update <code>C</code> from 9 to 5.</p>
+
+</section>
+<section>
+
+
+<h1>Settle a vertex and relax its edges</h1>
+<ol type="1">
+<li>Remove the vertex <code>u</code> with the smallest tentative distance from the priority queue. Settle it.</li>
+<li>For each outgoing edge <code>u -&gt; v</code>, compute <code>distance[u] + weight(u, v)</code>. If that candidate is smaller than <code>distance[v]</code>, update the distance, predecessor, and queue.</li>
+<li>Repeat while there are reachable unsettled vertices. If searching for one destination, stop when it is settled. Unreachable vertices keep distance infinity.</li>
+</ol>
+<p>A negative edge could create a cheaper route after a vertex has already been settled. Dijkstra relies on nonnegative weights to rule that out.</p>
+
+</section>
+<section>
+
+
+<h1>Trace Dijkstra from A</h1>
+<p>Use the three edges from the route example. Each row shows the distances after relaxing the outgoing edges of the vertex just settled.</p>
+<table>
+<thead>
+<tr>
+<th>Just settled</th>
+<th>Cost to A</th>
+<th>Cost to B</th>
+<th>Cost to C</th>
+<th>Predecessor of C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>0</td>
+<td>Infinity</td>
+<td>Infinity</td>
+<td>None</td>
+</tr>
+<tr>
+<td>A</td>
+<td>0</td>
+<td>2</td>
+<td>9</td>
+<td>A</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0</td>
+<td>2</td>
+<td>5</td>
+<td>B</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0</td>
+<td>2</td>
+<td>5</td>
+<td>B</td>
+</tr>
+</tbody>
+</table>
+<p>The first route found to <code>C</code> costs 9. Relaxing <code>B -&gt; C</code> lowers it to 5. Follow predecessors <code>C, B, A</code> backward and reverse them to get <code>A -&gt; B -&gt; C</code>.</p>
+
+</section>
+<section>
+
+
+<h1>Dijkstra's final results</h1>
+<p>A full run of Dijkstra's algorithm computes the shortest cost from the source to <strong>every vertex</strong>. Unreachable vertices keep a cost of infinity and have no predecessor.</p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Shortest cost from A</th>
+<th>Predecessor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>0</td>
+<td>None (source)</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2</td>
+<td>A</td>
+</tr>
+<tr>
+<td>C</td>
+<td>5</td>
+<td>B</td>
+</tr>
+</tbody>
+</table>
+<p>To recover the shortest path to any reachable node, follow its predecessors back to the source, then reverse that sequence. For <code>C</code>, follow <code>C -&gt; B -&gt; A</code> backward to get <strong>A -&gt; B -&gt; C</strong>, with total cost <strong>5</strong>.</p>
+
+</section>
+<section>
+
+
+<h1>Time complexity</h1>
+<p>Let <code>V</code> be the number of vertices and <code>E</code> the number of edges.</p>
+<table>
+<thead>
+<tr>
+<th>Algorithm and representation</th>
+<th>Worst-case time</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BFS or DFS, adjacency lists</td>
+<td>O(V + E)</td>
+<td>Visit vertices and examine their stored neighbors.</td>
+</tr>
+<tr>
+<td>BFS or DFS, adjacency matrix</td>
+<td>O(V^2)</td>
+<td>Scan a row of V cells for each processed vertex.</td>
+</tr>
+<tr>
+<td>Dijkstra, adjacency lists and a binary heap</td>
+<td>O((V + E) log V)</td>
+<td>Examine edges and maintain tentative distances in the heap.</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>BFS explores nearby vertices first using a queue</li>
+<li>DFS explores a branch before backtracking using a stack or recursion</li>
+<li>Visited tracking prevents repeatedly processing vertices</li>
+<li>BFS finds shortest paths by edge count in unweighted graphs</li>
+<li>Dijkstra uses distance updates for graphs with nonnegative edge weights</li>
+</ul>
+
+</section>
+<!-- /jinbot-student-slides -->
+      <section class="center lecture-ending" data-lecture-ending>
+        <h2>Return to lectures</h2>
+        <p><a href="../../index.html">All lectures</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="../../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../../assets/lecture/deck.js"></script>
+</body>
+</html>

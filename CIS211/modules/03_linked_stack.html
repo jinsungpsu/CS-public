@@ -12,11 +12,11 @@
 <a href="04_time_and_space_complexity.html">Next module</a></nav>
 <h1>Linked Node Implementation of the Stack ADT</h1><p>CIS211</p>
 <details><summary>Jump to lecture</summary><ul>
-<li><a href="#03_01_singly_linked_list">01: Linked Node Implementation of List ADT</a></li>
-<li><a href="#03_02_linked_implementation_of_stack">02: Linked Node Implementation of Stack ADT</a></li>
+<li><a href="#01_singly_linked_list">01: Linked Node Implementation of List ADT</a></li>
+<li><a href="#02_linked_implementation_of_stack">02: Linked Node Implementation of Stack ADT</a></li>
 </ul></details></header>
-<main><article id="03_01_singly_linked_list">
-<header><h2>01: Linked Node Implementation of List ADT</h2><a href="../lectures/03_01_singly_linked_list/lecture.html">View slides</a> · <a href="../lectures/03_01_singly_linked_list/print.html">Print handout</a></header>
+<main><article id="01_singly_linked_list">
+<header><h2>01: Linked Node Implementation of List ADT</h2><a href="../lectures/01_singly_linked_list/lecture.html">View slides</a> · <a href="../lectures/01_singly_linked_list/print.html">Print handout</a></header>
 <section>
 <h1>01: Linked Node Implementation of List ADT</h1>
 <h2>Overview</h2>
@@ -83,7 +83,7 @@ car1 = car2;</code></pre>
 
 
 <h1>(Train) class object</h1>
-<p><img src="../lectures/03_01_singly_linked_list/images/train-car.png" alt="Single train car" /></p>
+<p><img src="../lectures/01_singly_linked_list/images/train-car.png" alt="Single train car" /></p>
 
 </section>
 <section>
@@ -95,11 +95,11 @@ Car car2 = new Car();</code></pre>
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/03_01_singly_linked_list/images/train-car.png" alt="Single train car" /></p>
+<p><img src="../lectures/01_singly_linked_list/images/train-car.png" alt="Single train car" /></p>
 </div>
 <div class="col">
 
-<p><img src="../lectures/03_01_singly_linked_list/images/train-car.png" alt="Single train car" /></p>
+<p><img src="../lectures/01_singly_linked_list/images/train-car.png" alt="Single train car" /></p>
 </div>
 </div>
 
@@ -112,14 +112,14 @@ Car car2 = new Car();</code></pre>
 <pre><code class="language-java">Car car1 = new Car();
 Car car2 = new Car();
 car1.next = car2;</code></pre>
-<p><img src="../lectures/03_01_singly_linked_list/images/train-car-two-connected.png" alt="Connected train cars" /></p>
+<p><img src="../lectures/01_singly_linked_list/images/train-car-two-connected.png" alt="Connected train cars" /></p>
 
 </section>
 <section>
 
 
 <h1>An abstract train</h1>
-<p><img src="../lectures/03_01_singly_linked_list/images/train-full.png" alt="Image showing a full train locomotive followed by three cars" /></p>
+<p><img src="../lectures/01_singly_linked_list/images/train-full.png" alt="Image showing a full train locomotive followed by three cars" /></p>
 
 </section>
 <section>
@@ -129,7 +129,7 @@ car1.next = car2;</code></pre>
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/03_01_singly_linked_list/images/train-full.png" alt="Image showing a full train locomotive followed by three cars" /></p>
+<p><img src="../lectures/01_singly_linked_list/images/train-full.png" alt="Image showing a full train locomotive followed by three cars" /></p>
 </div>
 <div class="col">
 
@@ -157,7 +157,7 @@ class Car {
 
 
 <h1>Train Class Code</h1>
-<p><img src="../lectures/03_01_singly_linked_list/images/train-full.png" alt="Image showing a full train locomotive followed by three cars" /></p>
+<p><img src="../lectures/01_singly_linked_list/images/train-full.png" alt="Image showing a full train locomotive followed by three cars" /></p>
 <pre><code class="language-java">
 Train thomas = new Train();                 // One Train object represents WHOLE train
 thomas.firstCar = new Car();                // Each car within the train needs to be constructed
@@ -276,7 +276,7 @@ thomas.firstCar.next.next.next = new Car(); // 4th car
 
 
 <h1>Linked List Diagram</h1>
-<p><img src="../lectures/03_01_singly_linked_list/images/linked-list.png" alt="Linked List Visualization" /></p>
+<p><img src="../lectures/01_singly_linked_list/images/linked-list.png" alt="Linked List Visualization" /></p>
 <div class="slide-footer">
 
 <p><a href="https://www.geeksforgeeks.org/data-structures/linked-list/" target="_blank" rel="noopener noreferrer">https://www.geeksforgeeks.org/data-structures/linked-list/</a></p>
@@ -961,8 +961,8 @@ List&lt;Integer&gt; numList2 = new LinkedList&lt;&gt;();</code></pre>
 
 </section>
 </article>
-<article id="03_02_linked_implementation_of_stack">
-<header><h2>02: Linked Node Implementation of Stack ADT</h2><a href="../lectures/03_02_linked_implementation_of_stack/lecture.html">View slides</a> · <a href="../lectures/03_02_linked_implementation_of_stack/print.html">Print handout</a></header>
+<article id="02_linked_implementation_of_stack">
+<header><h2>02: Linked Node Implementation of Stack ADT</h2><a href="../lectures/02_linked_implementation_of_stack/lecture.html">View slides</a> · <a href="../lectures/02_linked_implementation_of_stack/print.html">Print handout</a></header>
 <section>
 <h1>02: Linked Node Implementation of Stack ADT</h1>
 
@@ -1137,7 +1137,7 @@ A -&gt; B -&gt; C -&gt; D
 
 
 <h1>Pushing to a stack</h1>
-<p><img src="../lectures/03_02_linked_implementation_of_stack/images/visualgo-stack-push.png" alt="Diagram showing push operation on linked stack" /></p>
+<p><img src="../lectures/02_linked_implementation_of_stack/images/visualgo-stack-push.png" alt="Diagram showing push operation on linked stack" /></p>
 <div class="slide-footer">
 
 <p><a href="https://visualgo.net/en/list" target="_blank" rel="noopener noreferrer">https://visualgo.net/en/list</a></p>
@@ -1149,7 +1149,7 @@ A -&gt; B -&gt; C -&gt; D
 
 
 <h1>Removing from a list</h1>
-<p><img src="../lectures/03_02_linked_implementation_of_stack/images/visualgo-linkedlist-remove.png" alt="Diagram showing linked list removal" /></p>
+<p><img src="../lectures/02_linked_implementation_of_stack/images/visualgo-linkedlist-remove.png" alt="Diagram showing linked list removal" /></p>
 <div class="slide-footer">
 
 <p><a href="https://visualgo.net/en/list" target="_blank" rel="noopener noreferrer">https://visualgo.net/en/list</a></p>
@@ -1161,7 +1161,7 @@ A -&gt; B -&gt; C -&gt; D
 
 
 <h1>Popping from a stack</h1>
-<p><img src="../lectures/03_02_linked_implementation_of_stack/images/visualgo-stack-pop.png" alt="Diagram showing pop operation on linked stack" /></p>
+<p><img src="../lectures/02_linked_implementation_of_stack/images/visualgo-stack-pop.png" alt="Diagram showing pop operation on linked stack" /></p>
 <div class="slide-footer">
 
 <p><a href="https://visualgo.net/en/list" target="_blank" rel="noopener noreferrer">https://visualgo.net/en/list</a></p>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>01: CIS 211 Exam 1 Review</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CIS211">
+  <meta name="jinbot-lecture-source" content="12_exam_review/01_exam1_review/lecture.md">
+  <meta name="jinbot-lecture-title" content="01: CIS 211 Exam 1 Review">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../../assets/lecture/deck.css">
+</head>
+<body data-course="CIS211" data-course-title="Data Structures" data-module="Exam Review" data-topic="01_exam1_review" data-title="01: CIS 211 Exam 1 Review">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+      <a href="../../modules/12_exam_review.html#01_exam1_review">Read Module</a>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CIS211</span><span class="separator">&rsaquo;</span><span id="module-name">Exam Review</span><span class="separator">&rsaquo;</span><span id="lecture-title">01: CIS 211 Exam 1 Review</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <a id="printBtn" href="print.html" title="Print handout" aria-label="Print handout"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></a>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<!-- jinbot-student-slides -->
+<section>
+<h1>01: CIS 211 Exam 1 Review</h1>
+
+</section>
+<section>
+
+
+<h1>How to Prepare</h1>
+<ul>
+<li>Review the main concepts and trade-offs for each topic.</li>
+<li>Practice tracing code and predicting its output.</li>
+<li>Practice writing short methods and pseudocode without an IDE.</li>
+<li>Be ready to explain your reasoning, not just identify an answer.</li>
+<li>The practice questions below are examples for studying; they are not exam questions.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Assessment Policies</h1>
+<p>This assessment is closed resource (no notes, PowerPoint, textbook, internet, etc.). If you open another internet browser or tab, it will be considered cheating. You may not leave the testing area for any reason. If you have any extenuating circumstances that may require any exceptions, please let the instructor/proctor know as soon as you can.</p>
+<p>This assessment MUST be completed using D2L on a lab computer during the scheduled time and location; you may not use your own device or take this assessment at a different location without prior approval.</p>
+
+</section>
+<section>
+
+
+<h1>Exam Format</h1>
+<ul>
+<li>No IntelliJ; be prepared to reason from concepts and short code examples.</li>
+<li>Expect a mix of multiple choice, select-all-that-apply, conceptual, code-related, and written-response questions.</li>
+<li>You may be asked to write short code or pseudocode.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Topics</h1>
+<ul>
+<li>OOP</li>
+<li>Arrays - characteristics</li>
+<li>Stack, operations</li>
+<li>Array implementation of a Stack</li>
+<li>Exceptions</li>
+<li>Interfaces</li>
+<li>Generics</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>OOP</h1>
+<ul>
+<li>Classes &amp; objects</li>
+<li>Data fields:
+<ul>
+<li>Why keep them private?</li>
+<li>How do other classes access them?</li>
+</ul></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Interfaces</h1>
+<ul>
+<li>Why are they commonly used?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Generics</h1>
+<ul>
+<li>Why are they useful?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Exceptions</h1>
+<ul>
+<li>Mechanics on how to use them (throw/catch)</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Arrays</h1>
+<table>
+<thead>
+<tr>
+<th>Arrays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contiguous Memory</td>
+</tr>
+<tr>
+<td>Fixed length (size cannot change after creation)</td>
+</tr>
+<tr>
+<td>No memory overhead per element</td>
+</tr>
+<tr>
+<td>Random access</td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<section>
+
+
+<h1>Manipulating arrays</h1>
+<ul>
+<li>How to iterate through contents of an array?</li>
+<li>How to manipulate contents of an array</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Sample: Complete an Array Loop</h1>
+<p>Complete the loop so it displays every element in the array.</p>
+<pre><code class="language-java">int[] arr = {3, 6, 9, 12};
+
+for (int i = 0; /* missing */; i++) {
+    System.out.print(arr[i] + &quot; &quot;);
+}</code></pre>
+<div class="fragment">
+
+<h3>Answer</h3>
+<pre><code class="language-java">for (int i = 0; i &lt; arr.length; i++) {
+    System.out.print(arr[i] + &quot; &quot;);
+}</code></pre>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Stack ADT</h1>
+<ul>
+<li><code>push</code>, <code>pop</code>, <code>peek</code></li>
+<li>LIFO (last in, first out)</li>
+</ul>
+<blockquote>
+<p>Stack examples in this review use <code>count</code> to track the number of items.</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Sample: Peek at the Bottom</h1>
+<p>With a stack implemented using an array where index 0 is the top, describe how to return the bottom item without removing it.</p>
+<div class="fragment">
+
+<h3>One Possible Approach</h3>
+<p>If the stack is nonempty, return <code>stack[count - 1]</code>. Reading this value does not change the stack.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Sample: Display Every Other Stack Item</h1>
+<p>With a stack implemented using an array where index 0 is the top, describe how to display every other item from bottom to top.</p>
+<div class="fragment">
+
+<h3>One Possible Approach</h3>
+<p>Start at index <code>count - 1</code> and move downward by two positions, stopping when the index is negative.</p>
+<pre><code class="language-java">for (int i = count - 1; i &gt;= 0; i -= 2) {
+    System.out.print(stack[i] + &quot; &quot;);
+}</code></pre>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Sample: Check Capacity Before Push</h1>
+<pre><code class="language-java">public void push(T item) throws IllegalStateException {
+   if ( /* missing code */ ) {
+       throw new IllegalStateException(&quot;Can&#39;t add...&quot;);
+   }
+   stack[count++] = item;
+}</code></pre>
+<div class="fragment">
+
+<h3>Answer</h3>
+<pre><code class="language-java">public void push(T item) throws IllegalStateException {
+   if (count == stack.length) {
+       throw new IllegalStateException(&quot;Can&#39;t add...&quot;);
+   }
+   stack[count++] = item;
+}</code></pre>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Sample: Build a String from the Stack</h1>
+<pre><code class="language-java">@Override
+public String toString() {
+   if (count==0) {
+       return &quot;[ ]&quot;;
+   } else {
+       String o = &quot;&quot;;
+       /* missing code */ {
+           o += stack[i] + &quot; &quot;;
+       } return o;
+   }
+}</code></pre>
+<div class="fragment">
+
+<h3>Answer</h3>
+<pre><code class="language-java">@Override
+public String toString() {
+   if (count==0) {
+       return &quot;[ ]&quot;;
+   } else {
+       String o = &quot;&quot;;
+       for (int i = 0; i &lt; count; i++) {
+           o += stack[i] + &quot; &quot;;
+       } return o;
+   }
+}</code></pre>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Final Study Checklist</h1>
+<ul>
+<li>Can you explain classes, objects, private fields, and interfaces?</li>
+<li>Can you explain why generics are useful?</li>
+<li>Can you describe how exceptions are thrown and caught?</li>
+<li>Can you compare array characteristics such as fixed size, contiguous storage, and random access?</li>
+<li>Can you iterate through and update array contents safely?</li>
+<li>Can you explain stack operations and LIFO behavior?</li>
+<li>Can you implement or trace stack operations using a <code>count</code> variable?</li>
+<li>Can you write short array-based stack methods and pseudocode without an IDE?</li>
+</ul>
+
+</section>
+<!-- /jinbot-student-slides -->
+      <section class="center lecture-ending" data-lecture-ending>
+        <h2>Return to lectures</h2>
+        <p><a href="../../index.html">All lectures</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="../../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../../assets/lecture/deck.js"></script>
+</body>
+</html>

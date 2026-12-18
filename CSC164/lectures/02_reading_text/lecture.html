@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>02: Reading and Parsing Text Files</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="11_file_io_and_exceptions/02_reading_text/lecture.md">
+  <meta name="jinbot-lecture-title" content="02: Reading and Parsing Text Files">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../../assets/lecture/deck.css">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Input/Output and Exceptions" data-topic="02_reading_text" data-title="02: Reading and Parsing Text Files">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+      <a href="../../modules/11_file_io_and_exceptions.html#02_reading_text">Read Module</a>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Input/Output and Exceptions</span><span class="separator">&rsaquo;</span><span id="lecture-title">02: Reading and Parsing Text Files</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <a id="printBtn" href="print.html" title="Print handout" aria-label="Print handout"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></a>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<!-- jinbot-student-slides -->
+<section>
+<h1>02: Reading and Parsing Text Files</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Read text with BufferedReader</li>
+<li>Use loops to process files of unknown length</li>
+<li>Pair Scanner checks with matching read methods</li>
+<li>Convert text into numeric values</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>BufferedReader class</h1>
+
+</section>
+<section>
+
+
+<h1>Very similar to Scanner</h1>
+<ul>
+<li>Uses a buffer for efficiency.</li>
+<li>Reads chars and strings.</li>
+<li>Useful for processing text data.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Buffering</h1>
+<p><img src="images/buffering-concept.png" alt="Buffering concept" /></p>
+<div class="slide-footer">
+
+<p><a href="https://cloudinary.com/blog/how_to_implement_smooth_video_buffering_for_a_better_viewing_experience" target="_blank" rel="noopener noreferrer">https://cloudinary.com/blog/how_to_implement_smooth_video_buffering_for_a_better_viewing_experience</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>BufferedReader Example</h1>
+<pre><code class="language-java">import java.io.*;
+
+public class SimpleRead {
+    public static void main(String[] args) throws IOException {
+        BufferedReader reader = new BufferedReader(
+            new FileReader(&quot;example.txt&quot;)
+        );
+
+        String line = reader.readLine();
+        System.out.println(line);
+        reader.close();
+    }
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Input using a loop</h1>
+
+</section>
+<section>
+
+
+<h1>Why use a loop?</h1>
+<ul>
+<li>Avoid repeated code.</li>
+<li>File size is often unknown.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>General Algorithm for Reading a File</h1>
+<ol type="1">
+<li>Is there something to read?</li>
+<li>Read it.</li>
+<li>Repeat.</li>
+</ol>
+
+</section>
+<section>
+
+
+<h1>Example - methods used in pairs</h1>
+<pre><code class="language-java">while (scanner.hasNext()) {
+    String input = scanner.next();
+}
+
+while (scanner.hasNextInt()) {
+    int input = scanner.nextInt();
+}
+
+while (scanner.hasNextDouble()) {
+    double input = scanner.nextDouble();
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Using Scanner</h1>
+<pre><code class="language-java">Scanner fileScanner = new Scanner(myFile);
+ArrayList&lt;String&gt; fileContents = new ArrayList&lt;&gt;();
+
+while (fileScanner.hasNext()) {
+    String line = fileScanner.next();
+    fileContents.add(line);
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Using BufferedReader</h1>
+<pre><code class="language-java">String line;
+while ((line = br.readLine()) != null) {
+    System.out.println(line);
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>String Input Processing</h1>
+
+</section>
+<section>
+
+
+<h1>Files Store Data as Text</h1>
+<ul>
+<li>File content is read as characters.</li>
+<li>Numbers and booleans are stored as text.</li>
+<li><code>BufferedReader.readLine()</code> returns String values.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Parsing Converts Strings to Data Types</h1>
+<pre><code class="language-java">int num = Integer.parseInt(line);
+double price = Double.parseDouble(line);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Benefits of This Approach</h1>
+<ul>
+<li>Keeps reading simple.</li>
+<li>Supports validation.</li>
+<li>Works with mixed-type files.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>BufferedReader reads characters and lines through a buffer</li>
+<li>File-reading loops continue until no more input remains</li>
+<li>Scanner hasNext methods check for compatible input</li>
+<li>BufferedReader readLine returns null at the end of a file</li>
+<li>Parsing converts strings into data types and may require validation</li>
+</ul>
+
+</section>
+<!-- /jinbot-student-slides -->
+      <section class="center lecture-ending" data-lecture-ending>
+        <h2>Return to lectures</h2>
+        <p><a href="../../index.html">All lectures</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="../../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../../assets/lecture/deck.js"></script>
+</body>
+</html>

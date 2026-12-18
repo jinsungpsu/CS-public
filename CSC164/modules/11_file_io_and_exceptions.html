@@ -12,13 +12,13 @@
 <a href="12_exam_review.html">Next module</a></nav>
 <h1>Input/Output and Exceptions</h1><p>CSC164</p>
 <details><summary>Jump to lecture</summary><ul>
-<li><a href="#11_01_fileio">01: File Input and Exceptions</a></li>
-<li><a href="#11_02_reading_text">02: Reading and Parsing Text Files</a></li>
-<li><a href="#11_03_csv_files">03: Processing CSV Files</a></li>
-<li><a href="#11_04_writing_files">04: Writing Text Files</a></li>
+<li><a href="#01_fileio">01: File Input and Exceptions</a></li>
+<li><a href="#02_reading_text">02: Reading and Parsing Text Files</a></li>
+<li><a href="#03_csv_files">03: Processing CSV Files</a></li>
+<li><a href="#04_writing_files">04: Writing Text Files</a></li>
 </ul></details></header>
-<main><article id="11_01_fileio">
-<header><h2>01: File Input and Exceptions</h2><a href="../lectures/11_01_fileio/lecture.html">View slides</a> · <a href="../lectures/11_01_fileio/print.html">Print handout</a></header>
+<main><article id="01_fileio">
+<header><h2>01: File Input and Exceptions</h2><a href="../lectures/01_fileio/lecture.html">View slides</a> · <a href="../lectures/01_fileio/print.html">Print handout</a></header>
 <section>
 <h1>01: File Input and Exceptions</h1>
 
@@ -147,21 +147,21 @@ String name = fileInput.nextLine();
 int age = fileInput.nextInt();
 double gpa = fileInput.nextDouble();
 System.out.println(name + &quot;\n&quot; + age + &quot;\n&quot; + gpa);</code></pre>
-<p><img src="../lectures/11_01_fileio/images/sample-input-file.png" alt="Sample input file" /></p>
+<p><img src="../lectures/01_fileio/images/sample-input-file.png" alt="Sample input file" /></p>
 
 </section>
 <section>
 
 
 <h1>That won't work, though…</h1>
-<p><img src="../lectures/11_01_fileio/images/file-not-found-error.png" alt="Compilation error" /></p>
+<p><img src="../lectures/01_fileio/images/file-not-found-error.png" alt="Compilation error" /></p>
 
 </section>
 <section>
 
 
 <h1>The fix</h1>
-<p><img src="../lectures/11_01_fileio/images/file-exception-fix.png" alt="Exception handling fix" /></p>
+<p><img src="../lectures/01_fileio/images/file-exception-fix.png" alt="Exception handling fix" /></p>
 
 </section>
 <section>
@@ -190,7 +190,7 @@ for (int i = 0; i &lt;= ar.length; i++)
 
 
 <h1>Checked vs Unchecked Exceptions</h1>
-<p><img src="../lectures/11_01_fileio/images/checked-unchecked-exception-hierarchy.png" alt="Checked and unchecked exception hierarchy" /></p>
+<p><img src="../lectures/01_fileio/images/checked-unchecked-exception-hierarchy.png" alt="Checked and unchecked exception hierarchy" /></p>
 
 </section>
 <section>
@@ -280,7 +280,7 @@ for (int i = 0; i &lt;= ar.length; i++)
 <li>Place the most general exception (<code>Exception</code>) at the end.</li>
 <li>General catches can hide useful information.</li>
 </ul>
-<p><img src="../lectures/11_01_fileio/images/generic-error-dialog.png" alt="Generic error dialog" /></p>
+<p><img src="../lectures/01_fileio/images/generic-error-dialog.png" alt="Generic error dialog" /></p>
 
 </section>
 <section>
@@ -313,8 +313,8 @@ for (int i = 0; i &lt;= ar.length; i++)
 
 </section>
 </article>
-<article id="11_02_reading_text">
-<header><h2>02: Reading and Parsing Text Files</h2><a href="../lectures/11_02_reading_text/lecture.html">View slides</a> · <a href="../lectures/11_02_reading_text/print.html">Print handout</a></header>
+<article id="02_reading_text">
+<header><h2>02: Reading and Parsing Text Files</h2><a href="../lectures/02_reading_text/lecture.html">View slides</a> · <a href="../lectures/02_reading_text/print.html">Print handout</a></header>
 <section>
 <h1>02: Reading and Parsing Text Files</h1>
 
@@ -352,7 +352,7 @@ for (int i = 0; i &lt;= ar.length; i++)
 
 
 <h1>Buffering</h1>
-<p><img src="../lectures/11_02_reading_text/images/buffering-concept.png" alt="Buffering concept" /></p>
+<p><img src="../lectures/02_reading_text/images/buffering-concept.png" alt="Buffering concept" /></p>
 <div class="slide-footer">
 
 <p><a href="https://cloudinary.com/blog/how_to_implement_smooth_video_buffering_for_a_better_viewing_experience" target="_blank" rel="noopener noreferrer">https://cloudinary.com/blog/how_to_implement_smooth_video_buffering_for_a_better_viewing_experience</a></p>
@@ -496,8 +496,8 @@ double price = Double.parseDouble(line);</code></pre>
 
 </section>
 </article>
-<article id="11_03_csv_files">
-<header><h2>03: Processing CSV Files</h2><a href="../lectures/11_03_csv_files/lecture.html">View slides</a> · <a href="../lectures/11_03_csv_files/print.html">Print handout</a></header>
+<article id="03_csv_files">
+<header><h2>03: Processing CSV Files</h2><a href="../lectures/03_csv_files/lecture.html">View slides</a> · <a href="../lectures/03_csv_files/print.html">Print handout</a></header>
 <section>
 <h1>03: Processing CSV Files</h1>
 
@@ -724,8 +724,8 @@ while ((line = br.readLine()) != null) {
 
 </section>
 </article>
-<article id="11_04_writing_files">
-<header><h2>04: Writing Text Files</h2><a href="../lectures/11_04_writing_files/lecture.html">View slides</a> · <a href="../lectures/11_04_writing_files/print.html">Print handout</a></header>
+<article id="04_writing_files">
+<header><h2>04: Writing Text Files</h2><a href="../lectures/04_writing_files/lecture.html">View slides</a> · <a href="../lectures/04_writing_files/print.html">Print handout</a></header>
 <section>
 <h1>04: Writing Text Files</h1>
 
@@ -804,7 +804,7 @@ while ((line = br.readLine()) != null) {
 
 
 <h1>FileWriter Inheritance Chain</h1>
-<p><img src="../lectures/11_04_writing_files/images/filewriter-inheritance-chain.png" alt="FileWriter inheritance chain" /></p>
+<p><img src="../lectures/04_writing_files/images/filewriter-inheritance-chain.png" alt="FileWriter inheritance chain" /></p>
 <p><code>FileWriter</code> inherits the character-writing operations defined by <code>Writer</code>.</p>
 
 </section>

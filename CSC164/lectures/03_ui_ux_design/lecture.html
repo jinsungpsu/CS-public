@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>03: User Interfaces and User Experience Design</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="09_graphical_user_interfaces/03_ui_ux_design/lecture.md">
+  <meta name="jinbot-lecture-title" content="03: User Interfaces and User Experience Design">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../../assets/lecture/deck.css">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Graphical User Interfaces (GUIs)" data-topic="03_ui_ux_design" data-title="03: User Interfaces and User Experience Design">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+      <a href="../../modules/09_graphical_user_interfaces.html#03_ui_ux_design">Read Module</a>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Graphical User Interfaces (GUIs)</span><span class="separator">&rsaquo;</span><span id="lecture-title">03: User Interfaces and User Experience Design</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <a id="printBtn" href="print.html" title="Print handout" aria-label="Print handout"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></a>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<!-- jinbot-student-slides -->
+<section>
+<h1>03: User Interfaces and User Experience Design</h1>
+
+</section>
+<section>
+
+
+<h1>Overview</h1>
+<ul>
+<li>Distinguish user interface design from user experience design</li>
+<li>Recognize qualities of effective interfaces and experiences</li>
+<li>Evaluate examples from a user perspective</li>
+<li>Use wireframes to plan layouts and features</li>
+<li>Evaluate concrete design choices with a user</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Try this…</h1>
+<p><a href="https://userinyerface.com/" target="_blank" rel="noopener noreferrer">https://userinyerface.com/</a></p>
+
+</section>
+<section>
+
+
+<h1>UI/UX</h1>
+<p>The concept of UI/UX focuses on layout, appearance, functionality, and design.</p>
+
+</section>
+<section>
+
+
+<h1>What is UX?</h1>
+<p>“User experience encompasses all aspects of the end-user’s interaction with the company, its services, and its products.”</p>
+<p>– Don Norman</p>
+
+</section>
+<section>
+
+
+<h1>What is UI?</h1>
+<p>A user interface is the point of interaction between the user and a digital device or product.</p>
+
+</section>
+<section>
+
+
+<h1>UI vs UX</h1>
+<ul>
+<li>UX is about the overall feel of the experience.</li>
+<li>UI is about how interfaces look and function.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What is Good UI?</h1>
+<ul>
+<li>Clarity &amp; Simplicity</li>
+<li>Consistency</li>
+<li>Responsiveness</li>
+<li>Visual Hierarchy</li>
+<li>Accessibility</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What is Good UX?</h1>
+<ul>
+<li>User-Centered Design</li>
+<li>Efficiency</li>
+<li>Feedback &amp; Interaction</li>
+<li>Error Prevention &amp; Recovery</li>
+<li>Satisfaction</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>From Principle to Design Choice</h1>
+<p>For a course registration form:</p>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Concrete choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clarity</td>
+<td>Label the action "Register for course"</td>
+</tr>
+<tr>
+<td>Consistency</td>
+<td>Use the same label for the same action</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>Confirm success or explain the failure</td>
+</tr>
+<tr>
+<td>Error recovery</td>
+<td>Keep entered values when validation fails</td>
+</tr>
+<tr>
+<td>Accessibility</td>
+<td>Provide meaningful labels and keyboard access</td>
+</tr>
+</tbody>
+</table>
+<p>Explain how each choice helps a person complete a task.</p>
+
+</section>
+<section>
+
+
+<h1>Check More Than Appearance</h1>
+<ul>
+<li>Can you reach controls in a sensible order using the keyboard?</li>
+<li>Can you tell which control currently has focus?</li>
+<li>Do labels explain what belongs in each field?</li>
+<li>Are errors explained with text rather than color alone?</li>
+<li>Does the interface remain usable when resized?</li>
+</ul>
+<p>Try these checks on your JavaFX interface.</p>
+
+</section>
+<section>
+
+
+<h1>Find Examples</h1>
+<ul>
+<li>Good?</li>
+<li>Bad?</li>
+<li>Why?</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What is a wireframe?</h1>
+<p>A two-dimensional skeletal outline of a webpage or app.</p>
+
+</section>
+<section>
+
+
+<h1>Purpose of wireframe</h1>
+<ul>
+<li>Keep concepts user-focused.</li>
+<li>Clarify and define features.</li>
+<li>Quick and inexpensive to create.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Some simple tools</h1>
+<ul>
+<li><a href="https://app.diagrams.net/" target="_blank" rel="noopener noreferrer">https://app.diagrams.net/</a></li>
+<li><a href="https://wireframe.cc/" target="_blank" rel="noopener noreferrer">https://wireframe.cc/</a></li>
+<li>PowerPoint</li>
+<li>Whiteboard</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Design a Small JavaFX Interface</h1>
+<p>Task: A Restaurant Server Tablet Interface to Create an Order for a Customer</p>
+<ul>
+<li>Choose a Label, TextField, Button, and a result display</li>
+<li>Reserve space for feedback and errors</li>
+<li>Map the sketch to containers and controls</li>
+</ul>
+<blockquote>
+<p>App actions and behaviors will be covered with event handlers in the next lecture!</p>
+</blockquote>
+
+</section>
+<section>
+
+
+<h1>Resources</h1>
+<ul>
+<li><a href="https://careerfoundry.com/en/blog/ux-design/the-difference-between-ux-and-ui-design-a-laymans-guide/" target="_blank" rel="noopener noreferrer">https://careerfoundry.com/en/blog/ux-design/the-difference-between-ux-and-ui-design-a-laymans-guide/</a></li>
+<li><a href="https://careerfoundry.com/en/blog/ux-design/what-is-a-wireframe-guide/" target="_blank" rel="noopener noreferrer">https://careerfoundry.com/en/blog/ux-design/what-is-a-wireframe-guide/</a></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Summary</h1>
+<ul>
+<li>UI concerns the interface a person sees and interacts with</li>
+<li>UX concerns the broader experience of using a product or service</li>
+<li>Clear, consistent, accessible interfaces support effective interaction</li>
+<li>Feedback and error recovery help people complete tasks</li>
+<li>Wireframes make layouts and features easier to discuss before implementation</li>
+<li>Observe task completion and revise based on specific difficulties</li>
+</ul>
+
+</section>
+<!-- /jinbot-student-slides -->
+      <section class="center lecture-ending" data-lecture-ending>
+        <h2>Return to lectures</h2>
+        <p><a href="../../index.html">All lectures</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="../../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../../assets/lecture/deck.js"></script>
+</body>
+</html>

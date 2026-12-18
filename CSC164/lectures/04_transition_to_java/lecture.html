@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>04: Transition from C++ to Java</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="01_intro_to_course/04_transition_to_java/lecture.md">
+  <meta name="jinbot-lecture-title" content="04: Transition from C++ to Java">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../../assets/lecture/deck.css">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Introduction to the Course and Object Oriented Programming" data-topic="04_transition_to_java" data-title="04: Transition from C++ to Java">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+      <a href="../../modules/01_intro_to_course.html#04_transition_to_java">Read Module</a>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Introduction to the Course and Object Oriented Programming</span><span class="separator">&rsaquo;</span><span id="lecture-title">04: Transition from C++ to Java</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <a id="printBtn" href="print.html" title="Print handout" aria-label="Print handout"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></a>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<!-- jinbot-student-slides -->
+<section>
+<h1>04: Transition from C++ to Java</h1>
+<h2>Practical Introduction</h2>
+<div class="slide-footer">
+
+<p>Delaware Technical Community College</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Setting up a new project in IntelliJ</h1>
+<h2>(Demo in class)</h2>
+
+</section>
+<section>
+
+
+<h1>IntelliJ / Text Editors</h1>
+<h2>(Demo in class)</h2>
+
+</section>
+<section>
+
+
+<h1>How to screenshot</h1>
+<h2>(Demo in class)</h2>
+
+</section>
+<section>
+
+
+<h1>How to submit in D2L</h1>
+<h2>(Demo in class)</h2>
+
+</section>
+<section>
+
+
+<h1>Writing a Program</h1>
+<h2>In Java</h2>
+
+</section>
+<section>
+
+
+<h1>The Basic Java Application</h1>
+<h2>Textbook Section 2.1</h2>
+<div class="slide-footer">
+
+<p><a href="https://math.hws.edu/javanotes/c2/s1.html" target="_blank" rel="noopener noreferrer">https://math.hws.edu/javanotes/c2/s1.html</a></p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>What is a Program?</h1>
+<ul>
+<li>A program is a sequence of instructions for a computer.</li>
+<li>Instructions must be written in a programming language.</li>
+<li>Programming languages are strict and unambiguous.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Syntax Rules</h1>
+<ul>
+<li>Syntax defines the structure and vocabulary of a language.</li>
+<li>Correct syntax is required for successful compilation.</li>
+<li>Syntax errors prevent the program from running.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Semantics of a Program</h1>
+<ul>
+<li>Semantics define the meaning of a program.</li>
+<li>A semantically correct program performs the intended task.</li>
+<li>Understanding semantics is key to correct results.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Programming Style (Pragmatics)</h1>
+<ul>
+<li>Style makes code readable and maintainable.</li>
+<li>Follow conventions familiar to other programmers.</li>
+<li>Design should make sense to human readers.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Learning and Applying Concepts</h1>
+<ul>
+<li>Memorize syntax and understand semantics.</li>
+<li>Practice writing programs.</li>
+<li>Develop experience and taste for good design.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Steps to Run a Java Program</h1>
+<ol type="1">
+<li>Write the program using a text editor.</li>
+<li>Compile the program into bytecode.</li>
+<li>Run the compiled bytecode using an interpreter.</li>
+</ol>
+
+</section>
+<section>
+
+
+<h1>Anatomy of Java Program</h1>
+<pre><code class="language-java">public class Main {
+    public static void main(String[] args) {
+        System.out.println(&quot;Hello World!&quot;);
+    }
+}</code></pre>
+<ul>
+<li>Everything has to be inside a class (MUCH more on this later this semester)</li>
+<li><code>public static void main(String[] args)</code> is the entry point of the program.</li>
+<li>Similar to <code>int main()</code> in C++.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Output to screen/console</h1>
+<pre><code class="language-java">System.out.println(&quot;Hello World!&quot;);</code></pre>
+<ul>
+<li>Uses a built-in subroutine (similar to function) to display output.</li>
+<li>Subroutines are named tasks that can be called.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Comments in Java</h1>
+<pre><code class="language-java">// Single-line comment
+/* Multi-line comment */
+/** Javadoc comment */</code></pre>
+<ul>
+<li>Comments are ignored by the computer.</li>
+<li>Comments help human readers understand the code.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Java Program Layout</h1>
+<ul>
+<li>Layout (indentation and spacing) is not required by syntax.</li>
+<li>Good layout improves readability.</li>
+<li>Follow style guidelines for clarity and maintainability.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Class and Main Method</h1>
+<ul>
+<li>Every Java program is defined in a class.
+<ul>
+<li>By convention, class names start with an uppercase letter.
+<ul>
+<li>The compiler does not enforce this convention.</li>
+</ul></li>
+</ul></li>
+<li>The <code>main</code> method is the entry point of the program.
+<ul>
+<li>By convention, method names start with a lowercase letter.</li>
+</ul></li>
+</ul>
+<pre><code class="language-java">public static void main(String[] args) {
+  // statements
+}</code></pre>
+
+</section>
+<section>
+
+
+<h1>Output</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h2>C++</h2>
+<pre><code class="language-cpp">cout &lt;&lt; &quot;Hello World&quot;;
+cout &lt;&lt; endl;</code></pre>
+</div>
+<div class="col">
+
+<h2>Java</h2>
+<pre><code class="language-java">System.out.print(&quot;Hello World&quot;);
+System.out.println();</code></pre>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Output 2</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h2>C++</h2>
+<pre><code class="language-cpp">cout &lt;&lt; &quot;Hello World\n&quot;;</code></pre>
+</div>
+<div class="col">
+
+<h2>Java</h2>
+<pre><code class="language-java">System.out.print(&quot;Hello World\n&quot;);</code></pre>
+</div>
+</div>
+
+</section>
+<!-- /jinbot-student-slides -->
+      <section class="center lecture-ending" data-lecture-ending>
+        <h2>Return to lectures</h2>
+        <p><a href="../../index.html">All lectures</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="../../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../../assets/lecture/deck.js"></script>
+</body>
+</html>

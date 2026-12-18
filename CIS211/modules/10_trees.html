@@ -12,13 +12,13 @@
 <a href="11_graphs.html">Next module</a></nav>
 <h1>Tree ADT</h1><p>CIS211</p>
 <details><summary>Jump to lecture</summary><ul>
-<li><a href="#10_01_tree_fundamentals">01: Tree Fundamentals and Representations</a></li>
-<li><a href="#10_02_binary_search_trees">02: Binary Trees and Binary Search Trees</a></li>
-<li><a href="#10_03_avl_trees">03: AVL Trees: Balanced Search and Linked Nodes</a></li>
-<li><a href="#10_04_heaps">04: Binary Heaps: Priority Queues and Array Storage</a></li>
+<li><a href="#01_tree_fundamentals">01: Tree Fundamentals and Representations</a></li>
+<li><a href="#02_binary_search_trees">02: Binary Trees and Binary Search Trees</a></li>
+<li><a href="#03_avl_trees">03: AVL Trees: Balanced Search and Linked Nodes</a></li>
+<li><a href="#04_heaps">04: Binary Heaps: Priority Queues and Array Storage</a></li>
 </ul></details></header>
-<main><article id="10_01_tree_fundamentals">
-<header><h2>01: Tree Fundamentals and Representations</h2><a href="../lectures/10_01_tree_fundamentals/lecture.html">View slides</a> · <a href="../lectures/10_01_tree_fundamentals/print.html">Print handout</a></header>
+<main><article id="01_tree_fundamentals">
+<header><h2>01: Tree Fundamentals and Representations</h2><a href="../lectures/01_tree_fundamentals/lecture.html">View slides</a> · <a href="../lectures/01_tree_fundamentals/print.html">Print handout</a></header>
 <section>
 <h1>01: Tree Fundamentals and Representations</h1>
 
@@ -38,7 +38,7 @@
 
 
 <h1>A Tree Example</h1>
-<p><span class="image-options image-sized" style="width: 600px; margin-left: auto; margin-right: auto;"><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-example.svg" alt="Six circular nodes with black labels and straight parent-child connections" /></span></p>
+<p><span class="image-options image-sized" style="width: 600px; margin-left: auto; margin-right: auto;"><img src="../lectures/01_tree_fundamentals/images/tree-definition-example.svg" alt="Six circular nodes with black labels and straight parent-child connections" /></span></p>
 <p>We will reuse these six labeled nodes to describe relationships, paths, depth, and height. The labels do not imply a sorting rule.</p>
 
 </section>
@@ -61,7 +61,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-node.svg" alt="E highlighted as one of six nodes" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-definition-node.svg" alt="E highlighted as one of six nodes" /></p>
 </div>
 <div class="col">
 
@@ -84,7 +84,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-edge.svg" alt="The edge connecting parent A to child B" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-definition-edge.svg" alt="The edge connecting parent A to child B" /></p>
 </div>
 <div class="col">
 
@@ -107,7 +107,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-root.svg" alt="Root A above all other nodes" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-definition-root.svg" alt="Root A above all other nodes" /></p>
 </div>
 <div class="col">
 
@@ -130,7 +130,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-family.svg" alt="B as parent of sibling nodes D and E" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-definition-family.svg" alt="B as parent of sibling nodes D and E" /></p>
 </div>
 <div class="col">
 
@@ -176,7 +176,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-ancestors.svg" alt="Ancestors A, B and E on the path to F" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-definition-ancestors.svg" alt="Ancestors A, B and E on the path to F" /></p>
 </div>
 <div class="col">
 
@@ -211,7 +211,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-leaves.svg" alt="Leaves C, D and F distinguished from internal nodes A, B and E" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-definition-leaves.svg" alt="Leaves C, D and F distinguished from internal nodes A, B and E" /></p>
 </div>
 <div class="col">
 
@@ -234,7 +234,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-degree.svg" alt="Number of children labeled below every node" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-definition-degree.svg" alt="Number of children labeled below every node" /></p>
 </div>
 <div class="col">
 
@@ -257,7 +257,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-subtree.svg" alt="Subtree rooted at B enclosed with all its descendants" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-definition-subtree.svg" alt="Subtree rooted at B enclosed with all its descendants" /></p>
 </div>
 <div class="col">
 
@@ -280,7 +280,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-path.svg" alt="Three highlighted edges connecting A to F" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-definition-path.svg" alt="Three highlighted edges connecting A to F" /></p>
 </div>
 <div class="col">
 
@@ -303,7 +303,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-depth.svg" alt="Tree aligned with labeled levels zero through three" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-definition-depth.svg" alt="Tree aligned with labeled levels zero through three" /></p>
 </div>
 <div class="col">
 
@@ -326,7 +326,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-height.svg" alt="Longest downward path from B to F, with heights labeled" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-definition-height.svg" alt="Longest downward path from B to F, with heights labeled" /></p>
 </div>
 <div class="col">
 
@@ -349,7 +349,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-depth.svg" alt="Reference tree showing depth levels" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-definition-depth.svg" alt="Reference tree showing depth levels" /></p>
 </div>
 <div class="col">
 
@@ -407,7 +407,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-depth.svg" alt="Six nodes on four levels; at most two nodes per level" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-definition-depth.svg" alt="Six nodes on four levels; at most two nodes per level" /></p>
 </div>
 <div class="col">
 
@@ -442,7 +442,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-storage-layout.svg" alt="Child references and indexed positions represent the same small tree" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-storage-layout.svg" alt="Child references and indexed positions represent the same small tree" /></p>
 </div>
 <div class="col">
 
@@ -464,7 +464,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_01_tree_fundamentals/images/tree-definition-example.svg" alt="The A-to-F example tree whose relationships can be stored using child indices" /></p>
+<p><img src="../lectures/01_tree_fundamentals/images/tree-definition-example.svg" alt="The A-to-F example tree whose relationships can be stored using child indices" /></p>
 </div>
 <div class="col">
 
@@ -640,8 +640,8 @@
 
 </section>
 </article>
-<article id="10_02_binary_search_trees">
-<header><h2>02: Binary Trees and Binary Search Trees</h2><a href="../lectures/10_02_binary_search_trees/lecture.html">View slides</a> · <a href="../lectures/10_02_binary_search_trees/print.html">Print handout</a></header>
+<article id="02_binary_search_trees">
+<header><h2>02: Binary Trees and Binary Search Trees</h2><a href="../lectures/02_binary_search_trees/lecture.html">View slides</a> · <a href="../lectures/02_binary_search_trees/print.html">Print handout</a></header>
 <section>
 <h1>02: Binary Trees and Binary Search Trees</h1>
 
@@ -672,7 +672,7 @@
 
 
 <h1>Full, Complete, and Perfect Are Different</h1>
-<p><img src="../lectures/10_02_binary_search_trees/images/tree-shape-comparison.svg" alt="Three tree shapes compared, with missing positions marked" /></p>
+<p><img src="../lectures/02_binary_search_trees/images/tree-shape-comparison.svg" alt="Three tree shapes compared, with missing positions marked" /></p>
 <table>
 <thead>
 <tr>
@@ -702,7 +702,7 @@
 
 
 <h1>Complete but Not Full</h1>
-<p><img src="../lectures/10_02_binary_search_trees/images/tree-complete-not-full.svg" alt="Six nodes fill the first six positions; one parent has only a left child" /></p>
+<p><img src="../lectures/02_binary_search_trees/images/tree-complete-not-full.svg" alt="Six nodes fill the first six positions; one parent has only a left child" /></p>
 <ul>
 <li>Six occupied positions fill levels from left to right</li>
 <li>Node 60 has one child: complete, but not full or perfect</li>
@@ -713,7 +713,7 @@
 
 
 <h1>Full but Not Complete</h1>
-<p><img src="../lectures/10_02_binary_search_trees/images/tree-full-not-complete.svg" alt="Every internal node has two children, but left-side positions are absent" /></p>
+<p><img src="../lectures/02_binary_search_trees/images/tree-full-not-complete.svg" alt="Every internal node has two children, but left-side positions are absent" /></p>
 <ul>
 <li>Every node has zero or two children: full</li>
 <li>The last level has a gap on the left: not complete</li>
@@ -772,7 +772,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_02_binary_search_trees/images/bst-key-order.svg" alt="Seven-node tree with inorder key sequence" /></p>
+<p><img src="../lectures/02_binary_search_trees/images/bst-key-order.svg" alt="Seven-node tree with inorder key sequence" /></p>
 </div>
 <div class="col">
 
@@ -795,7 +795,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_02_binary_search_trees/images/bst-key-order.svg" alt="Smaller keys on the left and larger keys on the right" /></p>
+<p><img src="../lectures/02_binary_search_trees/images/bst-key-order.svg" alt="Smaller keys on the left and larger keys on the right" /></p>
 </div>
 <div class="col">
 
@@ -893,7 +893,7 @@
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_02_binary_search_trees/images/bst-search-path.svg" alt="Highlighted comparisons follow 40 to 60 to 50" /></p>
+<p><img src="../lectures/02_binary_search_trees/images/bst-search-path.svg" alt="Highlighted comparisons follow 40 to 60 to 50" /></p>
 </div>
 <div class="col">
 
@@ -979,7 +979,7 @@ static &lt;K extends Comparable&lt;K&gt;&gt; boolean contains(KeyNode&lt;K&gt; n
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_02_binary_search_trees/images/bst-balanced-vs-chain.svg" alt="The same seven keys form a short tree or a tall chain" /></p>
+<p><img src="../lectures/02_binary_search_trees/images/bst-balanced-vs-chain.svg" alt="The same seven keys form a short tree or a tall chain" /></p>
 </div>
 <div class="col">
 
@@ -1031,7 +1031,7 @@ static &lt;K extends Comparable&lt;K&gt;&gt; boolean contains(KeyNode&lt;K&gt; n
 
 
 <h1>Deleting a Two-Child Node: A Picture</h1>
-<p><img src="../lectures/10_02_binary_search_trees/images/bst-delete-successor.svg" alt="Delete 40 by replacing it with successor 50 and removing the original successor" /></p>
+<p><img src="../lectures/02_binary_search_trees/images/bst-delete-successor.svg" alt="Delete 40 by replacing it with successor 50 and removing the original successor" /></p>
 <ul>
 <li>The successor is the smallest key in the right subtree: 50</li>
 <li>Replace 40 with 50, then remove the original 50 node; other BST relationships remain valid</li>
@@ -1076,8 +1076,8 @@ static &lt;K extends Comparable&lt;K&gt;&gt; boolean contains(KeyNode&lt;K&gt; n
 
 </section>
 </article>
-<article id="10_03_avl_trees">
-<header><h2>03: AVL Trees: Balanced Search and Linked Nodes</h2><a href="../lectures/10_03_avl_trees/lecture.html">View slides</a> · <a href="../lectures/10_03_avl_trees/print.html">Print handout</a></header>
+<article id="03_avl_trees">
+<header><h2>03: AVL Trees: Balanced Search and Linked Nodes</h2><a href="../lectures/03_avl_trees/lecture.html">View slides</a> · <a href="../lectures/03_avl_trees/print.html">Print handout</a></header>
 <section>
 <h1>03: AVL Trees: Balanced Search and Linked Nodes</h1>
 
@@ -1101,7 +1101,7 @@ static &lt;K extends Comparable&lt;K&gt;&gt; boolean contains(KeyNode&lt;K&gt; n
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_03_avl_trees/images/bst-balanced-vs-chain.svg" alt="Balanced and skewed shapes illustrate the path length AVL protects" /></p>
+<p><img src="../lectures/03_avl_trees/images/bst-balanced-vs-chain.svg" alt="Balanced and skewed shapes illustrate the path length AVL protects" /></p>
 </div>
 <div class="col">
 
@@ -1133,7 +1133,7 @@ static &lt;K extends Comparable&lt;K&gt;&gt; boolean contains(KeyNode&lt;K&gt; n
 
 
 <h1>Height and Balance: Read Bottom Up</h1>
-<p><img src="../lectures/10_03_avl_trees/images/avl-height-balance.svg" alt="Circular nodes with height and balance labels outside the circles" /></p>
+<p><img src="../lectures/03_avl_trees/images/avl-height-balance.svg" alt="Circular nodes with height and balance labels outside the circles" /></p>
 <ul>
 <li>At 20: left height 0 minus right height −1 gives +1</li>
 <li>At 30: left height 1 minus right height 0 gives +1</li>
@@ -1145,7 +1145,7 @@ static &lt;K extends Comparable&lt;K&gt;&gt; boolean contains(KeyNode&lt;K&gt; n
 
 
 <h1>Balanced Does Not Mean Complete</h1>
-<p><img src="../lectures/10_03_avl_trees/images/avl-not-complete.svg" alt="Valid AVL shape leaves gaps in a positional array" /></p>
+<p><img src="../lectures/03_avl_trees/images/avl-not-complete.svg" alt="Valid AVL shape leaves gaps in a positional array" /></p>
 <ul>
 <li>This is an AVL-valid BST: the subtree-height difference is at most one everywhere</li>
 <li>It is <strong>not complete</strong>: a last-level node appears after missing positions on the left</li>
@@ -1233,7 +1233,7 @@ static int balance(Node n) {
 
 <h1>Right Rotation: Repair a Left-Left Case</h1>
 <p>Insert 30, 20, 10. The node 30 becomes too left-heavy.</p>
-<p><img src="../lectures/10_03_avl_trees/images/avl-rotate-right.svg" alt="Before and after rotating right at 30" /></p>
+<p><img src="../lectures/03_avl_trees/images/avl-rotate-right.svg" alt="Before and after rotating right at 30" /></p>
 <ul>
 <li>Lift 20; make 30 its right child</li>
 <li>Inorder remains 10, 20, 30: the BST ordering is preserved</li>
@@ -1245,7 +1245,7 @@ static int balance(Node n) {
 
 
 <h1>Rotations Must Preserve the Middle Subtree</h1>
-<p><img src="../lectures/10_03_avl_trees/images/avl-middle-subtree.svg" alt="Key 30 stays between 20 and 40 during rotation" /></p>
+<p><img src="../lectures/03_avl_trees/images/avl-middle-subtree.svg" alt="Key 30 stays between 20 and 40 during rotation" /></p>
 <ul>
 <li>Here x is 20, y is 40, and the middle subtree contains 30</li>
 <li>The middle subtree moves from <code>x.right</code> to <code>y.left</code>; it must not be lost</li>
@@ -1276,7 +1276,7 @@ static int balance(Node n) {
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_03_avl_trees/images/avl-rotate-left.svg" alt="A right-right chain becomes balanced after a left rotation" /></p>
+<p><img src="../lectures/03_avl_trees/images/avl-rotate-left.svg" alt="A right-right chain becomes balanced after a left rotation" /></p>
 </div>
 <div class="col">
 
@@ -1337,7 +1337,7 @@ static int balance(Node n) {
 
 
 <h1>Left-Right: Straighten, Then Rotate</h1>
-<p><img src="../lectures/10_03_avl_trees/images/avl-left-right.svg" alt="Three stages of a left-right double rotation" /></p>
+<p><img src="../lectures/03_avl_trees/images/avl-left-right.svg" alt="Three stages of a left-right double rotation" /></p>
 <ol type="1">
 <li>Rotate left at 10 to convert the bent path into a left-left case</li>
 <li>Rotate right at 30 to restore balance</li>
@@ -1349,7 +1349,7 @@ static int balance(Node n) {
 
 
 <h1>Right-Left: The Mirrored Repair</h1>
-<p><img src="../lectures/10_03_avl_trees/images/avl-right-left.svg" alt="Insert 10, 30, 20; rotate right at 30, then left at 10" /></p>
+<p><img src="../lectures/03_avl_trees/images/avl-right-left.svg" alt="Insert 10, 30, 20; rotate right at 30, then left at 10" /></p>
 <ol type="1">
 <li>Rotate right at child 30 to straighten the heavy path</li>
 <li>Rotate left at node 10; the new subtree root is 20</li>
@@ -1412,7 +1412,7 @@ static int balance(Node n) {
 
 
 <h1>Deletion: Visualizing the Repair</h1>
-<p><img src="../lectures/10_03_avl_trees/images/avl-delete-repair.svg" alt="Remove 40, then rotate right at 30 to restore AVL balance" /></p>
+<p><img src="../lectures/03_avl_trees/images/avl-delete-repair.svg" alt="Remove 40, then rotate right at 30 to restore AVL balance" /></p>
 <ul>
 <li>Before deletion, left and right subtree heights at 30 differ by one</li>
 <li>Removing 40 changes the difference to two; a right rotation repairs this subtree</li>
@@ -1477,7 +1477,7 @@ static int balance(Node n) {
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_03_avl_trees/images/avl-not-complete.svg" alt="Balanced shape still leaves positional holes" /></p>
+<p><img src="../lectures/03_avl_trees/images/avl-not-complete.svg" alt="Balanced shape still leaves positional holes" /></p>
 </div>
 <div class="col">
 
@@ -1555,8 +1555,8 @@ static int balance(Node n) {
 
 </section>
 </article>
-<article id="10_04_heaps">
-<header><h2>04: Binary Heaps: Priority Queues and Array Storage</h2><a href="../lectures/10_04_heaps/lecture.html">View slides</a> · <a href="../lectures/10_04_heaps/print.html">Print handout</a></header>
+<article id="04_heaps">
+<header><h2>04: Binary Heaps: Priority Queues and Array Storage</h2><a href="../lectures/04_heaps/lecture.html">View slides</a> · <a href="../lectures/04_heaps/print.html">Print handout</a></header>
 <section>
 <h1>04: Binary Heaps: Priority Queues and Array Storage</h1>
 
@@ -1605,7 +1605,7 @@ static int balance(Node n) {
 
 
 <h1>A Min-Heap Is Not a BST</h1>
-<p><img src="../lectures/10_04_heaps/images/heap-tree-array.svg" alt="Minimum at the root; indices map nodes to array entries" /></p>
+<p><img src="../lectures/04_heaps/images/heap-tree-array.svg" alt="Minimum at the root; indices map nodes to array entries" /></p>
 <ul>
 <li>The root is no larger than any other key</li>
 <li>A node's descendants cannot be smaller than that node</li>
@@ -1634,7 +1634,7 @@ static int balance(Node n) {
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_04_heaps/images/heap-tree-array.svg" alt="One circular node per occupied array index" /></p>
+<p><img src="../lectures/04_heaps/images/heap-tree-array.svg" alt="One circular node per occupied array index" /></p>
 </div>
 <div class="col">
 
@@ -1691,7 +1691,7 @@ static int balance(Node n) {
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_04_heaps/images/heap-tree-array.svg" alt="Index 2 has parent 0 and children 5 and 6" /></p>
+<p><img src="../lectures/04_heaps/images/heap-tree-array.svg" alt="Index 2 has parent 0 and children 5 and 6" /></p>
 </div>
 <div class="col">
 
@@ -1763,7 +1763,7 @@ private void swap(int i, int j) {
 
 
 <h1>Logical Size vs Array Capacity</h1>
-<p><img src="../lectures/10_04_heaps/images/heap-size-capacity.svg" alt="Seven occupied entries and three unused slots" /></p>
+<p><img src="../lectures/04_heaps/images/heap-size-capacity.svg" alt="Seven occupied entries and three unused slots" /></p>
 <ul>
 <li><strong>Capacity:</strong> how many entries the backing array can hold</li>
 <li><strong>Size:</strong> how many entries currently belong to the heap</li>
@@ -1777,7 +1777,7 @@ private void swap(int i, int j) {
 
 
 <h1>Insert: Preserve Shape, Then Restore Order</h1>
-<p><img src="../lectures/10_04_heaps/images/heap-sift-up.svg" alt="Insertion moves 5 through indices 7, 3, 1, and 0" /></p>
+<p><img src="../lectures/04_heaps/images/heap-sift-up.svg" alt="Insertion moves 5 through indices 7, 3, 1, and 0" /></p>
 <ol type="1">
 <li>Append the new value at index <code>size</code> to preserve completeness</li>
 <li>Compare it with its parent</li>
@@ -1894,7 +1894,7 @@ private void swap(int i, int j) {
 
 
 <h1>Sift Down: Choose the Better Child</h1>
-<p><img src="../lectures/10_04_heaps/images/heap-sift-down.svg" alt="Replacement 40 follows the smaller child at each step" /></p>
+<p><img src="../lectures/04_heaps/images/heap-sift-down.svg" alt="Replacement 40 follows the smaller child at each step" /></p>
 <ul>
 <li>For a min-heap, choose the smaller existing child</li>
 <li>Swap if the parent is greater than that child</li>
@@ -2021,7 +2021,7 @@ public int removeMin() {
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_04_heaps/images/heap-build-levels.svg" alt="Most nodes are leaves or close to leaves" /></p>
+<p><img src="../lectures/04_heaps/images/heap-build-levels.svg" alt="Most nodes are leaves or close to leaves" /></p>
 </div>
 <div class="col">
 
@@ -2136,7 +2136,7 @@ public int removeMin() {
 <div class="columns-container cols-2">
 <div class="col">
 
-<p><img src="../lectures/10_04_heaps/images/tree-positional-holes.svg" alt="Four nodes occupy indices 0, 2, 6, and 14" /></p>
+<p><img src="../lectures/04_heaps/images/tree-positional-holes.svg" alt="Four nodes occupy indices 0, 2, 6, and 14" /></p>
 </div>
 <div class="col">
 
@@ -2235,7 +2235,7 @@ public int removeMin() {
 
 
 <h1>Same Keys, Different Guarantees</h1>
-<p><img src="../lectures/10_04_heaps/images/bst-versus-heap.svg" alt="A BST and a min-heap store the same keys with different roots and ordering" /></p>
+<p><img src="../lectures/04_heaps/images/bst-versus-heap.svg" alt="A BST and a min-heap store the same keys with different roots and ordering" /></p>
 <ul>
 <li>The BST supports choosing a search branch and visiting keys in order</li>
 <li>The min-heap puts the minimum at the root without BST ordering</li>

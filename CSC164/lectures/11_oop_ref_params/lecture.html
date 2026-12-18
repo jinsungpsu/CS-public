@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>11: Passing Objects as Parameters</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="05_object_oriented_programming/11_oop_ref_params/lecture.md">
+  <meta name="jinbot-lecture-title" content="11: Passing Objects as Parameters">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../../assets/lecture/deck.css">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Object Oriented Programming" data-topic="11_oop_ref_params" data-title="11: Passing Objects as Parameters">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+      <a href="../../modules/05_object_oriented_programming.html#11_oop_ref_params">Read Module</a>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Object Oriented Programming</span><span class="separator">&rsaquo;</span><span id="lecture-title">11: Passing Objects as Parameters</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <a id="printBtn" href="print.html" title="Print handout" aria-label="Print handout"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></a>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<!-- jinbot-student-slides -->
+<section>
+<h1>11: Passing Objects as Parameters</h1>
+<h2>Overview</h2>
+<ul>
+<li>Passing objects to methods</li>
+<li>How object parameters work</li>
+<li>References and memory</li>
+<li>Comparing objects and primitives</li>
+<li>Benefits of passing objects</li>
+<li>Object collaboration</li>
+</ul>
+<p>Goal:</p>
+<p>Understand what happens when an object is passed to a method and how multiple parts of a program can work with the same object.</p>
+
+</section>
+<section>
+
+
+<h1>Passing Objects as Parameters</h1>
+<p>Variables are often passed to methods.</p>
+<p>We can pass:</p>
+<ul>
+<li>Primitive values</li>
+<li>Objects</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-java">public static void wash(Car car)
+{
+    car.clean();
+}</code></pre>
+<p>Method call:</p>
+<pre><code class="language-java">wash(myCar);</code></pre>
+<p>The object stored in <code>myCar</code> is passed to the method so it can be used inside the method.</p>
+
+</section>
+<section>
+
+
+<h1>Objects Can Work Together</h1>
+<p>One major goal of OOP is allowing objects and methods to work together.</p>
+<p>Example:</p>
+<pre><code class="language-java">public static void printCar(Car car)
+{
+    System.out.println(
+            car.getModel());
+}</code></pre>
+<p>Method call:</p>
+<pre><code class="language-java">printCar(myCar);</code></pre>
+<p>The method does not create a Car.</p>
+<p>Instead, it receives an existing Car object and uses its methods.</p>
+
+</section>
+<section>
+
+
+<h1>Example: Student Object</h1>
+<p>Suppose we have a Student class:</p>
+<pre><code class="language-java">Student student =
+        new Student(&quot;Alex&quot;);</code></pre>
+<p>Method:</p>
+<pre><code class="language-java">public static void greet(
+        Student student)
+{
+    System.out.println(
+        student.getName());
+}</code></pre>
+<p>Call:</p>
+<pre><code class="language-java">greet(student);</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">Alex</code></pre>
+<p>Objects can be passed just like variables.</p>
+
+</section>
+<section>
+
+
+<h1>What Happens Behind the Scenes?</h1>
+<p>When an object is passed to a method:</p>
+<ul>
+<li>A copy of the reference is passed</li>
+<li>No new object is created</li>
+<li>Both references point to the same object</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-java">wash(myCar);</code></pre>
+<p>Visualization:</p>
+<pre><code class="language-text">myCar ----\
+           --&gt; Car Object
+car   ----/</code></pre>
+<p>Both variables refer to the same object in memory.</p>
+
+</section>
+<section>
+
+
+<h1>No New Object Is Created</h1>
+<p>Consider:</p>
+<pre><code class="language-java">Car myCar = new Car();</code></pre>
+<p>Then:</p>
+<pre><code class="language-java">wash(myCar);</code></pre>
+<p>The method receives a reference to the existing object.</p>
+<p>Java does <strong>not</strong> perform:</p>
+<pre><code class="language-java">new Car();</code></pre>
+<p>automatically.</p>
+<p>The same Car object is used both inside and outside the method.</p>
+
+</section>
+<section>
+
+
+<h1>Changes Affect the Same Object</h1>
+<p>Suppose:</p>
+<pre><code class="language-java">public static void wash(Car car)
+{
+    car.setClean(true);
+}</code></pre>
+<p>Method call:</p>
+<pre><code class="language-java">wash(myCar);</code></pre>
+<p>After the call:</p>
+<pre><code class="language-java">myCar.isClean()</code></pre>
+<p>returns:</p>
+<pre><code class="language-java">true</code></pre>
+<p>The object's data changed because both references point to the same object.</p>
+
+</section>
+<section>
+
+
+<h1>Example Walkthrough</h1>
+<p>Before the call:</p>
+<pre><code class="language-text">myCar
+  |
+  v
+Car Object
+clean = false</code></pre>
+<p>Method call:</p>
+<pre><code class="language-java">wash(myCar);</code></pre>
+<p>Inside the method:</p>
+<pre><code class="language-java">car.setClean(true);</code></pre>
+<p>After the call:</p>
+<pre><code class="language-text">myCar
+  |
+  v
+Car Object
+clean = true</code></pre>
+<p>The object itself was modified.</p>
+
+</section>
+<section>
+
+
+<h1>Passing Primitive Values</h1>
+<p>Primitives behave differently.</p>
+<p>Example:</p>
+<pre><code class="language-java">public static void addOne(int num)
+{
+    num++;
+}</code></pre>
+<p>Call:</p>
+<pre><code class="language-java">int x = 5;
+
+addOne(x);</code></pre>
+<p>After the method:</p>
+<pre><code class="language-java">x == 5</code></pre>
+<p>The original variable is unchanged.</p>
+
+</section>
+<section>
+
+
+<h1>Comparing the Two</h1>
+<p>Object example:</p>
+<pre><code class="language-java">wash(myCar);</code></pre>
+<p>The method can modify the object's state.</p>
+<p>Primitive example:</p>
+<pre><code class="language-java">addOne(x);</code></pre>
+<p>The method only receives a copy of the value.</p>
+<p>General rule:</p>
+<ul>
+<li>Objects share access to the same object</li>
+<li>Primitives receive their own copy of the value</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Why Pass Objects?</h1>
+<p>Passing objects allows methods to:</p>
+<ul>
+<li>Read object data</li>
+<li>Update object data</li>
+<li>Reuse functionality</li>
+<li>Work with many different objects</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-java">printCar(car1);
+
+printCar(car2);
+
+printCar(car3);</code></pre>
+<p>One method can work with many objects.</p>
+
+</section>
+<section>
+
+
+<h1>Object Collaboration</h1>
+<p>Objects frequently work together in larger programs.</p>
+<p>Examples:</p>
+<ul>
+<li>A Student object passed to a registration method</li>
+<li>A Car object passed to a repair method</li>
+<li>A BankAccount object passed to a deposit method</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-java">deposit(account, 100);</code></pre>
+<p>Methods can receive objects, use their methods, and update their state when necessary.</p>
+<p>This allows classes to cooperate while keeping responsibilities separate.</p>
+
+</section>
+<section>
+
+
+<h1>Key Takeaways</h1>
+<ul>
+<li>Objects can be passed as parameters to methods.</li>
+<li>Java passes a copy of the object's reference.</li>
+<li>No new object is created when an object is passed.</li>
+<li>Multiple references can refer to the same object.</li>
+<li>Methods can access and modify an object's state.</li>
+<li>Primitive values and objects behave differently when passed to methods.</li>
+<li>Passing objects allows methods and classes to work together effectively.</li>
+</ul>
+
+</section>
+<!-- /jinbot-student-slides -->
+      <section class="center lecture-ending" data-lecture-ending>
+        <h2>Return to lectures</h2>
+        <p><a href="../../index.html">All lectures</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="../../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../../assets/lecture/deck.js"></script>
+</body>
+</html>

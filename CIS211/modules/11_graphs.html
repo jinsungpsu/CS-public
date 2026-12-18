@@ -12,12 +12,12 @@
 <a href="12_exam_review.html">Next module</a></nav>
 <h1>Graph ADT</h1><p>CIS211</p>
 <details><summary>Jump to lecture</summary><ul>
-<li><a href="#11_01_graph_representations">01: Graph Fundamentals and Representations</a></li>
-<li><a href="#11_02_graph_traversal">02: Graph Traversal and Shortest Paths</a></li>
-<li><a href="#11_03_minimum_spanning_trees">03: Minimum Spanning Trees and Course Review</a></li>
+<li><a href="#01_graph_representations">01: Graph Fundamentals and Representations</a></li>
+<li><a href="#02_graph_traversal">02: Graph Traversal and Shortest Paths</a></li>
+<li><a href="#03_minimum_spanning_trees">03: Minimum Spanning Trees and Course Review</a></li>
 </ul></details></header>
-<main><article id="11_01_graph_representations">
-<header><h2>01: Graph Fundamentals and Representations</h2><a href="../lectures/11_01_graph_representations/lecture.html">View slides</a> · <a href="../lectures/11_01_graph_representations/print.html">Print handout</a></header>
+<main><article id="01_graph_representations">
+<header><h2>01: Graph Fundamentals and Representations</h2><a href="../lectures/01_graph_representations/lecture.html">View slides</a> · <a href="../lectures/01_graph_representations/print.html">Print handout</a></header>
 <section>
 <h1>01: Graph Fundamentals and Representations</h1>
 
@@ -186,28 +186,28 @@
 
 
 <h1>Graph Illustration</h1>
-<p><img src="../lectures/11_01_graph_representations/images/directed-unweighted-graph-representations.png" alt="directed unweighted graph representations" /></p>
+<p><img src="../lectures/01_graph_representations/images/directed-unweighted-graph-representations.png" alt="directed unweighted graph representations" /></p>
 
 </section>
 <section>
 
 
 <h1>Graph Illustration</h1>
-<p><img src="../lectures/11_01_graph_representations/images/undirected-unweighted-graph-representations.png" alt="undirected unweighted graph representations" /></p>
+<p><img src="../lectures/01_graph_representations/images/undirected-unweighted-graph-representations.png" alt="undirected unweighted graph representations" /></p>
 
 </section>
 <section>
 
 
 <h1>Graph Illustration</h1>
-<p><img src="../lectures/11_01_graph_representations/images/undirected-weighted-graph-representations.png" alt="undirected weighted graph representations" /></p>
+<p><img src="../lectures/01_graph_representations/images/undirected-weighted-graph-representations.png" alt="undirected weighted graph representations" /></p>
 
 </section>
 <section>
 
 
 <h1>Graph Illustration</h1>
-<p><img src="../lectures/11_01_graph_representations/images/directed-weighted-graph-representations.png" alt="directed weighted graph representations" /></p>
+<p><img src="../lectures/01_graph_representations/images/directed-weighted-graph-representations.png" alt="directed weighted graph representations" /></p>
 
 </section>
 <section>
@@ -362,8 +362,8 @@ return neighbors.get(from).contains(to);</code></pre>
 
 </section>
 </article>
-<article id="11_02_graph_traversal">
-<header><h2>02: Graph Traversal and Shortest Paths</h2><a href="../lectures/11_02_graph_traversal/lecture.html">View slides</a> · <a href="../lectures/11_02_graph_traversal/print.html">Print handout</a></header>
+<article id="02_graph_traversal">
+<header><h2>02: Graph Traversal and Shortest Paths</h2><a href="../lectures/02_graph_traversal/lecture.html">View slides</a> · <a href="../lectures/02_graph_traversal/print.html">Print handout</a></header>
 <section>
 <h1>02: Graph Traversal and Shortest Paths</h1>
 
@@ -413,7 +413,7 @@ return neighbors.get(from).contains(to);</code></pre>
 <li>Each layer groups vertices by their distance from the source, measured in edges.</li>
 <li>On an unweighted subway map, BFS finds a route with the fewest links between stations. The fastest route may depend on travel times.</li>
 </ul>
-<p><img src="../lectures/11_02_graph_traversal/images/bfs-dfs-example.svg" alt="Start at A. A points to B and C, and both B and C point to D." /></p>
+<p><img src="../lectures/02_graph_traversal/images/bfs-dfs-example.svg" alt="Start at A. A points to B and C, and both B and C point to D." /></p>
 <p>Start at <code>A</code> and consider <code>B</code> before <code>C</code>.</p>
 
 </section>
@@ -508,7 +508,7 @@ return neighbors.get(from).contains(to);</code></pre>
 
 
 <h1>DFS follows a branch</h1>
-<p><img src="../lectures/11_02_graph_traversal/images/bfs-dfs-example.svg" alt="Start at A. A points to B and C, and both B and C point to D." /></p>
+<p><img src="../lectures/02_graph_traversal/images/bfs-dfs-example.svg" alt="Start at A. A points to B and C, and both B and C point to D." /></p>
 <p>Start at <code>A</code> and consider <code>B</code> before <code>C</code>. DFS follows the branch through <code>B</code> as far as it can, then backtracks to explore <code>C</code>.</p>
 
 </section>
@@ -673,7 +673,7 @@ return neighbors.get(from).contains(to);</code></pre>
 <li><strong>BFS</strong> finds a route with the fewest edges. This also minimizes total cost when all edges have the same positive cost.</li>
 <li>When edge weights differ, compare the <strong>sum</strong> of the weights along each route.</li>
 </ul>
-<p><img src="../lectures/11_02_graph_traversal/images/dijkstra-example.svg" alt="Weighted directed graph with A to B costing 2, B to C costing 3, and A to C costing 9." /></p>
+<p><img src="../lectures/02_graph_traversal/images/dijkstra-example.svg" alt="Weighted directed graph with A to B costing 2, B to C costing 3, and A to C costing 9." /></p>
 <table>
 <thead>
 <tr>
@@ -862,8 +862,8 @@ return neighbors.get(from).contains(to);</code></pre>
 
 </section>
 </article>
-<article id="11_03_minimum_spanning_trees">
-<header><h2>03: Minimum Spanning Trees and Course Review</h2><a href="../lectures/11_03_minimum_spanning_trees/lecture.html">View slides</a> · <a href="../lectures/11_03_minimum_spanning_trees/print.html">Print handout</a></header>
+<article id="03_minimum_spanning_trees">
+<header><h2>03: Minimum Spanning Trees and Course Review</h2><a href="../lectures/03_minimum_spanning_trees/lecture.html">View slides</a> · <a href="../lectures/03_minimum_spanning_trees/print.html">Print handout</a></header>
 <section>
 <h1>03: Minimum Spanning Trees and Course Review</h1>
 
@@ -908,7 +908,7 @@ return neighbors.get(from).contains(to);</code></pre>
 
 <h1>A network design example</h1>
 <p>Four sites need to be connected. Each edge weight is the cost of installing one link. Which links connect all four sites at the lowest total cost?</p>
-<p><img src="../lectures/11_03_minimum_spanning_trees/images/mst-example-graph.svg" alt="Weighted undirected graph with A-B costing 2, B-C costing 3, A-C costing 4, C-D costing 5, and B-D costing 7." /></p>
+<p><img src="../lectures/03_minimum_spanning_trees/images/mst-example-graph.svg" alt="Weighted undirected graph with A-B costing 2, B-C costing 3, A-C costing 4, C-D costing 5, and B-D costing 7." /></p>
 <p>A spanning tree needs three links for these four sites. There can be several possible sets of three links.</p>
 
 </section>
@@ -1044,7 +1044,7 @@ return neighbors.get(from).contains(to);</code></pre>
 
 
 <h1>Compare the results</h1>
-<p><img src="../lectures/11_03_minimum_spanning_trees/images/mst-example-result.svg" alt="Blue edges A-B, B-C, and C-D form the minimum spanning tree. Dashed edges A-C and B-D were excluded." /></p>
+<p><img src="../lectures/03_minimum_spanning_trees/images/mst-example-result.svg" alt="Blue edges A-B, B-C, and C-D form the minimum spanning tree. Dashed edges A-C and B-D were excluded." /></p>
 <ul>
 <li><strong>Kruskal</strong> joins separate components using the cheapest eligible edges across the graph.</li>
 <li><strong>Prim</strong> grows one tree using the cheapest edge from that tree to a new vertex.</li>

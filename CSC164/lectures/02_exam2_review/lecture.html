@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>02: CSC164 Exam 2 Review</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="12_exam_review/02_exam2_review/lecture.md">
+  <meta name="jinbot-lecture-title" content="02: CSC164 Exam 2 Review">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../../assets/lecture/deck.css">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Exam Review" data-topic="02_exam2_review" data-title="02: CSC164 Exam 2 Review">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+      <a href="../../modules/12_exam_review.html#02_exam2_review">Read Module</a>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Exam Review</span><span class="separator">&rsaquo;</span><span id="lecture-title">02: CSC164 Exam 2 Review</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <a id="printBtn" href="print.html" title="Print handout" aria-label="Print handout"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></a>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<!-- jinbot-student-slides -->
+<section>
+<h1>02: CSC164 Exam 2 Review</h1>
+
+</section>
+<section>
+
+
+<h1>Exam Instructions/Policies</h1>
+<p>This assessment is closed resource (no notes, powerpoint, textbook, internet, etc.). If you open another internet browser or tab, it will be considered cheating. You may not leave the testing area for any reason. If you have any extenuating circumstances that may require any exceptions, please let the instructor/proctor know as soon as you can.</p>
+<p>This assessment MUST be completed using D2L on a lab computer during the scheduled time and location; you may not use your own device or take this assessment at a different location without prior approval.</p>
+
+</section>
+<section>
+
+
+<h2>Topics Covered</h2>
+<ul>
+<li>OOP Fundamentals</li>
+<li>Classes vs Objects</li>
+<li>Primitive vs Reference Types</li>
+<li>Encapsulation</li>
+<li>Constructors and Overloading</li>
+<li>Setters and Getters</li>
+<li>Static vs Instance Members</li>
+<li>Reference Variables and null</li>
+<li>Arrays of Objects</li>
+<li>Reading and Tracing Code</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What Should You Expect?</h1>
+<p>The exam focuses heavily on:</p>
+<ul>
+<li>Understanding OOP terminology</li>
+<li>Reading Java code</li>
+<li>Determining whether code compiles</li>
+<li>Determining what code outputs</li>
+<li>Understanding objects and references</li>
+<li>Writing simple methods</li>
+<li>Writing constructors</li>
+<li>Working with arrays of objects</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>What is OOP?</h1>
+<p>Object-Oriented Programming (OOP) organizes code into objects.</p>
+<p>Objects contain:</p>
+<ul>
+<li>State (variables)</li>
+<li>Behavior (methods)</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-java">Student student = new Student();
+
+student.study();
+student.takeExam();</code></pre>
+<p>Benefits:</p>
+<ul>
+<li>Organization</li>
+<li>Reusability</li>
+<li>Easier maintenance</li>
+<li>Better modeling of real-world concepts</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Class vs Object</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h2>Class</h2>
+<p>Blueprint</p>
+<p>Defines:</p>
+<ul>
+<li>Variables</li>
+<li>Methods</li>
+<li>Constructors</li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-java">class Student {
+
+}</code></pre>
+</div>
+<div class="col">
+
+<h2>Object</h2>
+<p>An instance of a class</p>
+<p>Example:</p>
+<pre><code class="language-java">Student s1 = new Student();
+Student s2 = new Student();</code></pre>
+<p>Each object has its own data.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>Which is the class?</h3>
+<pre><code class="language-java">Student s1 = new Student();</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<pre><code class="language-java">Student</code></pre>
+<p>The class acts as the blueprint.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>Which is the object reference variable?</h3>
+<pre><code class="language-java">Student s1 = new Student();</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<pre><code class="language-java">s1</code></pre>
+<p>The reference variable stores a reference to the object.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Primitive vs Reference Types</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h2>Primitive Types</h2>
+<p>Store actual values.</p>
+<p>Examples:</p>
+<pre><code class="language-java">int
+double
+char
+boolean</code></pre>
+</div>
+<div class="col">
+
+<h2>Reference Types</h2>
+<p>Store references to objects.</p>
+<p>Examples:</p>
+<pre><code class="language-java">String
+Scanner
+Student
+Integer</code></pre>
+<div class="slide-footer">
+
+<p>Nearly every type that begins with a capital letter is a class/reference type.</p>
+</div>
+
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Reference Type or Primitive?</h1>
+<h3>Determine whether each is primitive or reference.</h3>
+<pre><code class="language-text">boolean
+String
+double
+Integer
+Scanner
+char</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<p>Primitive:</p>
+<pre><code class="language-java">boolean
+double
+char</code></pre>
+<p>Reference:</p>
+<pre><code class="language-java">String
+Integer
+Scanner</code></pre>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Encapsulation</h1>
+<p>Encapsulation means:</p>
+<ul>
+<li>Keeping data and methods together</li>
+<li>Restricting direct access to data</li>
+</ul>
+<p>Usually:</p>
+<pre><code class="language-java">private</code></pre>
+<p>variables</p>
+<p>and</p>
+<pre><code class="language-java">public</code></pre>
+<p>methods</p>
+
+</section>
+<section>
+
+
+<h1>Why Use Private Variables?</h1>
+<p>Instead of:</p>
+<pre><code class="language-java">account.balance = -1000000;</code></pre>
+<p>We can control access through methods.</p>
+<p>Example:</p>
+<pre><code class="language-java">account.deposit(100);</code></pre>
+<p>Benefits:</p>
+<ul>
+<li>Protects data</li>
+<li>Allows validation</li>
+<li>Reduces bugs</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Setters and Getters</h1>
+<p>Setter:</p>
+<pre><code class="language-java">public void setName(String name) {
+    this.name = name;
+}</code></pre>
+<p>Getter:</p>
+<pre><code class="language-java">public String getName() {
+    return name;
+}</code></pre>
+<p>Remember:</p>
+<ul>
+<li>Setters modify values</li>
+<li>Getters return values</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>The this Keyword</h1>
+<p><code>this</code> refers to the current object.</p>
+<pre><code class="language-java">private String title;
+
+public void setTitle(String title) {
+    this.title = title;
+}</code></pre>
+<p>Without <code>this</code>, Java cannot distinguish between:</p>
+<pre><code class="language-java">title</code></pre>
+<ul>
+<li>parameter</li>
+</ul>
+<p>and</p>
+<pre><code class="language-java">title</code></pre>
+<ul>
+<li>instance variable</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>What does <code>this</code> refer to?</h3>
+<pre><code class="language-java">public void setYear(int year){
+    this.year = year;
+}</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<p><code>this.year</code></p>
+<p>refers to the instance variable belonging to the current object.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Constructors</h1>
+<p>Constructors initialize objects.</p>
+<p>Example:</p>
+<pre><code class="language-java">public Student() {
+
+}</code></pre>
+<p>Rules:</p>
+<ul>
+<li>Same name as class</li>
+<li>No return type</li>
+<li>Runs automatically when an object is created</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Constructor Example</h1>
+<pre><code class="language-java">public Student(String name) {
+    this.name = name;
+}</code></pre>
+<p>Usage:</p>
+<pre><code class="language-java">Student s =
+    new Student(&quot;Alice&quot;);</code></pre>
+
+</section>
+<section>
+
+
+<h1>Constructor Overloading</h1>
+<p>A class may have multiple constructors.</p>
+<pre><code class="language-java">public Student() {
+
+}
+
+public Student(String name) {
+
+}
+
+public Student(String name, double gpa) {
+  ...
+}</code></pre>
+<p>Different parameter lists are required.</p>
+
+</section>
+<section>
+
+
+<h1>Important: No Return Type</h1>
+<p>Correct:</p>
+<pre><code class="language-java">public Student() {
+
+}</code></pre>
+<p>Wrong:</p>
+<pre><code class="language-java">public void Student() {
+
+}</code></pre>
+<p>Once a return type appears, it becomes a regular method.</p>
+
+</section>
+<section>
+
+
+<h1>Default Constructors</h1>
+<p>If no constructor is written:</p>
+<pre><code class="language-java">class Student {
+
+}</code></pre>
+<p>Java automatically provides a default constructor.</p>
+<p>This works:</p>
+<pre><code class="language-java">Student s =
+    new Student();</code></pre>
+
+</section>
+<section>
+
+
+<h1>Default Constructor Rule</h1>
+<p>Suppose we write:</p>
+<pre><code class="language-java">public Student(String name){
+
+}</code></pre>
+<p>Now Java does NOT automatically provide:</p>
+<pre><code class="language-java">Student()</code></pre>
+<p>This would fail:</p>
+<pre><code class="language-java">new Student();</code></pre>
+<p>unless we write that constructor ourselves.</p>
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>Will this compile?</h3>
+<pre><code class="language-java">class Course {
+
+    public Course(String name){
+
+    }
+
+}
+
+Course c = new Course();</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<p>No. The only constructor available is:</p>
+<pre><code class="language-java">Course(String name)</code></pre>
+<p>A no-argument constructor does not exist.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Method Overloading</h1>
+<p>Methods may have the same name if parameter lists differ.</p>
+<pre><code class="language-java">public void addScore(int score)
+
+public void addScore(
+    int score1,
+    int score2
+)</code></pre>
+<p>This is called overloading.</p>
+
+</section>
+<section>
+
+
+<h1>Visibility Modifiers</h1>
+<h2>public</h2>
+<p>Accessible from other classes.</p>
+<pre><code class="language-java">public void study() {
+
+}</code></pre>
+<h2>private</h2>
+<p>Accessible only inside the class.</p>
+<pre><code class="language-java">private double gpa;</code></pre>
+
+</section>
+<section>
+
+
+<h1>Static vs Instance Variables</h1>
+<div class="columns-container cols-2">
+<div class="col">
+
+<h2>Instance Variable</h2>
+<p>One copy per object.</p>
+<pre><code class="language-java">private String name;</code></pre>
+<p>Each object has its own value.</p>
+</div>
+<div class="col">
+
+<h2>Static Variable</h2>
+<p>One copy for entire class.</p>
+<pre><code class="language-java">private static int count;</code></pre>
+<p>Shared by all objects.</p>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Static vs Instance Methods</h1>
+<p>Static:</p>
+<pre><code class="language-java">Math.sqrt(16);</code></pre>
+<p>No object needed.</p>
+<p>Instance:</p>
+<pre><code class="language-java">student.study();</code></pre>
+<p>Requires an object.</p>
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>True or False</h3>
+<p>A static method may be called without creating an object.</p>
+<h3>Answer</h3>
+<div class="fragment">
+
+<p>True</p>
+<p>Example:</p>
+<pre><code class="language-java">Math.sqrt(25);</code></pre>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Reference Variables</h1>
+<p>A reference variable refers to an object.</p>
+<p>Example:</p>
+<pre><code class="language-java">Book myBook;</code></pre>
+<p>The variable does not contain the object itself.</p>
+<p>It refers to the object.</p>
+
+</section>
+<section>
+
+
+<h1>The null Value</h1>
+<pre><code class="language-java">Book myBook = null;</code></pre>
+<p>Means:</p>
+<pre><code class="language-text">No object exists</code></pre>
+<p>or</p>
+<pre><code class="language-text">Refers to nothing</code></pre>
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>Will this compile?</h3>
+<pre><code class="language-java">double x = null;</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<p>No.</p>
+<p><code>null</code> may only be assigned to reference variables.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Reference Assignment</h1>
+<p>Consider:</p>
+<pre><code class="language-java">Book b1 =
+    new Book();
+
+Book b2 =
+    new Book();
+
+b1 = b2;</code></pre>
+<p>After assignment:</p>
+<pre><code class="language-text">b1 and b2
+refer to the same object</code></pre>
+
+</section>
+<section>
+
+
+<h1>Reference Assignment Example</h1>
+<pre><code class="language-java">Book b1 =
+    new Book();
+
+Book b2 =
+    new Book();
+
+b1 = b2;</code></pre>
+<p>Remember:</p>
+<pre><code class="language-java">=</code></pre>
+<p>copies the reference,</p>
+<p>NOT the object.</p>
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>How many objects remain referenced?</h3>
+<pre><code class="language-java">Book b1 =
+    new Book();
+
+Book b2 =
+    new Book();
+
+b1 = b2;</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<p>One.</p>
+<p>The original object referenced by <code>b1</code> no longer has a reference pointing to it.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Arrays of Objects</h1>
+<pre><code class="language-java">Movie[] movies =
+    new Movie[5];</code></pre>
+<p>Creates:</p>
+<pre><code class="language-text">5 reference variables</code></pre>
+<p>It does NOT create five Movie objects.</p>
+
+</section>
+<section>
+
+
+<h1>What Does the Array Contain?</h1>
+<pre><code class="language-java">Movie[] movies =
+    new Movie[3];</code></pre>
+<p>Immediately after creation:</p>
+<pre><code class="language-text">movies[0] = null
+movies[1] = null
+movies[2] = null</code></pre>
+<p>No Movie objects exist yet.</p>
+
+</section>
+<section>
+
+
+<h1>Creating Objects Inside the Array</h1>
+<pre><code class="language-java">Movie[] movies =
+    new Movie[3];
+
+movies[0] =
+    new Movie();</code></pre>
+<p>Now:</p>
+<pre><code class="language-text">movies[0]</code></pre>
+<p>contains a Movie object.</p>
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>What is wrong?</h3>
+<pre><code class="language-java">Movie[] movies =
+    new Movie[3];
+
+movies[0].play();</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<p><code>movies[0]</code> is still null.</p>
+<p>A Movie object must be created first:</p>
+<pre><code class="language-java">movies[0] =
+    new Movie();</code></pre>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Reading Object Creation Statements</h1>
+<pre><code class="language-java">Course myCourse =
+    new Course();</code></pre>
+<p>Know how to identify each part.</p>
+
+</section>
+<section>
+
+
+<h1>Practice Check</h1>
+<h3>Identify each part</h3>
+<pre><code class="language-java">Course myCourse =
+    new Course();</code></pre>
+<h3>Answer</h3>
+<div class="fragment">
+
+<pre><code class="language-java">Course</code></pre>
+<p>Reference Type</p>
+<pre><code class="language-java">myCourse</code></pre>
+<p>Reference Variable</p>
+<pre><code class="language-java">Course()</code></pre>
+<p>Constructor</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Mini Review</h1>
+<p>Know how to:</p>
+<div class="columns-container cols-2">
+<div class="col">
+
+<ul>
+<li><p>Identify classes and objects</p></li>
+<li><p>Identify primitive and reference types</p></li>
+<li><p>Explain encapsulation</p></li>
+<li><p>Write setters</p></li>
+<li><p>Write getters</p></li>
+<li><p>Explain <code>this</code></p></li>
+<li><p>Write constructors</p></li>
+</ul>
+</div>
+<div class="col">
+
+<ul>
+<li><p>Explain overloading</p></li>
+<li><p>Explain default constructors</p></li>
+<li><p>Explain static vs instance members</p></li>
+<li><p>Explain null</p></li>
+<li><p>Trace references</p></li>
+<li><p>Use arrays of objects</p></li>
+<li><p>Identify common runtime errors</p></li>
+</ul>
+</div>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Practice Programming</h1>
+<p>Create a <code>VideoGame</code> class.</p>
+<p>Requirements:</p>
+<ul>
+<li>title</li>
+<li>genre</li>
+<li>hoursPlayed</li>
+</ul>
+<p>Include:</p>
+<ul>
+<li>Constructor</li>
+<li>Setters</li>
+<li>Getters</li>
+</ul>
+<p>Then create an array capable of storing 5 VideoGame objects.</p>
+
+</section>
+<section>
+
+
+<h1>Practice Programming</h1>
+<p>Create a <code>Student</code> class.</p>
+<p>Requirements:</p>
+<ul>
+<li>name</li>
+<li>major</li>
+<li>gpa</li>
+</ul>
+<p>Write:</p>
+<ul>
+<li>A no-argument constructor</li>
+<li>A parameterized constructor</li>
+<li>Getters</li>
+<li>Setters</li>
+</ul>
+<p>In <code>main</code>, create two Student objects and print their information.</p>
+
+</section>
+<!-- /jinbot-student-slides -->
+      <section class="center lecture-ending" data-lecture-ending>
+        <h2>Return to lectures</h2>
+        <p><a href="../../index.html">All lectures</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="../../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../../assets/lecture/deck.js"></script>
+</body>
+</html>

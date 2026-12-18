@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>03: CSC164 Exam 3 Review</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="12_exam_review/03_exam3_review/lecture.md">
+  <meta name="jinbot-lecture-title" content="03: CSC164 Exam 3 Review">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../../assets/lecture/deck.css">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Exam Review" data-topic="03_exam3_review" data-title="03: CSC164 Exam 3 Review">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+      <a href="../../modules/12_exam_review.html#03_exam3_review">Read Module</a>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Exam Review</span><span class="separator">&rsaquo;</span><span id="lecture-title">03: CSC164 Exam 3 Review</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <a id="printBtn" href="print.html" title="Print handout" aria-label="Print handout"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></a>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<!-- jinbot-student-slides -->
+<section>
+<h1>03: CSC164 Exam 3 Review</h1>
+
+</section>
+<section>
+
+
+<h1>Exam Instructions/Policies</h1>
+<p>This assessment is closed resource (no notes, powerpoint, textbook, internet, etc.). If you open another internet browser or tab, it will be considered cheating. You may not leave the testing area for any reason. If you have any extenuating circumstances that may require any exceptions, please let the instructor/proctor know as soon as you can.</p>
+<p>This assessment MUST be completed using D2L on a lab computer during the scheduled time and location; you may not use your own device or take this assessment at a different location without prior approval.</p>
+
+</section>
+<section>
+
+
+<h1>Exam Format and Review Priorities</h1>
+<ul>
+<li>D2L; multiple choice, multi-select, true/false, and short written response</li>
+<li>Applied coding questions combine several topics</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Inheritance: Concepts to Study</h1>
+<ul>
+<li>What a superclass and subclass are</li>
+<li>The purpose and benefits of inheritance: shared behavior, reuse, and maintainability</li>
+<li>The “is-a” relationship</li>
+<li>What a subclass inherits, and what it can add or customize</li>
+<li>Superclass private fields remain part of the object's state; subclasses use accessible methods to work with them</li>
+<li>The <code>extends</code> and <code>super</code> keywords</li>
+<li>Java classes have one direct superclass</li>
+<li>Understand superclass constructor chaining</li>
+<li>Use <code>super(arguments)</code> to initialize superclass state; if omitted, Java attempts an implicit <code>super()</code></li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Overriding and Overloading</h1>
+<ul>
+<li><strong>Overriding:</strong> a subclass replaces inherited method behavior using a matching method signature.</li>
+<li><strong>Overloading:</strong> methods share a name but have different parameter lists.</li>
+<li>Know how to tell the two apart from a short code example.</li>
+<li>Know when <code>super</code> refers to superclass construction or behavior.</li>
+<li><code>super.method(...)</code> calls superclass behavior; it does not select the subclass override.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Review: Inheritance</h1>
+<h3>Which statements are true? Select all that apply.</h3>
+<ul>
+<li>A subclass can override an inherited method.</li>
+<li>A Java class can extend multiple classes.</li>
+<li>Inheritance can reduce duplicated code.</li>
+</ul>
+<div class="fragment">
+
+<p><strong>Answers:</strong> A subclass can override an inherited method; inheritance can reduce duplicated code.</p>
+</div>
+
+<div class="fragment">
+
+<p>A Java class has one direct superclass.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Review: Method Behavior</h1>
+<h3>Two methods have the same name but different parameter lists. Is this overriding or overloading?</h3>
+<div class="fragment">
+
+<p><strong>Overloading.</strong></p>
+</div>
+
+<div class="fragment">
+
+<p>Overriding requires a subclass method to match an inherited method's signature and provide different behavior.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1><code>Object</code> and <code>toString()</code>: Concepts to Study</h1>
+<ul>
+<li><code>Object</code> is the root superclass of Java classes.</li>
+<li>A class with no declared superclass implicitly extends <code>Object</code>.</li>
+<li>Trace indirect inheritance: <code>Object</code> → superclass → subclass; <code>String</code> also extends <code>Object</code>.</li>
+<li>Every object has a <code>toString()</code> method.</li>
+<li>Know why the default <code>toString()</code> result may not be meaningful to a user.</li>
+<li>The default result looks like <code>ClassName@hexHash</code>, rather than a description of the fields.</li>
+<li>Know the purpose of overriding <code>toString()</code> to describe an object's data.</li>
+<li>Printing an object can call its <code>toString()</code> method automatically.</li>
+<li>A subclass can build on superclass behavior without directly accessing private superclass fields.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Writing <code>toString()</code>: Study Pattern</h1>
+<ul>
+<li>Use <code>@Override</code> and the signature <code>public String toString()</code>.</li>
+<li>Return a string describing relevant fields; do not just print them.</li>
+<li>In a subclass, combine <code>super.toString()</code> with the subclass's own fields.</li>
+</ul>
+<pre><code class="language-java">@Override
+public String toString() {
+    return super.toString() + &quot;, detail=&quot; + detail;
+}</code></pre>
+<p>This subclass pattern assumes the superclass already provides a useful <code>toString()</code>.</p>
+
+</section>
+<section>
+
+
+<h1>Review: <code>Object</code> and <code>toString()</code></h1>
+<h3>True or false: A class with no <code>extends</code> clause ultimately inherits from <code>Object</code>.</h3>
+<div class="fragment">
+
+<p><strong>True.</strong></p>
+</div>
+
+<div class="fragment">
+
+<h3>Why override <code>toString()</code>?</h3>
+</div>
+
+<div class="fragment">
+
+<p>To provide a useful text description of an object instead of relying on the default representation.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Polymorphism: Concepts to Study</h1>
+<ul>
+<li>What polymorphism means in object-oriented programming</li>
+<li>A superclass reference can refer to an object of a subclass</li>
+<li>The declared reference type controls which methods are available to call</li>
+<li>An overridden method's behavior depends on the object's actual type</li>
+<li>How polymorphism supports reusable and maintainable code</li>
+<li>Recognize valid assignments such as <code>Base item = new Child(...);</code> and <code>Object item = new Child(...);</code></li>
+<li>Check local variable names too: redeclaring a name in the same scope prevents compilation</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Review: Polymorphism</h1>
+<h3>A superclass reference refers to a subclass object. Which implementation of an overridden method runs?</h3>
+<pre><code class="language-java">class Animal {
+    public String speak() { return &quot;Animal sound&quot;; }
+}
+class Cat extends Animal {
+    @Override
+    public String speak() { return &quot;Meow&quot;; }
+}
+
+// In main:
+Animal pet = new Cat();
+System.out.println(pet.speak()); // What is printed?</code></pre>
+<div class="fragment">
+
+<p><strong><code>Meow</code></strong> — the object's actual class is <code>Cat</code>, so <code>Cat.speak()</code> runs.</p>
+</div>
+
+<div class="fragment">
+
+<p>The reference type still determines which methods can be called in the first place.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1><code>ArrayList</code> and Generics: Concepts to Study</h1>
+<p>The exam provides an <code>ArrayList</code> reference. Review how to:</p>
+<ul>
+<li>Declare a list with a generic type</li>
+<li>Append with <code>add(value)</code>; insert with <code>add(index, value)</code>; access with <code>get(index)</code></li>
+<li>Replace with <code>set(index, value)</code>; insertion shifts items, replacement does not</li>
+<li>Use <code>size()</code> for the item count; indexes start at zero</li>
+<li>Use wrapper types such as <code>Integer</code>; autoboxing converts primitive values when adding them</li>
+<li>Store subclass objects in a list declared for their superclass</li>
+<li><code>ArrayList&lt;Object&gt;</code> can hold different object types because they all share <code>Object</code></li>
+<li><code>isEmpty()</code> checks whether the list has no items</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Reading and Displaying a List</h1>
+<ul>
+<li>Use <code>size()</code> and <code>get(i)</code> for a list, versus <code>length</code> and <code>[i]</code> for an array.</li>
+<li>Printing the list directly displays its contents using the collection's <code>toString()</code>, rather than <code>Object</code>'s default.</li>
+<li>Each element's <code>toString()</code> determines its text representation.</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Review: <code>ArrayList</code></h1>
+<h3>Which list operation replaces an item at an existing index?</h3>
+<div class="fragment">
+
+<p><strong><code>set(... , ...)</code></strong></p>
+</div>
+
+<div class="fragment">
+
+<h3>What should a loop use as its stopping limit when visiting every list item?</h3>
+</div>
+
+<div class="fragment">
+
+<p>The list's current size; valid indexes range from zero to one less than the size.</p>
+<pre><code class="language-java">for (int i = 0; i &lt; list.size(); i++) {
+    System.out.println(list.get(i));
+}</code></pre>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Applying the Concepts</h1>
+<p>Be prepared to:</p>
+<ul>
+<li>Identify which statements or lines of code are valid</li>
+<li>Define a subclass with its own fields and behavior</li>
+<li>Initialize inherited data through constructor chaining</li>
+<li>Override <code>toString()</code> to describe an object</li>
+<li>Create a superclass-typed <code>ArrayList</code> containing superclass and subclass objects</li>
+<li>Display objects and use shared methods to calculate a value across the list</li>
+<li>Initialize an accumulator before a loop; add each object's getter result inside the loop</li>
+<li>Trace which methods actually run: a constructor that assigns a field does not automatically call its setter</li>
+</ul>
+<p>Focus on how these ideas fit together; use the provided reference material for <code>ArrayList</code> syntax.</p>
+
+</section>
+<section>
+
+
+<h1>Review: Putting It Together</h1>
+<h3>What makes a superclass-typed list polymorphic?</h3>
+<div class="fragment">
+
+<p>It can hold objects of the superclass and its subclasses.</p>
+</div>
+
+<div class="fragment">
+
+<h3>When displaying objects from that list, what controls each object's <code>toString()</code> behavior?</h3>
+</div>
+
+<div class="fragment">
+
+<p>The actual class of each object, if the class overrides <code>toString()</code>.</p>
+</div>
+
+
+</section>
+<section>
+
+
+<h1>Final Study Checklist</h1>
+<ul>
+<li>Explain inheritance and its benefits.</li>
+<li>Distinguish constructor chaining, overriding, and overloading.</li>
+<li>Explain the role of <code>Object</code> and <code>toString()</code>.</li>
+<li>Describe polymorphism and identify reference type versus object type.</li>
+<li>Use <code>ArrayList</code> operations, indexes, and generic types.</li>
+<li>Explain how inheritance and polymorphism support working with a group of related objects.</li>
+<li>Practice short code-reading and written-response questions on each topic.</li>
+</ul>
+
+</section>
+<!-- /jinbot-student-slides -->
+      <section class="center lecture-ending" data-lecture-ending>
+        <h2>Return to lectures</h2>
+        <p><a href="../../index.html">All lectures</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="../../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../../assets/lecture/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>06: Composition</title>
+  <meta name="generator" content="JinBot lecture build">
+  <meta name="jinbot-course" content="CSC164">
+  <meta name="jinbot-lecture-source" content="05_object_oriented_programming/06_oop_composition/lecture.md">
+  <meta name="jinbot-lecture-title" content="06: Composition">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reset.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/reveal.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/theme/black.css">
+  <link rel="stylesheet" href="../../../assets/lecture/reveal/plugin/highlight/monokai.css">
+  <link rel="stylesheet" href="../../../assets/lecture/deck.css">
+</head>
+<body data-course="CSC164" data-course-title="Computer Science II" data-module="Object Oriented Programming" data-topic="06_oop_composition" data-title="06: Composition">
+  <div id="toolbar">
+    <span class="toolbar-group" id="lecture-group">
+      <span class="toolbar-group-label">Lectures</span>
+      <button id="homeBtn" type="button" title="All lectures">&#9776; All</button>
+      <button id="prevLectureBtn" type="button" title="Previous lecture" disabled>&#9664; Prev</button>
+      <button id="nextLectureBtn" type="button" title="Next lecture" disabled>Next &#9654;</button>
+      <a href="../../modules/05_object_oriented_programming.html#06_oop_composition">Read Module</a>
+    </span>
+    <span class="toolbar-group" id="breadcrumb-group">
+      <span id="lecture-info"><span id="course-short">CSC164</span><span class="separator">&rsaquo;</span><span id="module-name">Object Oriented Programming</span><span class="separator">&rsaquo;</span><span id="lecture-title">06: Composition</span></span>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Slides</span>
+      <button id="overviewBtn" type="button" title="Slide overview">&#9776; All</button>
+      <button id="prevBtn" type="button" title="Previous slide">&#9664; Prev</button>
+      <button id="nextBtn" type="button" title="Next slide">Next &#9654;</button>
+    </span>
+    <span class="toolbar-group">
+      <span class="toolbar-group-label">Tools</span>
+      <button id="searchBtn" type="button" title="Search slides" aria-label="Search slides">&#128269;</button>
+      <a id="printBtn" href="print.html" title="Print handout" aria-label="Print handout"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3"/><path d="M6 14h12v7H6zM17 11h1"/></svg></a>
+      <button id="fullscreenBtn" type="button" title="Enter fullscreen" aria-label="Toggle fullscreen">&#9974;</button>
+    </span>
+  </div>
+  <div id="fixed-footer" aria-live="polite"></div>
+  <div class="reveal">
+    <div class="slides">
+<!-- jinbot-student-slides -->
+<section>
+<h1>06: Composition</h1>
+
+</section>
+<section>
+
+
+<h1>Objects Inside Other Objects</h1>
+<p>Objects can contain references to other objects.</p>
+<pre><code class="language-java">class Cat {
+    private String name;
+    private Food favoriteFood;
+}
+
+class Food {
+    private String brand;
+    private double cost;
+}</code></pre>
+<p>This is called a composition and it is a <strong>has-a relationship</strong>.</p>
+
+</section>
+<section>
+
+
+<h1>Object Relationships Example</h1>
+<pre><code class="language-java">Food food = new Food(&quot;Purina&quot;, 12.99);
+
+Cat cat = new Cat(&quot;Milo&quot;, food);</code></pre>
+<ul>
+<li>Cat object exists</li>
+<li>Food object exists</li>
+<li>Cat stores a reference to Food</li>
+</ul>
+
+</section>
+<section>
+
+
+<h1>Object Arrays with Nested Objects</h1>
+<pre><code class="language-java">Cat[] cats = new Cat[2];
+
+cats[0] = new Cat(&quot;Milo&quot;,
+        new Food(&quot;Purina&quot;, 12.99));
+
+cats[1] = new Cat(&quot;Luna&quot;,
+        new Food(&quot;Friskies&quot;, 10.50));</code></pre>
+<p>A single program can contain:</p>
+<ul>
+<li>Arrays</li>
+<li>Objects</li>
+<li>Objects inside objects</li>
+</ul>
+
+</section>
+<!-- /jinbot-student-slides -->
+      <section class="center lecture-ending" data-lecture-ending>
+        <h2>Return to lectures</h2>
+        <p><a href="../../index.html">All lectures</a></p>
+      </section>
+    </div>
+  </div>
+  <script src="../../../assets/lecture/reveal/reveal.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/highlight/highlight.js"></script>
+  <script src="../../../assets/lecture/reveal/plugin/search/search.js"></script>
+  <script src="../../lecture-catalog.js"></script>
+  <script src="../../../assets/lecture/deck.js"></script>
+</body>
+</html>
